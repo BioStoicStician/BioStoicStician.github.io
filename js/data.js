@@ -20,6 +20,7 @@ window.SITE_DATA = {
     photo: "",
     orcid: "0000-0002-5000-761X",
     scopusId: "57202418009",
+    wikidataId: "Q142468462",
     tagline:
       "Bridging computational systems biology, large-scale proteomics, and artificial intelligence to uncover the molecular architecture of human diseases and accelerate therapeutic discovery."
   },

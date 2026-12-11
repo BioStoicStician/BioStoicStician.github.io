@@ -16,6 +16,7 @@
     }
   },
   "sameAs": [
+    "https://www.wikidata.org/wiki/Q142468462",
     "https://scholar.google.com/citations?user=KjJ28s4AAAAJ",
     "https://www.researchgate.net/profile/Sakib-Hossain-27",
     "https://www.linkedin.com/in/sakib-abrar-hossain-765773185/",
@@ -25,7 +26,8 @@
   ],
   "identifier": {
     "orcid": "0000-0002-5000-761X",
-    "scopus": "57202418009"
+    "scopus": "57202418009",
+    "wikidata": "Q142468462"
   },
   "knowsAbout": [
     "Computational Systems Biology",

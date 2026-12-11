@@ -213,6 +213,7 @@
       "- Website: https://biostoicstician.github.io/",
       "- AI-Friendly Text (llms.txt): https://biostoicstician.github.io/llms.txt",
       "- Structured JSON Profile: https://biostoicstician.github.io/profile.json",
+      ...(p.wikidataId ? [`- Wikidata: https://www.wikidata.org/wiki/${p.wikidataId}`] : []),
       ...data.links.map((l) => `- ${l.label}: ${l.url}`),
       "",
       "## Research Overview",
@@ -273,9 +274,13 @@
         },
         identifiers: {
           orcid: p.orcid,
-          scopus: p.scopusId
+          scopus: p.scopusId,
+          ...(p.wikidataId ? { wikidata: p.wikidataId } : {})
         },
-        sameAs: data.links.map((l) => l.url),
+        sameAs: [
+          ...(p.wikidataId ? [`https://www.wikidata.org/wiki/${p.wikidataId}`] : []),
+          ...data.links.map((l) => l.url)
+        ],
         researchOverview: data.about.map(stripTags),
         keywords: data.keywords,
         researchAreas: data.researchPillars.map((a) => ({
