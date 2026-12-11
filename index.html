@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sakib Abrar Hossain — PhD Researcher in Computational Systems Biology</title>
+  <meta
+    name="description"
+    content="Sakib Abrar Hossain — PhD Researcher in Computational Systems Biology at the Babu Lab, Department of Biochemistry, University of Regina. Research in proteomics, PPI networks, structural bioinformatics, single-cell/spatial omics, AI-driven drug discovery, and agentic AI."
+  />
+  <meta property="og:title" content="Sakib Abrar Hossain — Computational Systems Biology & AI" />
+  <meta
+    property="og:description"
+    content="PhD Researcher in Computational Systems Biology at the Babu Lab, Department of Biochemistry, University of Regina."
+  />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    // Apply saved or system color scheme before first paint to avoid flicker.
+    (function () {
+      const saved = localStorage.getItem("theme");
+      const prefersDark =
+        window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = saved || (prefersDark ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Sakib Abrar Hossain home">
+        <span class="brand-mark" aria-hidden="true">SH</span>
+        <span class="brand-text">Sakib Abrar Hossain</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#portals">Portals</a>
+        <a href="#publications">Publications</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          class="icon-btn"
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle color theme"
+          title="Toggle light/dark mode"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          class="icon-btn menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero">
+      <canvas id="network-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="hero-status">PhD Researcher · Computational Systems Biology</span>
+          </div>
+
+          <h1 class="hero-title" id="hero-name">Sakib Abrar Hossain</h1>
+
+          <p class="hero-affiliation">
+            Department of Biochemistry ·
+            <a href="https://babulab.ca/" target="_blank" rel="noopener noreferrer" class="inline-link">Babu Lab</a>
+            ·
+            <a href="https://www.uregina.ca/" target="_blank" rel="noopener noreferrer" class="inline-link">University of Regina</a>
+          </p>
+
+          <p class="hero-tagline" id="hero-tagline"></p>
+
+          <div class="hero-links" id="hero-links" aria-label="Academic and professional profiles"></div>
+        </div>
+
+        <aside class="profile-card" aria-label="Researcher overview">
+          <div class="profile-card-head">
+            <div class="avatar" id="profile-avatar" aria-hidden="true">SH</div>
+            <div>
+              <div class="profile-card-name" id="card-name">Sakib Abrar Hossain</div>
+              <div class="profile-card-role">PhD Researcher · Babu Lab</div>
+            </div>
+          </div>
+
+          <dl class="profile-meta">
+            <div class="meta-row">
+              <dt>Department</dt>
+              <dd>Department of Biochemistry</dd>
+            </div>
+            <div class="meta-row">
+              <dt>Research Lab</dt>
+              <dd>
+                <a href="https://babulab.ca/" target="_blank" rel="noopener noreferrer" class="inline-link">
+                  Babu Lab (babulab.ca) ↗
+                </a>
+              </dd>
+            </div>
+            <div class="meta-row">
+              <dt>Institution</dt>
+              <dd>University of Regina, SK, Canada</dd>
+            </div>
+            <div class="meta-row">
+              <dt>ORCID</dt>
+              <dd>
+                <a
+                  href="https://orcid.org/0000-0002-5000-761X"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mono-link"
+                >0000-0002-5000-761X</a>
+              </dd>
+            </div>
+            <div class="meta-row" id="meta-email-row" hidden>
+              <dt>Email</dt>
+              <dd><a id="meta-email-link" href="#" class="mono-link"></a></dd>
+            </div>
+          </dl>
+
+          <div class="profile-card-footer">
+            <a
+              href="https://scholar.google.com/citations?user=KjJ28s4AAAAJ"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-sm"
+            >
+              Google Scholar
+            </a>
+            <a
+              href="https://www.linkedin.com/in/sakib-abrar-hossain-765773185/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary btn-sm"
+            >
+              LinkedIn
+            </a>
+            <a id="cv-button" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" hidden>
+              Download CV
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About & Keywords -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">01 / Overview</span>
+          <h2 class="section-title">About &amp; Research Vision</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-prose" id="about-prose"></div>
+
+          <div class="keywords-panel">
+            <h3 class="panel-title">Research Keywords</h3>
+            <p class="panel-subtitle">
+              Core disciplines, modalities, and computational methods across my doctoral and translational research.
+            </p>
+            <ul class="keyword-cloud" id="keyword-cloud" aria-label="Research keywords"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research Pillars -->
+    <section class="section section-tinted" id="research">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">02 / Focus Areas</span>
+          <h2 class="section-title">Research Pillars</h2>
+          <p class="section-lead">
+            Integrating systems-level molecular measurements with modern artificial intelligence to connect mechanism with therapy.
+          </p>
+        </div>
+
+        <div class="pillars-grid" id="pillars-grid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Web Portals & Databases -->
+    <section class="section" id="portals">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">03 / Bioinformatics Resources</span>
+          <h2 class="section-title">Interactive Web Portals &amp; Databases</h2>
+          <p class="section-lead">
+            Public R Shiny web portals I designed and built for exploring large-scale proteomics and interactome studies from the Babu Lab.
+          </p>
+        </div>
+
+        <div class="portals-grid" id="portals-grid"></div>
+      </div>
+    </section>
+
+    <!-- Publications -->
+    <section class="section section-tinted" id="publications">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <span class="section-kicker">04 / Scholarship</span>
+            <h2 class="section-title">Selected Publications</h2>
+            <p class="section-lead">
+              Peer-reviewed articles spanning systems proteomics, interactome networks, metabolomics, medical imaging, and biomedical AI.
+            </p>
+          </div>
+          <div class="pub-external-links">
+            <a
+              href="https://scholar.google.com/citations?user=KjJ28s4AAAAJ"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary btn-sm"
+            >
+              Full List on Google Scholar ↗
+            </a>
+            <a
+              href="https://www.researchgate.net/profile/Sakib-Hossain-27"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary btn-sm"
+            >
+              ResearchGate ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="pub-controls">
+          <div class="filter-tabs" role="tablist" aria-label="Filter publications by research domain" id="pub-filters">
+            <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">
+              All
+            </button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="systems-biology">
+              Systems Biology &amp; Omics
+            </button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="medical-ai">
+              Medical AI &amp; Imaging
+            </button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="clinical-ml">
+              Biosignals &amp; Clinical ML
+            </button>
+          </div>
+
+          <div class="pub-search-wrap">
+            <label for="pub-search" class="sr-only">Search publications</label>
+            <input
+              id="pub-search"
+              class="pub-search"
+              type="search"
+              placeholder="Search title, journal, or topic..."
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <ol class="pub-list" id="pub-list"></ol>
+        <p class="empty-state" id="pub-empty" hidden>No publications match your current filter.</p>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <span class="section-kicker">05 / Career</span>
+            <h2 class="section-title">Research Experience</h2>
+            <p class="section-lead">
+              Interdisciplinary research spanning computational systems biology, proteomics, and translational medical AI.
+            </p>
+          </div>
+          <a
+            href="https://www.linkedin.com/in/sakib-abrar-hossain-765773185/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary btn-sm"
+          >
+            View Full History on LinkedIn ↗
+          </a>
+        </div>
+
+        <div class="timeline" id="experience-timeline"></div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="section section-tinted" id="education">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">06 / Academic Background</span>
+          <h2 class="section-title">Education</h2>
+          <p class="section-lead">
+            Cross-disciplinary training uniting biomedical engineering, computer science, biochemistry, and computational systems biology.
+          </p>
+        </div>
+
+        <div class="education-grid" id="education-grid"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-copy">
+            <span class="section-kicker">07 / Connect</span>
+            <h2 class="section-title">Collaborations &amp; Inquiries</h2>
+            <p class="section-lead">
+              Open to research collaborations in computational systems biology, proteomics interactomics, structural bioinformatics, multi-omics, and agentic AI for therapeutic discovery.
+            </p>
+
+            <div class="contact-details">
+              <div class="contact-item">
+                <span class="contact-label">Laboratory</span>
+                <span>
+                  <a href="https://babulab.ca/" target="_blank" rel="noopener noreferrer" class="inline-link">Babu Lab</a>
+                  · Department of Biochemistry, University of Regina
+                </span>
+              </div>
+              <div class="contact-item">
+                <span class="contact-label">Location</span>
+                <span>Research and Innovation Centre, University of Regina, Regina, SK, Canada</span>
+              </div>
+              <div class="contact-item" id="contact-email-item" hidden>
+                <span class="contact-label">Email</span>
+                <a id="contact-email-link" href="#" class="inline-link"></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-links" id="contact-links" aria-label="External academic profiles"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="footer-year"></span> Sakib Abrar Hossain · Department of Biochemistry, University of Regina</p>
+      <p class="footer-links">
+        <a href="https://babulab.ca/" target="_blank" rel="noopener noreferrer">Babu Lab</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://scholar.google.com/citations?user=KjJ28s4AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://www.researchgate.net/profile/Sakib-Hossain-27" target="_blank" rel="noopener noreferrer">ResearchGate</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://www.linkedin.com/in/sakib-abrar-hossain-765773185/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
