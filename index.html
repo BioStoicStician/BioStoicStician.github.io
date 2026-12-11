@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sakib Abrar Hossain — PhD Researcher in Computational Systems Biology</title>
   <meta
     name="description"
-    content="Sakib Abrar Hossain — PhD Researcher in Computational Systems Biology at the Babu Lab, Department of Biochemistry, University of Regina. Research in proteomics, PPI networks, structural bioinformatics, single-cell/spatial omics, AI-driven drug discovery, and agentic AI."
+    content="Sakib Abrar Hossain — PhD Researcher in Computational Systems Biology at the Babu Lab, Department of Biochemistry, University of Regina. Research in proteomics, PPI networks, structural bioinformatics, single-cell/spatial omics, neurodegenerative disease pathogenesis, AI-driven drug discovery, and lab-in-the-loop agentic AI."
   />
   <meta property="og:title" content="Sakib Abrar Hossain — Computational Systems Biology & AI" />
   <meta
@@ -18,26 +18,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="css/style.css" />
   <script>
-    // Apply saved or system color scheme before first paint to avoid flicker.
-    (function () {
-      const saved = localStorage.getItem("theme");
-      const prefersDark =
-        window.matchMedia &&
-        window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const theme = saved || (prefersDark ? "dark" : "light");
-      document.documentElement.setAttribute("data-theme", theme);
-    })();
+    // Always load in dark theme.
+    document.documentElement.setAttribute("data-theme", "dark");
   </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header" id="top">
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Sakib Abrar Hossain home">
         <span class="brand-mark" aria-hidden="true">SH</span>
@@ -45,8 +39,9 @@
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-        <a href="#about">About</a>
-        <a href="#research">Research</a>
+        <a href="#about">Research</a>
+        <a href="#research">Areas</a>
+        <a href="#ai">AI</a>
         <a href="#portals">Portals</a>
         <a href="#publications">Publications</a>
         <a href="#experience">Experience</a>
@@ -90,7 +85,13 @@
   <main id="main">
     <!-- Hero Section -->
     <section class="hero">
+      <div class="hero-ambient" aria-hidden="true">
+        <span class="ambient-orb orb-1"></span>
+        <span class="ambient-orb orb-2"></span>
+        <span class="ambient-orb orb-3"></span>
+      </div>
       <canvas id="network-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="eyebrow-pill">
@@ -109,92 +110,142 @@
 
           <p class="hero-tagline" id="hero-tagline"></p>
 
-          <div class="hero-links" id="hero-links" aria-label="Academic and professional profiles"></div>
-        </div>
-
-        <aside class="profile-card" aria-label="Researcher overview">
-          <div class="profile-card-head">
-            <div class="avatar" id="profile-avatar" aria-hidden="true">SH</div>
-            <div>
-              <div class="profile-card-name" id="card-name">Sakib Abrar Hossain</div>
-              <div class="profile-card-role">PhD Researcher · Babu Lab</div>
+          <div class="hero-highlights" aria-label="Core scientific focus">
+            <div class="highlight-chip">
+              <span class="chip-dot chip-teal" aria-hidden="true"></span>
+              <span>Single-Cell &amp; Spatial Omics</span>
+            </div>
+            <div class="highlight-chip">
+              <span class="chip-dot chip-cyan" aria-hidden="true"></span>
+              <span>Proteomics &amp; PPI Networks</span>
+            </div>
+            <div class="highlight-chip">
+              <span class="chip-dot chip-violet" aria-hidden="true"></span>
+              <span>Genomics &amp; Agentic AI</span>
+            </div>
+            <div class="highlight-chip">
+              <span class="chip-dot chip-amber" aria-hidden="true"></span>
+              <span>Lab-in-the-Loop Discovery</span>
             </div>
           </div>
 
-          <dl class="profile-meta">
-            <div class="meta-row">
-              <dt>Department</dt>
-              <dd>Department of Biochemistry</dd>
-            </div>
-            <div class="meta-row">
-              <dt>Research Lab</dt>
-              <dd>
-                <a href="https://babulab.ca/" target="_blank" rel="noopener noreferrer" class="inline-link">
-                  Babu Lab (babulab.ca) ↗
-                </a>
-              </dd>
-            </div>
-            <div class="meta-row">
-              <dt>Institution</dt>
-              <dd>University of Regina, SK, Canada</dd>
-            </div>
-            <div class="meta-row">
-              <dt>ORCID</dt>
-              <dd>
-                <a
-                  href="https://orcid.org/0000-0002-5000-761X"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="mono-link"
-                >0000-0002-5000-761X</a>
-              </dd>
-            </div>
-            <div class="meta-row" id="meta-email-row" hidden>
-              <dt>Email</dt>
-              <dd><a id="meta-email-link" href="#" class="mono-link"></a></dd>
-            </div>
-          </dl>
+          <div class="hero-links" id="hero-links" aria-label="Academic and professional profiles"></div>
+        </div>
 
-          <div class="profile-card-footer">
-            <a
-              href="https://scholar.google.com/citations?user=KjJ28s4AAAAJ"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary btn-sm"
-            >
-              Google Scholar
-            </a>
-            <a
-              href="https://www.linkedin.com/in/sakib-abrar-hossain-765773185/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-secondary btn-sm"
-            >
-              LinkedIn
-            </a>
-            <a id="cv-button" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" hidden>
-              Download CV
-            </a>
+        <aside class="hero-visual-stack" aria-label="Interactive multi-omics visualizer and researcher profile">
+          <!-- Interactive Multi-Modality Scientific Visualizer -->
+          <div class="viz-card spotlight-card">
+            <div class="viz-header">
+              <div class="viz-title-wrap">
+                <span class="live-indicator" aria-hidden="true"></span>
+                <span class="viz-label" id="viz-caption">Single-Cell Manifold (UMAP)</span>
+              </div>
+              <span class="viz-meta" id="viz-sublabel">scRNA-seq · Spatial</span>
+            </div>
+
+            <div class="viz-stage">
+              <canvas id="bio-visualizer" class="viz-canvas" aria-label="Interactive computational biology simulation"></canvas>
+            </div>
+
+            <div class="viz-tabs" role="tablist" aria-label="Select biological visualization">
+              <button class="viz-tab is-active" type="button" role="tab" aria-selected="true" data-mode="singlecell">
+                Single-Cell
+              </button>
+              <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="proteomics">
+                Proteomics
+              </button>
+              <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="genomics">
+                Genomics
+              </button>
+              <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="labloop">
+                Lab-in-Loop
+              </button>
+            </div>
+          </div>
+
+          <!-- Researcher Identity Card -->
+          <div class="profile-card spotlight-card">
+            <div class="profile-card-head">
+              <div class="avatar" id="profile-avatar" aria-hidden="true">SH</div>
+              <div>
+                <div class="profile-card-name" id="card-name">Sakib Abrar Hossain</div>
+                <div class="profile-card-role">PhD Researcher · Babu Lab</div>
+              </div>
+            </div>
+
+            <dl class="profile-meta">
+              <div class="meta-row">
+                <dt>Department</dt>
+                <dd>Department of Biochemistry</dd>
+              </div>
+              <div class="meta-row">
+                <dt>Research Lab</dt>
+                <dd>
+                  <a href="https://babulab.ca/" target="_blank" rel="noopener noreferrer" class="inline-link">
+                    Babu Lab (babulab.ca) ↗
+                  </a>
+                </dd>
+              </div>
+              <div class="meta-row">
+                <dt>Institution</dt>
+                <dd>University of Regina, SK, Canada</dd>
+              </div>
+              <div class="meta-row">
+                <dt>ORCID</dt>
+                <dd>
+                  <a
+                    href="https://orcid.org/0000-0002-5000-761X"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mono-link"
+                  >0000-0002-5000-761X</a>
+                </dd>
+              </div>
+            </dl>
+
+            <div class="profile-card-footer">
+              <a
+                href="https://scholar.google.com/citations?user=KjJ28s4AAAAJ"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-sm"
+              >
+                Google Scholar ↗
+              </a>
+              <a
+                href="https://www.linkedin.com/in/sakib-abrar-hossain-765773185/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary btn-sm"
+              >
+                LinkedIn ↗
+              </a>
+            </div>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- About & Keywords -->
+    <!-- Kinetic Scientific Keyword Ribbon -->
+    <div class="marquee-band" aria-label="Research domains ticker">
+      <div class="marquee-track" id="marquee-track"></div>
+    </div>
+
+    <!-- Research Overview -->
     <section class="section" id="about">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
           <span class="section-kicker">01 / Overview</span>
-          <h2 class="section-title">About &amp; Research Vision</h2>
+          <h2 class="section-title">Research</h2>
         </div>
 
         <div class="about-grid">
-          <div class="about-prose" id="about-prose"></div>
+          <div class="about-prose" id="about-prose" data-reveal></div>
 
-          <div class="keywords-panel">
+          <div class="keywords-panel spotlight-card" data-reveal>
             <h3 class="panel-title">Research Keywords</h3>
             <p class="panel-subtitle">
-              Core disciplines, modalities, and computational methods across my doctoral and translational research.
+              Core disciplines, multi-omics modalities, and AI frameworks across my research.
             </p>
             <ul class="keyword-cloud" id="keyword-cloud" aria-label="Research keywords"></ul>
           </div>
@@ -202,14 +253,14 @@
       </div>
     </section>
 
-    <!-- Research Pillars -->
+    <!-- Research Areas -->
     <section class="section section-tinted" id="research">
       <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">02 / Focus Areas</span>
-          <h2 class="section-title">Research Pillars</h2>
+        <div class="section-header" data-reveal>
+          <span class="section-kicker">02 / Focus</span>
+          <h2 class="section-title">Research Areas</h2>
           <p class="section-lead">
-            Integrating systems-level molecular measurements with modern artificial intelligence to connect mechanism with therapy.
+            Integrating systems-level molecular measurements with artificial intelligence and lab-in-the-loop experimentation to connect mechanism with therapy.
           </p>
         </div>
 
@@ -217,11 +268,27 @@
       </div>
     </section>
 
-    <!-- Interactive Web Portals & Databases -->
-    <section class="section" id="portals">
+    <!-- Artificial Intelligence -->
+    <section class="section ai-section" id="ai">
       <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">03 / Bioinformatics Resources</span>
+        <div class="section-header" data-reveal>
+          <span class="section-kicker">03 / Artificial Intelligence</span>
+          <h2 class="section-title">AI for Computational Biology</h2>
+          <p class="section-lead">
+            Designing agentic AI frameworks, biomedical knowledge graphs, and lab-in-the-loop machine learning systems that turn multi-omics complexity into therapeutic discovery.
+          </p>
+        </div>
+
+        <div class="ai-pipeline" id="ai-pipeline" data-reveal aria-label="AI lab-in-the-loop discovery pipeline"></div>
+        <div class="ai-grid" id="ai-grid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Web Portals & Databases -->
+    <section class="section section-tinted" id="portals">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-kicker">04 / Bioinformatics Resources</span>
           <h2 class="section-title">Interactive Web Portals &amp; Databases</h2>
           <p class="section-lead">
             Public R Shiny web portals I designed and built for exploring large-scale proteomics and interactome studies from the Babu Lab.
@@ -233,14 +300,14 @@
     </section>
 
     <!-- Publications -->
-    <section class="section section-tinted" id="publications">
+    <section class="section" id="publications">
       <div class="container">
-        <div class="section-header section-header-row">
+        <div class="section-header section-header-row" data-reveal>
           <div>
-            <span class="section-kicker">04 / Scholarship</span>
+            <span class="section-kicker">05 / Scholarship</span>
             <h2 class="section-title">Selected Publications</h2>
             <p class="section-lead">
-              Peer-reviewed articles spanning systems proteomics, interactome networks, metabolomics, medical imaging, and biomedical AI.
+              Featured systems proteomics and interactomics studies in <em>Nature Communications</em>. See Google Scholar or ResearchGate for the complete publication list.
             </p>
           </div>
           <div class="pub-external-links">
@@ -248,7 +315,7 @@
               href="https://scholar.google.com/citations?user=KjJ28s4AAAAJ"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-secondary btn-sm"
+              class="btn btn-primary btn-sm"
             >
               Full List on Google Scholar ↗
             </a>
@@ -263,7 +330,7 @@
           </div>
         </div>
 
-        <div class="pub-controls">
+        <div class="pub-controls" id="pub-controls">
           <div class="filter-tabs" role="tablist" aria-label="Filter publications by research domain" id="pub-filters">
             <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">
               All
@@ -297,11 +364,11 @@
     </section>
 
     <!-- Experience -->
-    <section class="section" id="experience">
+    <section class="section section-tinted" id="experience">
       <div class="container">
-        <div class="section-header section-header-row">
+        <div class="section-header section-header-row" data-reveal>
           <div>
-            <span class="section-kicker">05 / Career</span>
+            <span class="section-kicker">06 / Career</span>
             <h2 class="section-title">Research Experience</h2>
             <p class="section-lead">
               Interdisciplinary research spanning computational systems biology, proteomics, and translational medical AI.
@@ -322,10 +389,10 @@
     </section>
 
     <!-- Education -->
-    <section class="section section-tinted" id="education">
+    <section class="section" id="education">
       <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">06 / Academic Background</span>
+        <div class="section-header" data-reveal>
+          <span class="section-kicker">07 / Academic Background</span>
           <h2 class="section-title">Education</h2>
           <p class="section-lead">
             Cross-disciplinary training uniting biomedical engineering, computer science, biochemistry, and computational systems biology.
@@ -337,14 +404,14 @@
     </section>
 
     <!-- Contact -->
-    <section class="section" id="contact">
+    <section class="section section-tinted" id="contact">
       <div class="container">
-        <div class="contact-card">
+        <div class="contact-card spotlight-card" data-reveal>
           <div class="contact-copy">
-            <span class="section-kicker">07 / Connect</span>
+            <span class="section-kicker">08 / Connect</span>
             <h2 class="section-title">Collaborations &amp; Inquiries</h2>
             <p class="section-lead">
-              Open to research collaborations in computational systems biology, proteomics interactomics, structural bioinformatics, multi-omics, and agentic AI for therapeutic discovery.
+              Open to research collaborations in computational systems biology, proteomics interactomics, structural bioinformatics, single-cell/spatial omics, neurodegenerative disease pathogenesis, and lab-in-the-loop agentic AI.
             </p>
 
             <div class="contact-details">
@@ -358,10 +425,6 @@
               <div class="contact-item">
                 <span class="contact-label">Location</span>
                 <span>Research and Innovation Centre, University of Regina, Regina, SK, Canada</span>
-              </div>
-              <div class="contact-item" id="contact-email-item" hidden>
-                <span class="contact-label">Email</span>
-                <a id="contact-email-link" href="#" class="inline-link"></a>
               </div>
             </div>
           </div>

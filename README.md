@@ -17,7 +17,7 @@ Built with zero-dependency HTML, CSS, and JavaScript for instant loading and eff
 
 Edit [`js/data.js`](js/data.js) to update any content without touching HTML:
 
-1. **Email, headshot photo, and CV PDF:** Set `profile.email`, `profile.photo` (e.g., `"assets/profile.jpg"`), and `profile.cvUrl` (e.g., `"assets/CV.pdf"`).
+1. **Headshot photo:** Set `profile.photo` (e.g., `"assets/profile.jpg"`).
 2. **Education details:** Add university names and graduation years for your **M.S. in Computer Science and Engineering** and **B.S. in Biomedical Engineering** entries in `education`.
 3. **Experience & Publications:** Add or edit items in `experience` and `publications`.
 

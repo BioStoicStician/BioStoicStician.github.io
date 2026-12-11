@@ -4,6 +4,10 @@
   const data = window.SITE_DATA;
   if (!data) return;
 
+  const REDUCED_MOTION =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   const ICONS = {
     scholar:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/></svg>',
@@ -18,6 +22,64 @@
     lab:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.8 18.4A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.6L14 9.5V3"/><path d="M8.5 14h7"/></svg>'
   };
+
+  /* Bespoke animated scientific SVG glyphs for the 4 Research Areas */
+  const AREA_GLYPHS = [
+    // 01: Neurodegenerative & Mitochondrial Proteomics Interactome
+    `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <circle cx="24" cy="24" r="18" stroke="var(--accent)" stroke-opacity="0.28" stroke-width="1.2" class="svg-dash"/>
+      <g class="svg-spin-slow">
+        <line x1="24" y1="24" x2="36" y2="14" stroke="var(--accent)" stroke-width="1.3" stroke-opacity="0.7"/>
+        <line x1="24" y1="24" x2="11" y2="17" stroke="var(--accent-2)" stroke-width="1.3" stroke-opacity="0.7"/>
+        <line x1="24" y1="24" x2="35" y2="35" stroke="var(--accent-3)" stroke-width="1.3" stroke-opacity="0.7"/>
+        <line x1="24" y1="24" x2="13" y2="34" stroke="var(--accent)" stroke-width="1.3" stroke-opacity="0.7"/>
+        <circle cx="36" cy="14" r="3" fill="var(--accent)"/>
+        <circle cx="11" cy="17" r="2.7" fill="var(--accent-2)"/>
+        <circle cx="35" cy="35" r="2.8" fill="var(--accent-3)"/>
+        <circle cx="13" cy="34" r="2.5" fill="var(--accent)"/>
+      </g>
+      <circle cx="24" cy="24" r="5" fill="var(--accent)" class="svg-pulse"/>
+    </svg>`,
+    // 02: Structural Bioinformatics & Single-Cell / Spatial Multi-Omics
+    `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <g class="svg-float">
+        <circle cx="15" cy="17" r="3.2" fill="var(--accent)" class="svg-pulse"/>
+        <circle cx="21" cy="14" r="2.2" fill="var(--accent)" fill-opacity="0.8"/>
+        <circle cx="13" cy="23" r="2.1" fill="var(--accent)" fill-opacity="0.75"/>
+        <circle cx="33" cy="16" r="3" fill="var(--accent-2)" class="svg-pulse-delay"/>
+        <circle cx="37" cy="22" r="2.2" fill="var(--accent-2)" fill-opacity="0.8"/>
+        <circle cx="29" cy="21" r="1.9" fill="var(--accent-2)" fill-opacity="0.75"/>
+        <circle cx="23" cy="33" r="3.2" fill="var(--accent-3)" class="svg-pulse"/>
+        <circle cx="29" cy="35" r="2.2" fill="var(--accent-3)" fill-opacity="0.8"/>
+        <circle cx="18" cy="36" r="2" fill="var(--accent-3)" fill-opacity="0.75"/>
+      </g>
+      <path d="M15 17 Q24 22 33 16" stroke="var(--text-muted)" stroke-opacity="0.45" stroke-width="1.1" class="svg-dash"/>
+      <path d="M15 17 Q18 26 23 33" stroke="var(--text-muted)" stroke-opacity="0.45" stroke-width="1.1" class="svg-dash"/>
+    </svg>`,
+    // 03: AI & Knowledge Graph Therapeutics (Molecular Ring + KG)
+    `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <polygon points="24,10 35,16.5 35,29.5 24,36 13,29.5 13,16.5" stroke="var(--accent-2)" stroke-width="1.5" fill="var(--accent-2-soft)" class="svg-float"/>
+      <polygon points="24,15 30.8,19 30.8,27 24,31 17.2,27 17.2,19" stroke="var(--accent)" stroke-width="1.1" stroke-opacity="0.8" class="svg-dash"/>
+      <circle cx="24" cy="10" r="2.6" fill="var(--accent)" class="svg-pulse"/>
+      <circle cx="35" cy="29.5" r="2.6" fill="var(--accent-3)" class="svg-pulse-delay"/>
+      <circle cx="13" cy="29.5" r="2.6" fill="var(--accent-2)" class="svg-pulse"/>
+      <circle cx="24" cy="23" r="2.4" fill="var(--accent)"/>
+    </svg>`,
+    // 04: Agentic AI & Lab-in-the-Loop Discovery (Closed-Loop Orbit)
+    `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <g class="svg-spin-slow">
+        <path d="M24 7 A17 17 0 0 1 41 24" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M24 41 A17 17 0 0 1 7 24" stroke="var(--accent-2)" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="41" cy="24" r="2.8" fill="var(--accent)"/>
+        <circle cx="7" cy="24" r="2.8" fill="var(--accent-2)"/>
+      </g>
+      <g class="svg-spin-reverse">
+        <circle cx="24" cy="24" r="10" stroke="var(--accent-3)" stroke-width="1.3" stroke-opacity="0.75" class="svg-dash"/>
+        <circle cx="24" cy="14" r="2.3" fill="var(--accent-3)"/>
+      </g>
+      <circle cx="24" cy="24" r="3.6" fill="var(--accent)" class="svg-pulse"/>
+    </svg>`
+  ];
 
   function escapeHtml(str) {
     return String(str)
@@ -37,7 +99,7 @@
   }
 
   /* ------------------------------------------------------------------
-     1. Populate Profile, About, Keywords, Pillars, Experience, Education
+     1. Populate Profile, Marquee, About, Research Areas, Portals, etc.
      ------------------------------------------------------------------ */
   function renderProfile() {
     const p = data.profile;
@@ -58,31 +120,6 @@
       avatarEl.innerHTML = `<img src="${escapeHtml(p.photo)}" alt="${escapeHtml(p.name)}" />`;
     } else if (avatarEl) {
       avatarEl.textContent = p.initials;
-    }
-
-    if (p.email) {
-      const metaRow = document.getElementById("meta-email-row");
-      const metaLink = document.getElementById("meta-email-link");
-      const contactItem = document.getElementById("contact-email-item");
-      const contactLink = document.getElementById("contact-email-link");
-      if (metaRow && metaLink) {
-        metaRow.hidden = false;
-        metaLink.href = `mailto:${p.email}`;
-        metaLink.textContent = p.email;
-      }
-      if (contactItem && contactLink) {
-        contactItem.hidden = false;
-        contactLink.href = `mailto:${p.email}`;
-        contactLink.textContent = p.email;
-      }
-    }
-
-    if (p.cvUrl) {
-      const cvBtn = document.getElementById("cv-button");
-      if (cvBtn) {
-        cvBtn.hidden = false;
-        cvBtn.href = p.cvUrl;
-      }
     }
 
     const heroLinksEl = document.getElementById("hero-links");
@@ -115,6 +152,16 @@
     }
   }
 
+  function renderMarquee() {
+    const track = document.getElementById("marquee-track");
+    if (!track || !Array.isArray(data.keywords)) return;
+    const items = data.keywords
+      .map((kw) => `<span class="marquee-item">${escapeHtml(kw)}</span>`)
+      .join("");
+    // Duplicate track for seamless infinite marquee loop
+    track.innerHTML = items + items;
+  }
+
   function renderAbout() {
     const aboutEl = document.getElementById("about-prose");
     if (aboutEl) {
@@ -135,9 +182,12 @@
 
     grid.innerHTML = data.researchPillars
       .map(
-        (pillar) => `
-        <article class="pillar-card">
-          <span class="pillar-number">${escapeHtml(pillar.number)}</span>
+        (pillar, idx) => `
+        <article class="pillar-card spotlight-card" data-reveal style="--reveal-delay: ${idx * 75}ms">
+          <div class="pillar-top">
+            <span class="pillar-number">${escapeHtml(pillar.number)}</span>
+            <div class="bio-glyph">${AREA_GLYPHS[idx % AREA_GLYPHS.length]}</div>
+          </div>
           <h3 class="pillar-title">${escapeHtml(pillar.title)}</h3>
           <p class="pillar-desc">${escapeHtml(pillar.description)}</p>
           <div class="tag-row">
@@ -148,14 +198,52 @@
       .join("");
   }
 
+  function renderAISection() {
+    const ai = data.aiSystems;
+    if (!ai) return;
+
+    const pipeEl = document.getElementById("ai-pipeline");
+    if (pipeEl && Array.isArray(ai.pipeline)) {
+      pipeEl.innerHTML = ai.pipeline
+        .map(
+          (item, idx) => `
+          <div class="ai-step spotlight-card" style="--step-delay: ${idx * 450}ms">
+            <span class="ai-step-num">${escapeHtml(item.step)}</span>
+            <span class="ai-step-label">${escapeHtml(item.label)}</span>
+            <span class="ai-step-sub">${escapeHtml(item.sub)}</span>
+          </div>`
+        )
+        .join("");
+    }
+
+    const gridEl = document.getElementById("ai-grid");
+    if (gridEl && Array.isArray(ai.pillars)) {
+      gridEl.innerHTML = ai.pillars
+        .map(
+          (card, idx) => `
+          <article class="ai-card spotlight-card" data-reveal style="--reveal-delay: ${idx * 80}ms">
+            <div class="ai-card-head">
+              <span class="ai-badge">${escapeHtml(card.badge)}</span>
+            </div>
+            <h3 class="ai-card-title">${escapeHtml(card.title)}</h3>
+            <p class="ai-card-desc">${escapeHtml(card.description)}</p>
+            <div class="tag-row">
+              ${(card.tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
+            </div>
+          </article>`
+        )
+        .join("");
+    }
+  }
+
   function renderPortals() {
     const grid = document.getElementById("portals-grid");
     if (!grid || !Array.isArray(data.portals)) return;
 
     grid.innerHTML = data.portals
       .map(
-        (portal) => `
-        <article class="portal-card">
+        (portal, idx) => `
+        <article class="portal-card spotlight-card" data-reveal style="--reveal-delay: ${idx * 85}ms">
           <div class="portal-head">
             <span class="portal-status ${portal.published ? "" : "is-prepub"}">
               ${escapeHtml(portal.status)}
@@ -188,13 +276,13 @@
     if (!container) return;
 
     container.innerHTML = data.experience
-      .map((item) => {
+      .map((item, idx) => {
         const orgHtml = item.organizationUrl
           ? `<a href="${escapeHtml(item.organizationUrl)}" target="_blank" rel="noopener noreferrer" class="inline-link">${escapeHtml(item.organization)} ↗</a>`
           : escapeHtml(item.organization);
 
         return `
-          <article class="timeline-item">
+          <article class="timeline-item spotlight-card" data-reveal style="--reveal-delay: ${idx * 90}ms">
             <div class="timeline-head">
               <h3 class="timeline-role">${escapeHtml(item.role)}</h3>
               <span class="timeline-period">${escapeHtml(item.period)}</span>
@@ -216,14 +304,15 @@
     if (!grid) return;
 
     grid.innerHTML = data.education
-      .map((edu) => {
-        const isCurrent = edu.status.toLowerCase().includes("progress");
+      .map((edu, idx) => {
+        const status = (edu.status || "").trim();
+        const isCurrent = status.toLowerCase().includes("progress");
         const instParts = [edu.institution, edu.location].filter(Boolean).join(" · ");
         return `
-          <article class="edu-card ${isCurrent ? "is-current" : ""}">
+          <article class="edu-card spotlight-card ${isCurrent ? "is-current" : ""}" data-reveal style="--reveal-delay: ${idx * 75}ms">
             <div class="edu-top">
               <h3 class="edu-degree">${escapeHtml(edu.degree)}</h3>
-              <span class="edu-status">${escapeHtml(edu.status)}</span>
+              ${status ? `<span class="edu-status">${escapeHtml(status)}</span>` : ""}
             </div>
             ${instParts ? `<p class="edu-institution">${escapeHtml(instParts)}</p>` : ""}
             ${edu.details ? `<p class="edu-details">${escapeHtml(edu.details)}</p>` : ""}
@@ -285,8 +374,8 @@
 
     listEl.innerHTML = filtered
       .map(
-        (pub) => `
-        <li class="pub-item">
+        (pub, idx) => `
+        <li class="pub-item spotlight-card" data-reveal style="--reveal-delay: ${idx * 85}ms">
           <div class="pub-year">${escapeHtml(pub.year)}</div>
           <div>
             <h3 class="pub-title">
@@ -314,6 +403,11 @@
   }
 
   function setupPublicationsUI() {
+    const controlsEl = document.getElementById("pub-controls");
+    if (controlsEl && data.publications.length <= 3) {
+      controlsEl.hidden = true;
+    }
+
     updateFilterCounts();
     renderPublications();
 
@@ -327,6 +421,7 @@
           btn.setAttribute("aria-selected", String(active));
         });
         renderPublications();
+        setupRevealObserver();
       });
     });
 
@@ -335,13 +430,66 @@
       searchInput.addEventListener("input", (e) => {
         currentQuery = e.target.value || "";
         renderPublications();
+        setupRevealObserver();
       });
     }
   }
 
   /* ------------------------------------------------------------------
-     3. Theme Toggle, Mobile Menu, Active Nav Highlighting
+     3. Spotlight Cards, Scroll Progress, Scroll Reveals, Nav & Theme
      ------------------------------------------------------------------ */
+  function setupSpotlightCards() {
+    document.addEventListener("pointermove", (e) => {
+      const card = e.target.closest && e.target.closest(".spotlight-card");
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    });
+  }
+
+  function setupScrollProgress() {
+    const bar = document.getElementById("scroll-progress");
+    if (!bar) return;
+
+    function update() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      bar.style.width = `${pct.toFixed(1)}%`;
+    }
+
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+  }
+
+  let revealObserver = null;
+  function setupRevealObserver() {
+    const targets = document.querySelectorAll("[data-reveal]:not(.is-visible)");
+    if (!targets.length) return;
+
+    if (REDUCED_MOTION || !("IntersectionObserver" in window)) {
+      targets.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+      );
+    }
+
+    targets.forEach((el) => revealObserver.observe(el));
+  }
+
   function setupNavigationAndTheme() {
     const themeBtn = document.getElementById("theme-toggle");
     if (themeBtn) {
@@ -349,7 +497,6 @@
         const html = document.documentElement;
         const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
         html.setAttribute("data-theme", next);
-        localStorage.setItem("theme", next);
       });
     }
 
@@ -389,32 +536,32 @@
   }
 
   /* ------------------------------------------------------------------
-     4. Subtle Protein-Protein Interaction Network Canvas (Hero)
+     4. Ambient Hero PPI Network Canvas with Flowing Signal Pulses
      ------------------------------------------------------------------ */
-  function setupNetworkCanvas() {
+  function setupHeroNetworkCanvas() {
     const canvas = document.getElementById("network-canvas");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const reducedMotion =
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
     let width = 0;
     let height = 0;
     let nodes = [];
+    let pointer = { x: -9999, y: -9999 };
     let rafId = null;
 
     function createNodes() {
-      const count = Math.min(44, Math.max(22, Math.floor((width * height) / 24000)));
+      const count = Math.min(54, Math.max(26, Math.floor((width * height) / 20000)));
+      const palette = ["#2dd4bf", "#38bdf8", "#a78bfa"];
       nodes = Array.from({ length: count }, (_, i) => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.28,
-        vy: (Math.random() - 0.5) * 0.28,
-        r: i % 6 === 0 ? 3.4 : 2.1,
-        hub: i % 6 === 0
+        vx: (Math.random() - 0.5) * 0.34,
+        vy: (Math.random() - 0.5) * 0.34,
+        r: i % 7 === 0 ? 3.4 : 2.0,
+        hub: i % 7 === 0,
+        color: palette[i % palette.length],
+        phase: Math.random() * Math.PI * 2
       }));
     }
 
@@ -429,56 +576,93 @@
       createNodes();
     }
 
-    function drawFrame() {
+    const hero = canvas.closest(".hero");
+    if (hero) {
+      hero.addEventListener("pointermove", (e) => {
+        const rect = hero.getBoundingClientRect();
+        pointer.x = e.clientX - rect.left;
+        pointer.y = e.clientY - rect.top;
+      });
+      hero.addEventListener("pointerleave", () => {
+        pointer.x = -9999;
+        pointer.y = -9999;
+      });
+    }
+
+    function drawFrame(ts) {
+      const t = (ts || 0) * 0.001;
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      const nodeColor = isDark ? "rgba(45, 212, 191, 0.42)" : "rgba(15, 118, 110, 0.26)";
-      const hubColor = isDark ? "rgba(96, 165, 250, 0.55)" : "rgba(29, 78, 216, 0.34)";
-      const edgeBase = isDark ? [45, 212, 191] : [15, 118, 110];
-      const maxDist = 148;
+      const edgeRgb = isDark ? [45, 212, 191] : [13, 148, 136];
+      const maxDist = 152;
 
       ctx.clearRect(0, 0, width, height);
 
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
-        if (!reducedMotion) {
+        if (!REDUCED_MOTION) {
           a.x += a.vx;
           a.y += a.vy;
           if (a.x < 0 || a.x > width) a.vx *= -1;
           if (a.y < 0 || a.y > height) a.vy *= -1;
+
+          // Subtle pointer attraction
+          const pdx = pointer.x - a.x;
+          const pdy = pointer.y - a.y;
+          const pdist = Math.hypot(pdx, pdy);
+          if (pdist > 25 && pdist < 160) {
+            a.x += (pdx / pdist) * 0.14;
+            a.y += (pdy / pdist) * 0.14;
+          }
         }
 
         for (let j = i + 1; j < nodes.length; j++) {
           const b = nodes[j];
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
           const dist = Math.hypot(dx, dy);
           if (dist < maxDist) {
-            const alpha = (1 - dist / maxDist) * (isDark ? 0.16 : 0.12);
-            ctx.strokeStyle = `rgba(${edgeBase[0]}, ${edgeBase[1]}, ${edgeBase[2]}, ${alpha.toFixed(3)})`;
-            ctx.lineWidth = a.hub || b.hub ? 1.15 : 0.8;
+            const alpha = (1 - dist / maxDist) * (isDark ? 0.18 : 0.12);
+            ctx.strokeStyle = `rgba(${edgeRgb[0]}, ${edgeRgb[1]}, ${edgeRgb[2]}, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = a.hub || b.hub ? 1.15 : 0.75;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
             ctx.stroke();
+
+            // Traveling signal packet along hub connections
+            if (!REDUCED_MOTION && (a.hub || b.hub) && dist > 55) {
+              const p = (t * 0.45 + (i + j) * 0.17) % 1;
+              const px = a.x + dx * p;
+              const py = a.y + dy * p;
+              ctx.fillStyle = isDark
+                ? `rgba(56, 189, 248, ${(alpha * 2.8).toFixed(3)})`
+                : `rgba(2, 132, 199, ${(alpha * 2.4).toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(px, py, 1.5, 0, Math.PI * 2);
+              ctx.fill();
+            }
           }
         }
       }
 
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
-        ctx.fillStyle = n.hub ? hubColor : nodeColor;
+        const pulse = n.hub ? 1 + Math.sin(t * 2.4 + n.phase) * 0.25 : 1;
+        ctx.globalAlpha = isDark ? (n.hub ? 0.8 : 0.45) : n.hub ? 0.6 : 0.32;
+        ctx.fillStyle = n.color;
         ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.arc(n.x, n.y, n.r * pulse, 0, Math.PI * 2);
         ctx.fill();
       }
+      ctx.globalAlpha = 1;
 
-      if (!reducedMotion) {
+      if (!REDUCED_MOTION) {
         rafId = window.requestAnimationFrame(drawFrame);
       }
     }
 
     resize();
-    drawFrame();
+    rafId = window.requestAnimationFrame(drawFrame);
 
     let resizeTimer;
     window.addEventListener("resize", () => {
@@ -486,19 +670,552 @@
       resizeTimer = setTimeout(() => {
         if (rafId) cancelAnimationFrame(rafId);
         resize();
-        drawFrame();
+        rafId = window.requestAnimationFrame(drawFrame);
+      }, 150);
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     5. Interactive 4-Mode Multi-Omics BioVisualizer
+        Modes: singlecell | proteomics | genomics | labloop
+     ------------------------------------------------------------------ */
+  function setupBioVisualizer() {
+    const canvas = document.getElementById("bio-visualizer");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const captionEl = document.getElementById("viz-caption");
+    const sublabelEl = document.getElementById("viz-sublabel");
+    const tabs = Array.from(document.querySelectorAll(".viz-tab"));
+
+    const MODES = {
+      singlecell: {
+        caption: "Single-Cell Manifold (UMAP)",
+        sublabel: "scRNA-seq · Spatial"
+      },
+      proteomics: {
+        caption: "Proteomics Interactome (PPI)",
+        sublabel: "Mass Spec · Complexes"
+      },
+      genomics: {
+        caption: "Genomics & Sequence Helix",
+        sublabel: "DNA · AI Motif Scan"
+      },
+      labloop: {
+        caption: "Lab-in-the-Loop AI Cycle",
+        sublabel: "Closed-Loop Discovery"
+      }
+    };
+
+    const MODE_ORDER = ["singlecell", "proteomics", "genomics", "labloop"];
+    let activeMode = "singlecell";
+    let userLocked = false;
+    let width = 0;
+    let height = 0;
+
+    // Seeded pseudo-random generator for clean, reproducible scientific layouts
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    const rand = mulberry32(4201);
+
+    // Precompute Single-Cell UMAP clusters (normalized [0..1] coordinates)
+    const clusters = [
+      { label: "Neurons", cx: 0.24, cy: 0.34, rx: 0.11, ry: 0.12, color: "#2dd4bf", count: 42 },
+      { label: "Microglia", cx: 0.72, cy: 0.29, rx: 0.1, ry: 0.11, color: "#38bdf8", count: 36 },
+      { label: "Astrocytes", cx: 0.36, cy: 0.73, rx: 0.12, ry: 0.1, color: "#a78bfa", count: 36 },
+      { label: "Mito-Stressed", cx: 0.76, cy: 0.7, rx: 0.1, ry: 0.11, color: "#fbbf24", count: 34 }
+    ];
+
+    const scCells = [];
+    clusters.forEach((c) => {
+      for (let i = 0; i < c.count; i++) {
+        // Box-Muller Gaussian scatter
+        const u1 = Math.max(0.0001, rand());
+        const u2 = rand();
+        const mag = Math.sqrt(-2 * Math.log(u1)) * 0.42;
+        const ang = 2 * Math.PI * u2;
+        scCells.push({
+          bx: c.cx + Math.cos(ang) * mag * c.rx,
+          by: c.cy + Math.sin(ang) * mag * c.ry,
+          color: c.color,
+          r: 1.7 + rand() * 2.1,
+          phase: rand() * Math.PI * 2,
+          speed: 0.7 + rand() * 0.9
+        });
+      }
+    });
+
+    // Precompute Proteomics PPI complexes
+    const ppiHubs = [
+      { label: "Mito-Complex", x: 0.27, y: 0.46, color: "#2dd4bf", spokes: 9 },
+      { label: "OXPHOS Hub", x: 0.56, y: 0.28, color: "#38bdf8", spokes: 8 },
+      { label: "Neuro-PPI", x: 0.74, y: 0.66, color: "#a78bfa", spokes: 9 }
+    ];
+
+    const ppiNodes = [];
+    const ppiEdges = [];
+    ppiHubs.forEach((h, hi) => {
+      const hubIdx = ppiNodes.length;
+      ppiNodes.push({
+        bx: h.x,
+        by: h.y,
+        r: 7.5,
+        color: h.color,
+        hub: true,
+        label: h.label,
+        phase: hi * 1.9
+      });
+      for (let s = 0; s < h.spokes; s++) {
+        const ang = (s / h.spokes) * Math.PI * 2 + hi * 0.4;
+        const radX = 0.085 + rand() * 0.055;
+        const radY = 0.12 + rand() * 0.065;
+        const idx = ppiNodes.length;
+        ppiNodes.push({
+          bx: h.x + Math.cos(ang) * radX,
+          by: h.y + Math.sin(ang) * radY,
+          r: 2.8 + rand() * 1.6,
+          color: h.color,
+          hub: false,
+          phase: rand() * Math.PI * 2
+        });
+        ppiEdges.push([hubIdx, idx, h.color]);
+        if (s > 0 && rand() > 0.45) {
+          ppiEdges.push([idx, idx - 1, h.color]);
+        }
+      }
+    });
+    // Cross-complex bridges
+    const hubIndices = ppiNodes
+      .map((n, idx) => (n.hub ? idx : -1))
+      .filter((idx) => idx >= 0);
+    ppiEdges.push([hubIndices[0], hubIndices[1], "#38bdf8"]);
+    ppiEdges.push([hubIndices[1], hubIndices[2], "#a78bfa"]);
+    ppiEdges.push([hubIndices[0], hubIndices[2], "#2dd4bf"]);
+
+    function setMode(mode) {
+      if (!MODES[mode]) return;
+      activeMode = mode;
+      if (captionEl) captionEl.textContent = MODES[mode].caption;
+      if (sublabelEl) sublabelEl.textContent = MODES[mode].sublabel;
+      tabs.forEach((btn) => {
+        const isActive = btn.dataset.mode === mode;
+        btn.classList.toggle("is-active", isActive);
+        btn.setAttribute("aria-selected", String(isActive));
+      });
+    }
+
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        userLocked = true;
+        setMode(btn.dataset.mode);
+      });
+    });
+
+    if (!REDUCED_MOTION) {
+      setInterval(() => {
+        if (userLocked) return;
+        const nextIdx = (MODE_ORDER.indexOf(activeMode) + 1) % MODE_ORDER.length;
+        setMode(MODE_ORDER[nextIdx]);
+      }, 6500);
+    }
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawPillLabel(text, x, y, color, isDark) {
+      ctx.font = '600 10px "JetBrains Mono", monospace';
+      const padX = 7;
+      const w = ctx.measureText(text).width + padX * 2;
+      const h = 18;
+      ctx.fillStyle = isDark ? "rgba(7, 13, 27, 0.82)" : "rgba(255, 255, 255, 0.88)";
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(x - w / 2, y - h / 2, w, h, 9);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = isDark ? "#f8fafc" : "#0f172a";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, x, y + 0.5);
+    }
+
+    function drawSingleCell(t, isDark) {
+      // Subtle coordinate axes in bottom-left
+      const axX = 18;
+      const axY = height - 16;
+      ctx.strokeStyle = isDark ? "rgba(148, 163, 184, 0.35)" : "rgba(15, 23, 42, 0.25)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(axX, axY - 26);
+      ctx.lineTo(axX, axY);
+      ctx.lineTo(axX + 34, axY);
+      ctx.stroke();
+      ctx.font = '500 9px "JetBrains Mono", monospace';
+      ctx.fillStyle = isDark ? "rgba(148, 163, 184, 0.7)" : "rgba(51, 65, 85, 0.7)";
+      ctx.textAlign = "left";
+      ctx.fillText("UMAP 1", axX + 38, axY + 1);
+      ctx.fillText("UMAP 2", axX - 2, axY - 31);
+
+      // Trajectory manifold curve connecting clusters
+      const p0 = [clusters[0].cx * width, clusters[0].cy * height];
+      const p1 = [clusters[2].cx * width, clusters[2].cy * height];
+      const p2 = [clusters[1].cx * width, clusters[1].cy * height];
+      const p3 = [clusters[3].cx * width, clusters[3].cy * height];
+
+      ctx.save();
+      ctx.setLineDash([4, 5]);
+      ctx.lineDashOffset = -t * 16;
+      ctx.strokeStyle = isDark ? "rgba(248, 250, 252, 0.22)" : "rgba(15, 23, 42, 0.2)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(p0[0], p0[1]);
+      ctx.bezierCurveTo(p1[0], p1[1], p2[0], p2[1], p3[0], p3[1]);
+      ctx.stroke();
+      ctx.restore();
+
+      // Cluster soft halos
+      clusters.forEach((c, idx) => {
+        const cx = c.cx * width;
+        const cy = c.cy * height;
+        const rad = Math.min(width, height) * (0.2 + Math.sin(t * 1.4 + idx) * 0.015);
+        const grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, rad);
+        grad.addColorStop(0, `${c.color}28`);
+        grad.addColorStop(1, `${c.color}00`);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Individual cells
+      scCells.forEach((cell) => {
+        const dx = Math.cos(t * cell.speed + cell.phase) * 3.5;
+        const dy = Math.sin(t * cell.speed * 0.9 + cell.phase) * 3.5;
+        const x = cell.bx * width + dx;
+        const y = cell.by * height + dy;
+        ctx.fillStyle = cell.color;
+        ctx.globalAlpha = 0.55 + Math.sin(t * 2 + cell.phase) * 0.28;
+        ctx.beginPath();
+        ctx.arc(x, y, cell.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+
+      // Trajectory pseudotime pulse
+      const u = (t * 0.22) % 1;
+      const omt = 1 - u;
+      const tx =
+        omt * omt * omt * p0[0] +
+        3 * omt * omt * u * p1[0] +
+        3 * omt * u * u * p2[0] +
+        u * u * u * p3[0];
+      const ty =
+        omt * omt * omt * p0[1] +
+        3 * omt * omt * u * p1[1] +
+        3 * omt * u * u * p2[1] +
+        u * u * u * p3[1];
+      ctx.fillStyle = "#ffffff";
+      ctx.shadowColor = "#2dd4bf";
+      ctx.shadowBlur = 12;
+      ctx.beginPath();
+      ctx.arc(tx, ty, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      // Cluster labels
+      clusters.forEach((c) => {
+        drawPillLabel(c.label, c.cx * width, c.cy * height, c.color, isDark);
+      });
+    }
+
+    function drawProteomics(t, isDark) {
+      const coords = ppiNodes.map((n) => ({
+        ...n,
+        x: n.bx * width + Math.cos(t * (n.hub ? 0.6 : 1.1) + n.phase) * (n.hub ? 2.5 : 4.2),
+        y: n.by * height + Math.sin(t * (n.hub ? 0.7 : 1.0) + n.phase) * (n.hub ? 2.5 : 4.2)
+      }));
+
+      // Edges + interaction pulses
+      ppiEdges.forEach(([i, j, color], ei) => {
+        const a = coords[i];
+        const b = coords[j];
+        const isBridge = a.hub && b.hub;
+        ctx.strokeStyle = isBridge
+          ? isDark
+            ? "rgba(248, 250, 252, 0.32)"
+            : "rgba(15, 23, 42, 0.25)"
+          : `${color}55`;
+        ctx.lineWidth = isBridge ? 1.8 : 1.1;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+
+        // Flowing interaction packet
+        const p = (t * (isBridge ? 0.45 : 0.6) + ei * 0.13) % 1;
+        const px = a.x + (b.x - a.x) * p;
+        const py = a.y + (b.y - a.y) * p;
+        ctx.fillStyle = isBridge ? "#ffffff" : color;
+        ctx.beginPath();
+        ctx.arc(px, py, isBridge ? 2.4 : 1.6, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Nodes
+      coords.forEach((n) => {
+        if (n.hub) {
+          const ringR = n.r + 5 + Math.sin(t * 2.6 + n.phase) * 2.5;
+          ctx.strokeStyle = `${n.color}66`;
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, ringR, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.fillStyle = n.color;
+        ctx.shadowColor = n.color;
+        ctx.shadowBlur = n.hub ? 14 : 6;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        if (n.hub && n.label) {
+          drawPillLabel(n.label, n.x, n.y - 20, n.color, isDark);
+        }
+      });
+    }
+
+    function drawGenomics(t, isDark) {
+      const pairs = 22;
+      const padX = 28;
+      const spanX = width - padX * 2;
+      const cy = height * 0.52;
+      const amp = height * 0.28;
+      const scanX = padX + ((t * 0.24) % 1) * spanX;
+      const baseColors = [
+        ["#2dd4bf", "#38bdf8"],
+        ["#a78bfa", "#fbbf24"]
+      ];
+
+      // Vertical AI motif scanner beam
+      const beamGrad = ctx.createLinearGradient(scanX - 28, 0, scanX + 28, 0);
+      beamGrad.addColorStop(0, "rgba(45, 212, 191, 0)");
+      beamGrad.addColorStop(0.5, isDark ? "rgba(45, 212, 191, 0.24)" : "rgba(13, 148, 136, 0.16)");
+      beamGrad.addColorStop(1, "rgba(45, 212, 191, 0)");
+      ctx.fillStyle = beamGrad;
+      ctx.fillRect(scanX - 28, 16, 56, height - 32);
+
+      ctx.strokeStyle = "rgba(45, 212, 191, 0.6)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(scanX, 22);
+      ctx.lineTo(scanX, height - 22);
+      ctx.stroke();
+
+      const strandA = [];
+      const strandB = [];
+
+      for (let i = 0; i < pairs; i++) {
+        const frac = i / (pairs - 1);
+        const x = padX + frac * spanX;
+        const phase = frac * Math.PI * 3.4 - t * 2.1;
+        const y1 = cy + Math.sin(phase) * amp;
+        const y2 = cy + Math.sin(phase + Math.PI) * amp;
+        const z1 = Math.cos(phase);
+        const z2 = Math.cos(phase + Math.PI);
+        const pairCol = baseColors[i % 2];
+        const nearScan = Math.abs(x - scanX) < 26;
+
+        strandA.push({ x, y: y1, z: z1 });
+        strandB.push({ x, y: y2, z: z2 });
+
+        // Base-pair rung
+        const midY = (y1 + y2) / 2;
+        ctx.lineWidth = nearScan ? 2.4 : 1.5;
+        ctx.globalAlpha = nearScan ? 0.95 : 0.45 + Math.abs(z1) * 0.35;
+
+        ctx.strokeStyle = pairCol[0];
+        ctx.beginPath();
+        ctx.moveTo(x, y1);
+        ctx.lineTo(x, midY);
+        ctx.stroke();
+
+        ctx.strokeStyle = pairCol[1];
+        ctx.beginPath();
+        ctx.moveTo(x, midY);
+        ctx.lineTo(x, y2);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      // Twin backbones
+      [
+        { pts: strandA, color: "#2dd4bf" },
+        { pts: strandB, color: "#38bdf8" }
+      ].forEach(({ pts, color }) => {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        pts.forEach((pt, idx) => {
+          if (idx === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        });
+        ctx.stroke();
+
+        pts.forEach((pt) => {
+          const depth = (pt.z + 1) * 0.5;
+          ctx.fillStyle = color;
+          ctx.globalAlpha = 0.35 + depth * 0.65;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 2.2 + depth * 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      });
+      ctx.globalAlpha = 1;
+
+      drawPillLabel("AI Motif Scan · ATGC", Math.min(width - 78, Math.max(78, scanX)), 22, "#2dd4bf", isDark);
+    }
+
+    function drawLabLoop(t, isDark) {
+      const cx = width / 2;
+      const cy = height / 2;
+      const rx = Math.min(width * 0.34, 136);
+      const ry = Math.min(height * 0.32, 74);
+
+      // Orbital closed-loop path
+      ctx.strokeStyle = isDark ? "rgba(45, 212, 191, 0.25)" : "rgba(13, 148, 136, 0.25)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.save();
+      ctx.setLineDash([6, 8]);
+      ctx.lineDashOffset = -t * 32;
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // Center core
+      const coreR = 20 + Math.sin(t * 2.4) * 2.5;
+      const coreGrad = ctx.createRadialGradient(cx, cy, 2, cx, cy, coreR + 14);
+      coreGrad.addColorStop(0, "rgba(45, 212, 191, 0.34)");
+      coreGrad.addColorStop(1, "rgba(45, 212, 191, 0)");
+      ctx.fillStyle = coreGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, coreR + 14, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.font = '700 9.5px "JetBrains Mono", monospace';
+      ctx.fillStyle = isDark ? "#2dd4bf" : "#0d9488";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("LAB-IN-LOOP", cx, cy - 5);
+      ctx.font = '500 8.5px "JetBrains Mono", monospace';
+      ctx.fillStyle = isDark ? "#94a3b8" : "#475569";
+      ctx.fillText("ITERATIVE AI", cx, cy + 8);
+
+      // Orbiting data packets
+      for (let p = 0; p < 3; p++) {
+        const ang = t * 1.15 + (p * Math.PI * 2) / 3;
+        const px = cx + Math.cos(ang) * rx;
+        const py = cy + Math.sin(ang) * ry;
+        ctx.fillStyle = p === 0 ? "#2dd4bf" : p === 1 ? "#38bdf8" : "#a78bfa";
+        ctx.shadowColor = ctx.fillStyle;
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.arc(px, py, 3.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+
+      // 4 Stage Stations
+      const stages = [
+        { label: "Multi-Omics Data", ang: -Math.PI / 2, color: "#2dd4bf" },
+        { label: "Agentic AI & KG", ang: 0, color: "#38bdf8" },
+        { label: "Target Discovery", ang: Math.PI / 2, color: "#a78bfa" },
+        { label: "Wet-Lab Validation", ang: Math.PI, color: "#fbbf24" }
+      ];
+
+      stages.forEach((s) => {
+        const sx = cx + Math.cos(s.ang) * rx;
+        const sy = cy + Math.sin(s.ang) * ry;
+        drawPillLabel(s.label, sx, sy, s.color, isDark);
+      });
+    }
+
+    function render(ts) {
+      const t = REDUCED_MOTION ? 1.2 : (ts || 0) * 0.001;
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      ctx.clearRect(0, 0, width, height);
+
+      if (activeMode === "singlecell") drawSingleCell(t, isDark);
+      else if (activeMode === "proteomics") drawProteomics(t, isDark);
+      else if (activeMode === "genomics") drawGenomics(t, isDark);
+      else drawLabLoop(t, isDark);
+
+      if (!REDUCED_MOTION) {
+        window.requestAnimationFrame(render);
+      }
+    }
+
+    resize();
+    setMode(activeMode);
+    window.requestAnimationFrame(render);
+
+    // Re-render once on click/theme change if reduced motion is active
+    if (REDUCED_MOTION) {
+      tabs.forEach((btn) => btn.addEventListener("click", () => render(1200)));
+      const themeBtn = document.getElementById("theme-toggle");
+      if (themeBtn) themeBtn.addEventListener("click", () => setTimeout(() => render(1200), 20));
+    }
+
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        resize();
+        if (REDUCED_MOTION) render(1200);
       }, 150);
     });
   }
 
   /* Initialize */
   renderProfile();
+  renderMarquee();
   renderAbout();
   renderPillars();
+  renderAISection();
   renderPortals();
   renderExperience();
   renderEducation();
   setupPublicationsUI();
+  setupSpotlightCards();
+  setupScrollProgress();
+  setupRevealObserver();
   setupNavigationAndTheme();
-  setupNetworkCanvas();
+  setupHeroNetworkCanvas();
+  setupBioVisualizer();
 })();

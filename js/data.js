@@ -16,10 +16,8 @@ window.SITE_DATA = {
     institution: "University of Regina",
     institutionUrl: "https://www.uregina.ca/",
     location: "Regina, SK, Canada",
-    // Add your preferred email and optional headshot / CV file paths here:
-    email: "", // e.g., "sakib.hossain@uregina.ca"
-    photo: "", // e.g., "assets/profile.jpg"
-    cvUrl: "", // e.g., "assets/Sakib_Abrar_Hossain_CV.pdf"
+    // Optional headshot file path (e.g., "assets/profile.jpg"):
+    photo: "",
     orcid: "0000-0002-5000-761X",
     scopusId: "57202418009",
     tagline:
@@ -69,7 +67,7 @@ window.SITE_DATA = {
     "My research lies at the intersection of <strong>computational systems biology, bioinformatics, and artificial intelligence</strong>, with a particular focus on understanding the molecular architecture of human diseases.",
     "I integrate <strong>large-scale proteomics, protein–protein interaction networks, structural bioinformatics, and single-cell and spatial omics</strong> to decipher disease mechanisms, particularly in <strong>mitochondrial disorders</strong> and <strong>neurodegenerative diseases</strong>.",
     "My research also extends to <strong>AI-driven drug discovery, molecular modeling, knowledge graph–guided therapeutic discovery</strong>, and the development of <strong>agentic AI frameworks for genomics and proteomics</strong>.",
-    "My overarching goal is to bridge computational innovation and experimental biology, translating complex biological data into mechanistic insights and actionable therapeutic opportunities."
+    "My overarching goal is to bridge computational innovation and experimental biology through <strong>lab-in-the-loop</strong> discovery—iteratively coupling AI-driven hypothesis generation with experimental validation to translate complex biological data into mechanistic insights and actionable therapeutic opportunities."
   ],
 
   keywords: [
@@ -81,11 +79,12 @@ window.SITE_DATA = {
     "Structural Bioinformatics",
     "Single-Cell & Spatial Omics",
     "Mitochondrial Disorders",
-    "Neurodegenerative Diseases",
+    "Neurodegenerative Disease Pathogenesis",
     "AI-Driven Drug Discovery",
     "Molecular Modeling",
     "Knowledge Graph Therapeutics",
     "Agentic AI for Genomics & Proteomics",
+    "Lab-in-the-Loop Discovery",
     "Medical Computer Vision",
     "Biosignal Processing"
   ],
@@ -93,10 +92,10 @@ window.SITE_DATA = {
   researchPillars: [
     {
       number: "01",
-      title: "Proteomics & Interactome Networks",
+      title: "Neurodegenerative & Mitochondrial Disease Pathogenesis",
       description:
-        "Mapping macromolecular assemblies and protein–protein interaction networks from large-scale mass spectrometry proteomics to decode conserved functional communities in mitochondrial and neurodegenerative disorders.",
-      tags: ["Proteomics", "PPI Networks", "Mitochondrial Biology"]
+        "Deciphering the molecular mechanisms of neurodegenerative disease pathogenesis and mitochondrial disorders through large-scale mass spectrometry proteomics, protein–protein interaction networks, and conserved macromolecular assemblies.",
+      tags: ["Neurodegenerative Disease Pathogenesis", "Proteomics & PPI", "Mitochondrial Biology"]
     },
     {
       number: "02",
@@ -114,12 +113,51 @@ window.SITE_DATA = {
     },
     {
       number: "04",
-      title: "Agentic AI & Translational Biomedical ML",
+      title: "Agentic AI & Lab-in-the-Loop Discovery",
       description:
-        "Building autonomous agentic AI frameworks for genomics and proteomics analysis alongside deep learning methods for medical imaging, clinical metabolomics, and physiological biosignals.",
-      tags: ["Agentic AI", "Genomics & Proteomics", "Biomedical AI"]
+        "Building autonomous agentic AI frameworks and lab-in-the-loop workflows for genomics and proteomics—tightly coupling computational prediction with experimental feedback alongside biomedical imaging, metabolomics, and biosignal models.",
+      tags: ["Agentic AI", "Lab-in-the-Loop", "Genomics & Proteomics"]
     }
   ],
+
+  aiSystems: {
+    pipeline: [
+      { step: "01", label: "Multi-Omics & Literature", sub: "Proteomics · scRNA-seq · Spatial · Genomics" },
+      { step: "02", label: "Knowledge Graphs & Structure", sub: "PPI Complexes · 3D Modeling · Pathways" },
+      { step: "03", label: "Agentic AI & Deep Learning", sub: "Autonomous Workflows · Target Scoring" },
+      { step: "04", label: "Lab-in-the-Loop Validation", sub: "Experimental Feedback · Iterative Refinement" }
+    ],
+    pillars: [
+      {
+        badge: "Agentic Workflows",
+        title: "Agentic AI for Genomics & Proteomics",
+        description:
+          "Developing autonomous multi-agent AI frameworks that orchestrate bioinformatics tools, integrate proteomics and genomics datasets, perform grounded literature synthesis, and accelerate end-to-end systems biology analysis.",
+        tags: ["Multi-Agent Systems", "Tool-Use LLMs", "Genomics & Proteomics"]
+      },
+      {
+        badge: "Graph Intelligence",
+        title: "Knowledge Graph–Guided Therapeutic Discovery",
+        description:
+          "Constructing heterogeneous biomedical knowledge graphs linking proteins, macromolecular complexes, disease phenotypes, and small molecules to uncover mechanistic targets and drug repurposing candidates.",
+        tags: ["Knowledge Graphs", "Graph ML", "Drug Repurposing"]
+      },
+      {
+        badge: "Closed-Loop AI",
+        title: "Lab-in-the-Loop & Molecular Modeling",
+        description:
+          "Combining structural bioinformatics, protein interaction modeling, and active-learning prioritization in iterative lab-in-the-loop cycles—turning computational predictions into testable experimental hypotheses.",
+        tags: ["Lab-in-the-Loop", "Molecular Modeling", "Structural AI"]
+      },
+      {
+        badge: "Multimodal ML",
+        title: "Explainable & Multimodal Biomedical AI",
+        description:
+          "Applying transformers, deep representation learning, and interpretable AI (SHAP) across high-dimensional single-cell/spatial omics, small-molecule metabolomics, medical imaging, and physiological signals.",
+        tags: ["Explainable AI", "Single-Cell ML", "Multimodal Models"]
+      }
+    ]
+  },
 
   portals: [
     {
@@ -187,128 +225,6 @@ window.SITE_DATA = {
       portalUrl: "https://babulab-uofr.shinyapps.io/scov2db/",
       portalLabel: "Interactive Portal (scov2db)",
       tags: ["Interactomics", "Mass Spectrometry", "Babu Lab"]
-    },
-    {
-      title:
-        "A Comprehensive Machine Learning Approach for COVID-19 Target Discovery in the Small-Molecule Metabolome",
-      authors:
-        "M. S. I. Sumon, M. S. A. Hossain, H. Al-Sulaiti, H. M. Yassine, M. E. H. Chowdhury, et al.",
-      venue: "Metabolites",
-      year: 2025,
-      category: "systems-biology",
-      categoryLabel: "Systems Biology & Omics",
-      featured: true,
-      url: "https://scholar.google.com/citations?user=KjJ28s4AAAAJ",
-      tags: ["Metabolomics", "Target Discovery", "Explainable AI"]
-    },
-    {
-      title:
-        "CardioTabNet: A novel hybrid transformer model for heart disease prediction using tabular medical data",
-      authors:
-        "M. S. I. Sumon, M. S. B. Islam, M. S. Rahman, M. S. A. Hossain, et al.",
-      venue: "Health Information Science and Systems",
-      year: 2025,
-      category: "clinical-ml",
-      categoryLabel: "Biosignals & Clinical ML",
-      featured: false,
-      url: "https://scholar.google.com/citations?user=KjJ28s4AAAAJ",
-      tags: ["Transformers", "Clinical Informatics", "Cardiology"]
-    },
-    {
-      title:
-        "Classification of glioma grade and Ki-67 level prediction in MRI data: A SHAP-driven interpretation",
-      authors: "E. H. Bhuiyan, M. M. Khan, S. A. Hossain, et al.",
-      venue: "Computerized Medical Imaging and Graphics",
-      year: 2025,
-      category: "medical-ai",
-      categoryLabel: "Medical AI & Imaging",
-      featured: false,
-      url: "https://scholar.google.com/citations?user=KjJ28s4AAAAJ",
-      tags: ["Neuro-Oncology", "MRI", "Explainable AI"]
-    },
-    {
-      title:
-        "Enhancing Influenza Detection through Integrative Machine Learning and Nasopharyngeal Metabolomic Profiling",
-      authors: "S. A. Hossain, et al.",
-      venue: "Diagnostics",
-      year: 2024,
-      category: "systems-biology",
-      categoryLabel: "Systems Biology & Omics",
-      featured: false,
-      url: "https://scholar.google.com/citations?user=KjJ28s4AAAAJ",
-      tags: ["Metabolomics", "Biomarker Discovery", "Machine Learning"]
-    },
-    {
-      title:
-        "TB-CXRNet: Tuberculosis and Drug-Resistant Tuberculosis Detection Technique Using Chest X-ray Images",
-      authors: "S. A. Hossain, M. E. H. Chowdhury, et al.",
-      venue: "Cognitive Computation",
-      year: 2024,
-      category: "medical-ai",
-      categoryLabel: "Medical AI & Imaging",
-      featured: false,
-      url: "https://scholar.google.com/citations?user=KjJ28s4AAAAJ",
-      tags: ["Medical Imaging", "Deep Learning", "Drug Resistance"]
-    },
-    {
-      title:
-        "Deep Learning Framework for Liver Segmentation from T1-Weighted MRI Images",
-      authors: "M. S. A. Hossain, et al.",
-      venue: "Sensors",
-      year: 2023,
-      category: "medical-ai",
-      categoryLabel: "Medical AI & Imaging",
-      featured: false,
-      url: "https://scholar.google.com/citations?user=KjJ28s4AAAAJ",
-      tags: ["MRI Segmentation", "Computer Vision"]
-    },
-    {
-      title:
-        "A Deep Learning-Based Automatic Segmentation and 3D Visualization Technique for Intracranial Hemorrhage Detection Using Computed Tomography Images",
-      authors: "M. S. A. Hossain, et al.",
-      venue: "Diagnostics",
-      year: 2023,
-      category: "medical-ai",
-      categoryLabel: "Medical AI & Imaging",
-      featured: false,
-      url: "https://scholar.google.com/citations?user=KjJ28s4AAAAJ",
-      tags: ["Neuroimaging", "CT Segmentation", "3D Visualization"]
-    },
-    {
-      title:
-        "BIO-CXRNET: A robust multimodal stacking machine learning technique for mortality risk prediction of COVID-19 patients using chest X-ray images and clinical data",
-      authors: "T. Rahman, M. S. A. Hossain, M. E. H. Chowdhury, et al.",
-      venue: "Multimodal Clinical AI Study",
-      year: 2023,
-      category: "clinical-ml",
-      categoryLabel: "Biosignals & Clinical ML",
-      featured: false,
-      url: "https://scholar.google.com/citations?user=KjJ28s4AAAAJ",
-      tags: ["Multimodal AI", "Clinical Risk Prediction"]
-    },
-    {
-      title:
-        "Emotional State Classification from MUSIC-Based Features of Multichannel EEG Signals",
-      authors: "M. S. A. Hossain, et al.",
-      venue: "Bioengineering",
-      year: 2023,
-      category: "clinical-ml",
-      categoryLabel: "Biosignals & Clinical ML",
-      featured: false,
-      url: "https://scholar.google.com/citations?user=KjJ28s4AAAAJ",
-      tags: ["EEG", "Biosignal Processing", "Neural Engineering"]
-    },
-    {
-      title:
-        "QUCoughScope: An Intelligent Application to Detect COVID-19 Patients Using Cough and Breath Sounds",
-      authors: "M. S. A. Hossain, M. E. H. Chowdhury, et al.",
-      venue: "Diagnostics",
-      year: 2022,
-      category: "clinical-ml",
-      categoryLabel: "Biosignals & Clinical ML",
-      featured: false,
-      url: "https://scholar.google.com/citations?user=KjJ28s4AAAAJ",
-      tags: ["Acoustic Biomarkers", "Digital Health", "Deep Learning"]
     }
   ],
 
@@ -336,17 +252,6 @@ window.SITE_DATA = {
         "Built machine learning pipelines for physiological biosignals (EEG, ECG, PPG), clinical electronic health records, and small-molecule metabolomics biomarker discovery.",
         "Contributed to comparative bacterial genomics and genome-wide association studies (GWAS) targeting antimicrobial resistance (AMR)."
       ]
-    },
-    {
-      role: "Bioinformatics & Biomedical AI Research Collaborator",
-      organization: "Academic & Genomic Research Collaborations (NGRI / Clinical Partners)",
-      organizationUrl: "",
-      location: "Dhaka, Bangladesh · International",
-      period: "Prior & Ongoing Collaborations",
-      highlights: [
-        "Collaborated on bacterial genome characterization, clinical informatics, and multimodal predictive modeling for respiratory, cardiovascular, and neurological conditions.",
-        "Authored peer-reviewed studies spanning biomedical engineering, EEG signal processing, and translational healthcare AI."
-      ]
     }
   ],
 
@@ -361,7 +266,7 @@ window.SITE_DATA = {
     },
     {
       degree: "M.S. in Biochemistry",
-      status: "Completed",
+      status: "",
       institution: "University of Regina — Department of Biochemistry",
       location: "Regina, SK, Canada",
       details:
@@ -369,7 +274,7 @@ window.SITE_DATA = {
     },
     {
       degree: "M.S. in Computer Science and Engineering",
-      status: "Completed",
+      status: "",
       institution: "", // Optional: add university name & graduation year
       location: "",
       details:
@@ -377,7 +282,7 @@ window.SITE_DATA = {
     },
     {
       degree: "B.S. in Biomedical Engineering",
-      status: "Completed",
+      status: "",
       institution: "", // Optional: add university name & graduation year
       location: "",
       details:
