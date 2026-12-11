@@ -14,6 +14,30 @@
     content="PhD Researcher in Computational Systems Biology at the Babu Lab, Department of Biochemistry, University of Regina."
   />
   <meta property="og:type" content="website" />
+  <link rel="alternate" type="text/plain" href="llms.txt" title="LLM-friendly plain text profile" />
+  <link rel="alternate" type="application/json" href="profile.json" title="Structured JSON profile for AI agents" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Sakib Abrar Hossain",
+      "jobTitle": "PhD Researcher in Computational Systems Biology",
+      "url": "https://biostoicstician.github.io/",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Babu Lab, Department of Biochemistry, University of Regina",
+        "url": "https://babulab.ca/"
+      },
+      "sameAs": [
+        "https://scholar.google.com/citations?user=KjJ28s4AAAAJ",
+        "https://www.researchgate.net/profile/Sakib-Hossain-27",
+        "https://www.linkedin.com/in/sakib-abrar-hossain-765773185/",
+        "https://orcid.org/0000-0002-5000-761X",
+        "https://github.com/BioStoicStician",
+        "https://babulab.ca/"
+      ]
+    }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -41,12 +65,21 @@
       <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
         <a href="#about">Research</a>
         <a href="#research">Areas</a>
-        <a href="#ai">AI</a>
         <a href="#portals">Portals</a>
         <a href="#publications">Publications</a>
         <a href="#experience">Experience</a>
         <a href="#education">Education</a>
         <a href="#contact">Contact</a>
+        <button
+          class="nav-ai-btn"
+          id="ai-agent-open"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="ai-agent-modal"
+        >
+          <span class="nav-ai-dot" aria-hidden="true"></span>
+          <span>For AI Agents</span>
+        </button>
       </nav>
 
       <div class="header-actions">
@@ -213,6 +246,14 @@
                 Google Scholar ↗
               </a>
               <a
+                href="https://www.researchgate.net/profile/Sakib-Hossain-27"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary btn-sm"
+              >
+                ResearchGate ↗
+              </a>
+              <a
                 href="https://www.linkedin.com/in/sakib-abrar-hossain-765773185/"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -268,27 +309,11 @@
       </div>
     </section>
 
-    <!-- Artificial Intelligence -->
-    <section class="section ai-section" id="ai">
-      <div class="container">
-        <div class="section-header" data-reveal>
-          <span class="section-kicker">03 / Artificial Intelligence</span>
-          <h2 class="section-title">AI for Computational Biology</h2>
-          <p class="section-lead">
-            Designing agentic AI frameworks, biomedical knowledge graphs, and lab-in-the-loop machine learning systems that turn multi-omics complexity into therapeutic discovery.
-          </p>
-        </div>
-
-        <div class="ai-pipeline" id="ai-pipeline" data-reveal aria-label="AI lab-in-the-loop discovery pipeline"></div>
-        <div class="ai-grid" id="ai-grid"></div>
-      </div>
-    </section>
-
     <!-- Interactive Web Portals & Databases -->
-    <section class="section section-tinted" id="portals">
+    <section class="section" id="portals">
       <div class="container">
         <div class="section-header" data-reveal>
-          <span class="section-kicker">04 / Bioinformatics Resources</span>
+          <span class="section-kicker">03 / Bioinformatics Resources</span>
           <h2 class="section-title">Interactive Web Portals &amp; Databases</h2>
           <p class="section-lead">
             Public R Shiny web portals I designed and built for exploring large-scale proteomics and interactome studies from the Babu Lab.
@@ -300,11 +325,11 @@
     </section>
 
     <!-- Publications -->
-    <section class="section" id="publications">
+    <section class="section section-tinted" id="publications">
       <div class="container">
         <div class="section-header section-header-row" data-reveal>
           <div>
-            <span class="section-kicker">05 / Scholarship</span>
+            <span class="section-kicker">04 / Scholarship</span>
             <h2 class="section-title">Selected Publications</h2>
             <p class="section-lead">
               Featured systems proteomics and interactomics studies in <em>Nature Communications</em>. See Google Scholar or ResearchGate for the complete publication list.
@@ -364,11 +389,11 @@
     </section>
 
     <!-- Experience -->
-    <section class="section section-tinted" id="experience">
+    <section class="section" id="experience">
       <div class="container">
         <div class="section-header section-header-row" data-reveal>
           <div>
-            <span class="section-kicker">06 / Career</span>
+            <span class="section-kicker">05 / Career</span>
             <h2 class="section-title">Research Experience</h2>
             <p class="section-lead">
               Interdisciplinary research spanning computational systems biology, proteomics, and translational medical AI.
@@ -389,10 +414,10 @@
     </section>
 
     <!-- Education -->
-    <section class="section" id="education">
+    <section class="section section-tinted" id="education">
       <div class="container">
         <div class="section-header" data-reveal>
-          <span class="section-kicker">07 / Academic Background</span>
+          <span class="section-kicker">06 / Academic Background</span>
           <h2 class="section-title">Education</h2>
           <p class="section-lead">
             Cross-disciplinary training uniting biomedical engineering, computer science, biochemistry, and computational systems biology.
@@ -404,14 +429,16 @@
     </section>
 
     <!-- Contact -->
-    <section class="section section-tinted" id="contact">
+    <section class="section" id="contact">
       <div class="container">
         <div class="contact-card spotlight-card" data-reveal>
           <div class="contact-copy">
-            <span class="section-kicker">08 / Connect</span>
-            <h2 class="section-title">Collaborations &amp; Inquiries</h2>
+            <span class="section-kicker">07 / Connect</span>
+            <h2 class="section-title">Connect</h2>
             <p class="section-lead">
-              Open to research collaborations in computational systems biology, proteomics interactomics, structural bioinformatics, single-cell/spatial omics, neurodegenerative disease pathogenesis, and lab-in-the-loop agentic AI.
+              Feel free to connect with me through
+              <a href="https://www.linkedin.com/in/sakib-abrar-hossain-765773185/" target="_blank" rel="noopener noreferrer" class="inline-link">LinkedIn</a>,
+              or explore my academic profiles and lab links.
             </p>
 
             <div class="contact-details">
@@ -446,9 +473,66 @@
         <a href="https://www.researchgate.net/profile/Sakib-Hossain-27" target="_blank" rel="noopener noreferrer">ResearchGate</a>
         <span aria-hidden="true">·</span>
         <a href="https://www.linkedin.com/in/sakib-abrar-hossain-765773185/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <span aria-hidden="true">·</span>
+        <a href="llms.txt" target="_blank" rel="noopener noreferrer">llms.txt</a>
+        <span aria-hidden="true">·</span>
+        <a href="profile.json" target="_blank" rel="noopener noreferrer">profile.json</a>
       </p>
     </div>
   </footer>
+
+  <!-- For AI Agents: Machine-Readable Modal -->
+  <div
+    class="ai-modal-backdrop"
+    id="ai-agent-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="ai-modal-title"
+    hidden
+  >
+    <div class="ai-modal-panel">
+      <div class="ai-modal-header">
+        <div>
+          <span class="ai-modal-kicker">Machine-Readable Profile</span>
+          <h2 class="ai-modal-title" id="ai-modal-title">For AI Agents &amp; LLMs</h2>
+        </div>
+        <button class="icon-btn" id="ai-agent-close" type="button" aria-label="Close AI reader">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <p class="ai-modal-lead">
+        Clean, structured context optimized for AI assistants, research agents, and crawlers—zero visual noise, ready to copy or fetch directly.
+      </p>
+
+      <div class="ai-modal-toolbar">
+        <div class="ai-format-tabs" role="tablist" aria-label="Machine-readable format">
+          <button class="ai-format-tab is-active" type="button" role="tab" aria-selected="true" data-format="markdown">
+            Markdown (llms.txt)
+          </button>
+          <button class="ai-format-tab" type="button" role="tab" aria-selected="false" data-format="json">
+            JSON (profile.json)
+          </button>
+        </div>
+
+        <div class="ai-modal-actions">
+          <button class="btn btn-primary btn-sm" id="ai-copy-btn" type="button">
+            Copy for LLM
+          </button>
+          <a class="btn btn-secondary btn-sm" href="llms.txt" target="_blank" rel="noopener noreferrer">
+            Raw llms.txt ↗
+          </a>
+          <a class="btn btn-secondary btn-sm" href="profile.json" target="_blank" rel="noopener noreferrer">
+            Raw JSON ↗
+          </a>
+        </div>
+      </div>
+
+      <pre class="ai-modal-code"><code id="ai-modal-output"></code></pre>
+    </div>
+  </div>
 
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>

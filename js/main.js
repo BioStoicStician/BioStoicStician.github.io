@@ -198,41 +198,202 @@
       .join("");
   }
 
-  function renderAISection() {
-    const ai = data.aiSystems;
-    if (!ai) return;
+  function stripTags(html) {
+    return String(html).replace(/<[^>]+>/g, "");
+  }
 
-    const pipeEl = document.getElementById("ai-pipeline");
-    if (pipeEl && Array.isArray(ai.pipeline)) {
-      pipeEl.innerHTML = ai.pipeline
-        .map(
-          (item, idx) => `
-          <div class="ai-step spotlight-card" style="--step-delay: ${idx * 450}ms">
-            <span class="ai-step-num">${escapeHtml(item.step)}</span>
-            <span class="ai-step-label">${escapeHtml(item.label)}</span>
-            <span class="ai-step-sub">${escapeHtml(item.sub)}</span>
-          </div>`
-        )
-        .join("");
+  function buildAIMarkdown() {
+    const p = data.profile;
+    const lines = [
+      `# ${p.name}`,
+      "",
+      `> ${p.role} — ${p.department}, ${p.labName}, ${p.institution}, ${p.location}.`,
+      "",
+      "## Canonical URLs",
+      "- Website: https://biostoicstician.github.io/",
+      "- AI-Friendly Text (llms.txt): https://biostoicstician.github.io/llms.txt",
+      "- Structured JSON Profile: https://biostoicstician.github.io/profile.json",
+      ...data.links.map((l) => `- ${l.label}: ${l.url}`),
+      "",
+      "## Research Overview",
+      ...data.about.map((para) => `${stripTags(para)}\n`),
+      "## Research Keywords",
+      ...data.keywords.map((kw) => `- ${kw}`),
+      "",
+      "## Research Areas",
+      ...data.researchPillars.map(
+        (a, i) => `${i + 1}. **${a.title}**: ${a.description}`
+      ),
+      "",
+      "## Interactive Web Portals & Databases (Lead Developer · R Shiny)",
+      ...data.portals.map(
+        (pt) =>
+          `- **${pt.name} (\`${pt.slug}\`)** [${pt.status}]: ${pt.url}\n  ${pt.description}`
+      ),
+      "",
+      "## Selected Publications",
+      ...data.publications.map(
+        (pub) =>
+          `- **${pub.year}** — ${pub.authors}. *${pub.title}*. **${pub.venue}**.${
+            pub.portalUrl ? ` Portal: ${pub.portalUrl}` : ""
+          }`
+      ),
+      "",
+      "## Research Experience",
+      ...data.experience.map(
+        (exp) =>
+          `- **${exp.role}** — ${exp.organization}, ${exp.location} (${exp.period})\n` +
+          exp.highlights.map((h) => `  - ${h}`).join("\n")
+      ),
+      "",
+      "## Education",
+      ...data.education.map((edu) => {
+        const meta = [edu.institution, edu.location].filter(Boolean).join(", ");
+        const status = edu.status ? ` (${edu.status})` : "";
+        return `- **${edu.degree}**${status}${meta ? ` — ${meta}` : ""}`;
+      })
+    ];
+    return lines.join("\n");
+  }
+
+  function buildAIJson() {
+    const p = data.profile;
+    return JSON.stringify(
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: p.name,
+        jobTitle: p.role,
+        url: "https://biostoicstician.github.io/",
+        affiliation: {
+          "@type": "Organization",
+          name: `${p.labName}, ${p.department}, ${p.institution}`,
+          url: p.labUrl,
+          location: p.location
+        },
+        identifiers: {
+          orcid: p.orcid,
+          scopus: p.scopusId
+        },
+        sameAs: data.links.map((l) => l.url),
+        researchOverview: data.about.map(stripTags),
+        keywords: data.keywords,
+        researchAreas: data.researchPillars.map((a) => ({
+          title: a.title,
+          description: a.description,
+          tags: a.tags
+        })),
+        interactivePortals: data.portals.map((pt) => ({
+          name: pt.name,
+          slug: pt.slug,
+          url: pt.url,
+          status: pt.status,
+          published: pt.published,
+          role: pt.role,
+          description: pt.description
+        })),
+        selectedPublications: data.publications.map((pub) => ({
+          title: pub.title,
+          authors: pub.authors,
+          venue: pub.venue,
+          year: pub.year,
+          portalUrl: pub.portalUrl || null
+        })),
+        experience: data.experience,
+        education: data.education.map((e) => ({
+          degree: e.degree,
+          ...(e.status ? { status: e.status } : {}),
+          ...(e.institution ? { institution: e.institution } : {}),
+          ...(e.location ? { location: e.location } : {})
+        }))
+      },
+      null,
+      2
+    );
+  }
+
+  function setupAIAgentModal() {
+    const openBtn = document.getElementById("ai-agent-open");
+    const closeBtn = document.getElementById("ai-agent-close");
+    const modal = document.getElementById("ai-agent-modal");
+    const outputEl = document.getElementById("ai-modal-output");
+    const copyBtn = document.getElementById("ai-copy-btn");
+    const formatTabs = Array.from(document.querySelectorAll(".ai-format-tab"));
+    if (!modal || !outputEl) return;
+
+    let currentFormat = "markdown";
+    const cache = {
+      markdown: buildAIMarkdown(),
+      json: buildAIJson()
+    };
+
+    function renderFormat(fmt) {
+      currentFormat = fmt;
+      outputEl.textContent = cache[fmt] || "";
+      formatTabs.forEach((tab) => {
+        const active = tab.dataset.format === fmt;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", String(active));
+      });
     }
 
-    const gridEl = document.getElementById("ai-grid");
-    if (gridEl && Array.isArray(ai.pillars)) {
-      gridEl.innerHTML = ai.pillars
-        .map(
-          (card, idx) => `
-          <article class="ai-card spotlight-card" data-reveal style="--reveal-delay: ${idx * 80}ms">
-            <div class="ai-card-head">
-              <span class="ai-badge">${escapeHtml(card.badge)}</span>
-            </div>
-            <h3 class="ai-card-title">${escapeHtml(card.title)}</h3>
-            <p class="ai-card-desc">${escapeHtml(card.description)}</p>
-            <div class="tag-row">
-              ${(card.tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
-            </div>
-          </article>`
-        )
-        .join("");
+    function openModal() {
+      renderFormat(currentFormat);
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      const nav = document.getElementById("site-nav");
+      const menuBtn = document.getElementById("menu-toggle");
+      if (nav) nav.classList.remove("is-open");
+      if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeModal() {
+      modal.hidden = true;
+      document.body.style.overflow = "";
+      if (openBtn) openBtn.focus();
+    }
+
+    if (openBtn) openBtn.addEventListener("click", openModal);
+    if (closeBtn) closeBtn.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.hidden) closeModal();
+    });
+
+    formatTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        renderFormat(tab.dataset.format || "markdown");
+      });
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
+        const text = cache[currentFormat] || "";
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (_) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = "Copied ✓";
+        setTimeout(() => {
+          copyBtn.textContent = orig;
+        }, 1800);
+      });
+    }
+
+    if (window.location.hash === "#for-ai-agents") {
+      openModal();
     }
   }
 
@@ -1207,11 +1368,11 @@
   renderMarquee();
   renderAbout();
   renderPillars();
-  renderAISection();
   renderPortals();
   renderExperience();
   renderEducation();
   setupPublicationsUI();
+  setupAIAgentModal();
   setupSpotlightCards();
   setupScrollProgress();
   setupRevealObserver();

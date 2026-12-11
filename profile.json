@@ -1,0 +1,100 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Sakib Abrar Hossain",
+  "jobTitle": "PhD Researcher in Computational Systems Biology",
+  "url": "https://biostoicstician.github.io/",
+  "affiliation": {
+    "@type": "Organization",
+    "name": "Babu Lab, Department of Biochemistry, University of Regina",
+    "url": "https://babulab.ca/",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Regina",
+      "addressRegion": "SK",
+      "addressCountry": "CA"
+    }
+  },
+  "sameAs": [
+    "https://scholar.google.com/citations?user=KjJ28s4AAAAJ",
+    "https://www.researchgate.net/profile/Sakib-Hossain-27",
+    "https://www.linkedin.com/in/sakib-abrar-hossain-765773185/",
+    "https://orcid.org/0000-0002-5000-761X",
+    "https://github.com/BioStoicStician",
+    "https://babulab.ca/"
+  ],
+  "identifier": {
+    "orcid": "0000-0002-5000-761X",
+    "scopus": "57202418009"
+  },
+  "knowsAbout": [
+    "Computational Systems Biology",
+    "Bioinformatics",
+    "Artificial Intelligence",
+    "Large-Scale Proteomics",
+    "Protein-Protein Interaction Networks",
+    "Structural Bioinformatics",
+    "Single-Cell and Spatial Omics",
+    "Mitochondrial Disorders",
+    "Neurodegenerative Disease Pathogenesis",
+    "AI-Driven Drug Discovery",
+    "Molecular Modeling",
+    "Knowledge Graph Therapeutics",
+    "Agentic AI for Genomics and Proteomics",
+    "Lab-in-the-Loop Discovery"
+  ],
+  "researchPortals": [
+    {
+      "name": "Yeast Mitochondrial Connectivity Portal",
+      "slug": "yeastportaldb",
+      "url": "https://babulab-uofr.shinyapps.io/yeastportaldb/",
+      "status": "Published — Nature Communications (2026)",
+      "technology": "R Shiny"
+    },
+    {
+      "name": "SARS-CoV-2 Human Interactome Portal",
+      "slug": "scov2db",
+      "url": "https://babulab-uofr.shinyapps.io/scov2db/",
+      "status": "Published — Nature Communications (2025)",
+      "technology": "R Shiny"
+    },
+    {
+      "name": "E. coli Essentiality & Systems Portal",
+      "slug": "ecoliessportal",
+      "url": "https://babulab-uofr.shinyapps.io/ecoliessportal/",
+      "status": "Manuscript in Preparation",
+      "technology": "R Shiny"
+    }
+  ],
+  "selectedPublications": [
+    {
+      "title": "Global mitochondrial connectivity map reveals the landscape of yeast functional assemblies and conserved protein communities",
+      "venue": "Nature Communications",
+      "year": 2026,
+      "portalUrl": "https://babulab-uofr.shinyapps.io/yeastportaldb/"
+    },
+    {
+      "title": "Human protein interaction networks of ancestral and variant SARS-CoV-2 in organ-specific cells and bodily fluids",
+      "venue": "Nature Communications",
+      "year": 2025,
+      "portalUrl": "https://babulab-uofr.shinyapps.io/scov2db/"
+    }
+  ],
+  "education": [
+    {
+      "degree": "PhD in Computational Systems Biology",
+      "status": "In Progress",
+      "institution": "University of Regina, Department of Biochemistry (Babu Lab)"
+    },
+    {
+      "degree": "MSc in Biochemistry",
+      "institution": "University of Regina, Department of Biochemistry"
+    },
+    {
+      "degree": "MSc in Computer Science and Engineering"
+    },
+    {
+      "degree": "BSc in Biomedical Engineering"
+    }
+  ]
+}

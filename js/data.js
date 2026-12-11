@@ -113,51 +113,12 @@ window.SITE_DATA = {
     },
     {
       number: "04",
-      title: "Agentic AI & Lab-in-the-Loop Discovery",
+      title: "Lab-in-the-Loop & Agentic AI Discovery",
       description:
-        "Building autonomous agentic AI frameworks and lab-in-the-loop workflows for genomics and proteomics—tightly coupling computational prediction with experimental feedback alongside biomedical imaging, metabolomics, and biosignal models.",
-      tags: ["Agentic AI", "Lab-in-the-Loop", "Genomics & Proteomics"]
+        "Building lab-in-the-loop workflows and autonomous agentic AI frameworks for genomics and proteomics—iteratively coupling computational prediction with wet-lab experimental feedback alongside biomedical imaging, metabolomics, and biosignal models.",
+      tags: ["Lab-in-the-Loop", "Agentic AI", "Genomics & Proteomics"]
     }
   ],
-
-  aiSystems: {
-    pipeline: [
-      { step: "01", label: "Multi-Omics & Literature", sub: "Proteomics · scRNA-seq · Spatial · Genomics" },
-      { step: "02", label: "Knowledge Graphs & Structure", sub: "PPI Complexes · 3D Modeling · Pathways" },
-      { step: "03", label: "Agentic AI & Deep Learning", sub: "Autonomous Workflows · Target Scoring" },
-      { step: "04", label: "Lab-in-the-Loop Validation", sub: "Experimental Feedback · Iterative Refinement" }
-    ],
-    pillars: [
-      {
-        badge: "Agentic Workflows",
-        title: "Agentic AI for Genomics & Proteomics",
-        description:
-          "Developing autonomous multi-agent AI frameworks that orchestrate bioinformatics tools, integrate proteomics and genomics datasets, perform grounded literature synthesis, and accelerate end-to-end systems biology analysis.",
-        tags: ["Multi-Agent Systems", "Tool-Use LLMs", "Genomics & Proteomics"]
-      },
-      {
-        badge: "Graph Intelligence",
-        title: "Knowledge Graph–Guided Therapeutic Discovery",
-        description:
-          "Constructing heterogeneous biomedical knowledge graphs linking proteins, macromolecular complexes, disease phenotypes, and small molecules to uncover mechanistic targets and drug repurposing candidates.",
-        tags: ["Knowledge Graphs", "Graph ML", "Drug Repurposing"]
-      },
-      {
-        badge: "Closed-Loop AI",
-        title: "Lab-in-the-Loop & Molecular Modeling",
-        description:
-          "Combining structural bioinformatics, protein interaction modeling, and active-learning prioritization in iterative lab-in-the-loop cycles—turning computational predictions into testable experimental hypotheses.",
-        tags: ["Lab-in-the-Loop", "Molecular Modeling", "Structural AI"]
-      },
-      {
-        badge: "Multimodal ML",
-        title: "Explainable & Multimodal Biomedical AI",
-        description:
-          "Applying transformers, deep representation learning, and interpretable AI (SHAP) across high-dimensional single-cell/spatial omics, small-molecule metabolomics, medical imaging, and physiological signals.",
-        tags: ["Explainable AI", "Single-Cell ML", "Multimodal Models"]
-      }
-    ]
-  },
 
   portals: [
     {
@@ -250,6 +211,7 @@ window.SITE_DATA = {
       highlights: [
         "Engineered deep learning and computer vision frameworks for biomedical imaging across MRI, CT, and chest X-ray modalities (organ/lesion segmentation, disease severity assessment, and 3D visualization).",
         "Built machine learning pipelines for physiological biosignals (EEG, ECG, PPG), clinical electronic health records, and small-molecule metabolomics biomarker discovery.",
+        "Developed embedded engineering solutions, scalable backend services, and DevOps infrastructure to deploy and maintain production research applications and data pipelines.",
         "Contributed to comparative bacterial genomics and genome-wide association studies (GWAS) targeting antimicrobial resistance (AMR)."
       ]
     }
@@ -257,15 +219,15 @@ window.SITE_DATA = {
 
   education: [
     {
-      degree: "Ph.D. in Computational Systems Biology",
+      degree: "PhD in Computational Systems Biology",
       status: "In Progress",
       institution: "University of Regina — Department of Biochemistry (Babu Lab)",
       location: "Regina, SK, Canada",
       details:
-        "Research in large-scale proteomics, protein–protein interaction networks, structural bioinformatics, single-cell/spatial omics, AI-driven drug discovery, and agentic AI for genomics and proteomics."
+        "Research in large-scale proteomics, protein–protein interaction networks, structural bioinformatics, single-cell/spatial omics, neurodegenerative disease pathogenesis, AI-driven drug discovery, and lab-in-the-loop agentic AI."
     },
     {
-      degree: "M.S. in Biochemistry",
+      degree: "MSc in Biochemistry",
       status: "",
       institution: "University of Regina — Department of Biochemistry",
       location: "Regina, SK, Canada",
@@ -273,7 +235,7 @@ window.SITE_DATA = {
         "Graduate research in computational systems biology, proteomics network analysis, and disease mechanisms at the Babu Lab."
     },
     {
-      degree: "M.S. in Computer Science and Engineering",
+      degree: "MSc in Computer Science and Engineering",
       status: "",
       institution: "", // Optional: add university name & graduation year
       location: "",
@@ -281,7 +243,7 @@ window.SITE_DATA = {
         "Graduate training in machine learning, deep learning, biomedical computer vision, and physiological signal processing."
     },
     {
-      degree: "B.S. in Biomedical Engineering",
+      degree: "BSc in Biomedical Engineering",
       status: "",
       institution: "", // Optional: add university name & graduation year
       location: "",

@@ -1,0 +1,77 @@
+# Sakib Abrar Hossain
+
+> PhD Researcher in Computational Systems Biology — Department of Biochemistry, Babu Lab, University of Regina, Regina, SK, Canada.
+
+## Canonical URLs
+- Website: https://biostoicstician.github.io/
+- AI-Friendly Text (this file): https://biostoicstician.github.io/llms.txt
+- Structured JSON Profile: https://biostoicstician.github.io/profile.json
+- Babu Lab (University of Regina): https://babulab.ca/
+- Google Scholar: https://scholar.google.com/citations?user=KjJ28s4AAAAJ
+- ResearchGate: https://www.researchgate.net/profile/Sakib-Hossain-27
+- LinkedIn: https://www.linkedin.com/in/sakib-abrar-hossain-765773185/
+- ORCID: https://orcid.org/0000-0002-5000-761X
+- GitHub: https://github.com/BioStoicStician
+
+## Research Overview
+My research lies at the intersection of computational systems biology, bioinformatics, and artificial intelligence, with a particular focus on understanding the molecular architecture of human diseases.
+
+I integrate large-scale proteomics, protein–protein interaction networks, structural bioinformatics, and single-cell and spatial omics to decipher disease mechanisms, particularly in mitochondrial disorders and neurodegenerative diseases.
+
+My research also extends to AI-driven drug discovery, molecular modeling, knowledge graph–guided therapeutic discovery, and the development of agentic AI frameworks for genomics and proteomics.
+
+My overarching goal is to bridge computational innovation and experimental biology through lab-in-the-loop discovery—iteratively coupling AI-driven hypothesis generation with experimental validation to translate complex biological data into mechanistic insights and actionable therapeutic opportunities.
+
+## Research Keywords
+- Computational Systems Biology
+- Bioinformatics
+- Artificial Intelligence
+- Large-Scale Proteomics
+- Protein–Protein Interaction Networks
+- Structural Bioinformatics
+- Single-Cell & Spatial Omics
+- Mitochondrial Disorders
+- Neurodegenerative Disease Pathogenesis
+- AI-Driven Drug Discovery
+- Molecular Modeling
+- Knowledge Graph Therapeutics
+- Agentic AI for Genomics & Proteomics
+- Lab-in-the-Loop Discovery
+- Medical Computer Vision
+- Biosignal Processing
+
+## Research Areas
+1. **Neurodegenerative & Mitochondrial Disease Pathogenesis**: Deciphering the molecular mechanisms of neurodegenerative disease pathogenesis and mitochondrial disorders through large-scale mass spectrometry proteomics, protein–protein interaction networks, and conserved macromolecular assemblies.
+2. **Structural Bioinformatics & Multi-Omics**: Integrating structural bioinformatics and molecular modeling with single-cell and spatial omics to resolve cellular vulnerability and mechanistic pathways across human disease states.
+3. **AI & Knowledge Graph Therapeutics**: Designing machine learning models, biomedical knowledge graphs, and molecular modeling pipelines to prioritize druggable targets and accelerate therapeutic discovery and repurposing.
+4. **Lab-in-the-Loop & Agentic AI Discovery**: Building lab-in-the-loop workflows and autonomous agentic AI frameworks for genomics and proteomics—iteratively coupling computational prediction with wet-lab experimental feedback alongside biomedical imaging, metabolomics, and biosignal models.
+
+## Interactive Web Portals & Databases (Lead Developer · R Shiny)
+- **Yeast Mitochondrial Connectivity Portal (`yeastportaldb`)** [Published · Nature Communications (2026)]: https://babulab-uofr.shinyapps.io/yeastportaldb/
+  Interactive web database accompanying the global yeast mitochondrial connectivity map (mtPPI networks, heteromeric assemblies, and cross-species conservation of human disease–linked orthologs).
+- **SARS-CoV-2 Human Interactome Portal (`scov2db`)** [Published · Nature Communications (2025)]: https://babulab-uofr.shinyapps.io/scov2db/
+  Interactive bioinformatics portal for exploring human protein interaction networks of ancestral and variant SARS-CoV-2 across organ-specific cells and bodily fluids.
+- **E. coli Essentiality & Systems Portal (`ecoliessportal`)** [Manuscript in Preparation]: https://babulab-uofr.shinyapps.io/ecoliessportal/
+  Interactive data visualization and query platform for exploring Escherichia coli essential gene systems and functional interaction datasets from the Babu Lab (pre-publication resource).
+
+## Selected Publications
+- **2026** — M. Jessulat, S. Phanse, H. Aoki, K. Broderick, Q. Zhang, I. Gomes Castro, N. A. Novales, **S. A. Hossain**, et al., M. Babu. *Global mitochondrial connectivity map reveals the landscape of yeast functional assemblies and conserved protein communities*. **Nature Communications**. Portal: https://babulab-uofr.shinyapps.io/yeastportaldb/
+- **2025** — K. Broderick, M. T. Moutaoufik, **S. A. Hossain**, M. M. Hossain, et al., M. Babu. *Human protein interaction networks of ancestral and variant SARS-CoV-2 in organ-specific cells and bodily fluids*. **Nature Communications**. Portal: https://babulab-uofr.shinyapps.io/scov2db/
+- Full publication list: https://scholar.google.com/citations?user=KjJ28s4AAAAJ
+
+## Research Experience
+- **Graduate Research Assistant & PhD Researcher** — Babu Lab, Department of Biochemistry, University of Regina, Regina, SK, Canada (Aug 2023 – Present)
+  - Doctoral and graduate research in computational systems biology under Dr. Mohan Babu, integrating large-scale proteomics, PPI networks, structural bioinformatics, and single-cell/spatial omics.
+  - Investigating mitochondrial macromolecular assemblies and molecular mechanisms underlying mitochondrial and neurodegenerative disorders.
+  - Developing AI-driven therapeutic discovery pipelines, knowledge graph–guided target prioritization models, and agentic AI workflows for genomics and proteomics.
+- **Research Engineer** — Machine Learning Research Group, Qatar University, Doha, Qatar (Aug 2021 – Jul 2023)
+  - Engineered deep learning and computer vision frameworks for biomedical imaging (MRI, CT, chest X-ray).
+  - Built machine learning pipelines for physiological biosignals (EEG, ECG, PPG), clinical EHRs, and small-molecule metabolomics biomarker discovery.
+  - Developed embedded engineering solutions, backend services, and DevOps infrastructure to deploy and maintain production research applications and data pipelines.
+  - Contributed to comparative bacterial genomics and GWAS targeting antimicrobial resistance (AMR).
+
+## Education
+- **PhD in Computational Systems Biology** (In Progress) — University of Regina, Department of Biochemistry (Babu Lab), Regina, SK, Canada
+- **MSc in Biochemistry** — University of Regina, Department of Biochemistry, Regina, SK, Canada
+- **MSc in Computer Science and Engineering**
+- **BSc in Biomedical Engineering**
