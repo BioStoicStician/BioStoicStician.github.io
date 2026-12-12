@@ -296,7 +296,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=20261212i" />
+  <link rel="stylesheet" href="css/style.css?v=20261212j" />
   <script>
     // Always load in dark theme.
     document.documentElement.setAttribute("data-theme", "dark");
@@ -311,10 +311,10 @@
       <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
         <a href="#about">Research</a>
         <a href="#research">Areas</a>
+        <a href="#publications">Publications</a>
         <a href="#portals">Portals</a>
         <a href="#tools">Tools &amp; Workflows</a>
         <a href="#github">GitHub</a>
-        <a href="#publications">Publications</a>
         <a href="#experience">Experience</a>
         <a href="#education">Education</a>
         <a href="#about-me">About Me</a>
@@ -490,8 +490,95 @@
       </div>
     </section>
 
+    <!-- Publications & Research Impact -->
+    <section class="section" id="publications">
+      <div class="container">
+        <div class="section-header section-header-row" data-reveal>
+          <div>
+            <h2 class="section-title">Publications &amp; Research Impact</h2>
+            <p class="section-lead">
+              Publication metrics, citation indices, coauthor network, and featured systems biology studies in <em>Nature Communications</em>.
+            </p>
+          </div>
+          <div class="pub-external-links">
+            <a
+              href="https://scholar.google.com/citations?user=TB1ACNsAAAAJ"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-sm"
+            >
+              Full List on Google Scholar ↗
+            </a>
+            <a
+              href="https://www.researchgate.net/profile/Sakib-Hossain-27"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary btn-sm"
+            >
+              ResearchGate ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Compact Research Impact Dashboard -->
+        <div class="impact-dashboard" data-reveal>
+          <div class="impact-bar-head">
+            <span class="impact-subhead-label">Research Impact Overview</span>
+            <span class="impact-updated-pill" id="impact-updated">Last updated: December 2026</span>
+          </div>
+
+          <div class="impact-sources" id="impact-sources" aria-label="Citation indices across platforms"></div>
+
+          <div class="impact-metrics-grid" id="impact-metrics" aria-label="Descriptive publication metrics"></div>
+
+          <div class="impact-institutions-block">
+            <div class="impact-subhead">
+              <span class="impact-subhead-label">Coauthor Institutions</span>
+              <span class="impact-subhead-meta">Collaborator Network</span>
+            </div>
+            <ul class="impact-institutions" id="impact-institutions" aria-label="Coauthor institutions from Google Scholar"></ul>
+          </div>
+
+          <p class="impact-footnote" id="impact-footnote"></p>
+        </div>
+
+        <h3 class="pub-subheading" data-reveal>Featured Publications</h3>
+
+        <div class="pub-controls" id="pub-controls">
+          <div class="filter-tabs" role="tablist" aria-label="Filter publications by research domain" id="pub-filters">
+            <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">
+              All
+            </button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="systems-biology">
+              Systems Biology &amp; Omics
+            </button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="medical-ai">
+              Medical AI &amp; Imaging
+            </button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="clinical-ml">
+              Biosignals &amp; Clinical ML
+            </button>
+          </div>
+
+          <div class="pub-search-wrap">
+            <label for="pub-search" class="sr-only">Search publications</label>
+            <input
+              id="pub-search"
+              class="pub-search"
+              type="search"
+              placeholder="Search title, journal, or topic..."
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <ol class="pub-list" id="pub-list"></ol>
+        <p class="empty-state" id="pub-empty" hidden>No publications match your current filter.</p>
+      </div>
+    </section>
+
     <!-- Interactive Web Portals & Databases -->
-    <section class="section" id="portals">
+    <section class="section section-tinted" id="portals">
       <div class="container">
         <div class="section-header" data-reveal>
           <h2 class="section-title">Interactive Web Portals &amp; Databases</h2>
@@ -740,95 +827,8 @@
       </div>
     </section>
 
-    <!-- Publications & Research Impact -->
-    <section class="section" id="publications">
-      <div class="container">
-        <div class="section-header section-header-row" data-reveal>
-          <div>
-            <h2 class="section-title">Publications &amp; Research Impact</h2>
-            <p class="section-lead">
-              Publication metrics, citation indices, coauthor network, and featured systems biology studies in <em>Nature Communications</em>.
-            </p>
-          </div>
-          <div class="pub-external-links">
-            <a
-              href="https://scholar.google.com/citations?user=TB1ACNsAAAAJ"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary btn-sm"
-            >
-              Full List on Google Scholar ↗
-            </a>
-            <a
-              href="https://www.researchgate.net/profile/Sakib-Hossain-27"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-secondary btn-sm"
-            >
-              ResearchGate ↗
-            </a>
-          </div>
-        </div>
-
-        <!-- Compact Research Impact Dashboard -->
-        <div class="impact-dashboard" data-reveal>
-          <div class="impact-bar-head">
-            <span class="impact-subhead-label">Research Impact Overview</span>
-            <span class="impact-updated-pill" id="impact-updated">Last updated: December 2026</span>
-          </div>
-
-          <div class="impact-sources" id="impact-sources" aria-label="Citation indices across platforms"></div>
-
-          <div class="impact-metrics-grid" id="impact-metrics" aria-label="Descriptive publication metrics"></div>
-
-          <div class="impact-institutions-block">
-            <div class="impact-subhead">
-              <span class="impact-subhead-label">Coauthor Institutions</span>
-              <span class="impact-subhead-meta">Collaborator Network</span>
-            </div>
-            <ul class="impact-institutions" id="impact-institutions" aria-label="Coauthor institutions from Google Scholar"></ul>
-          </div>
-
-          <p class="impact-footnote" id="impact-footnote"></p>
-        </div>
-
-        <h3 class="pub-subheading" data-reveal>Featured Publications</h3>
-
-        <div class="pub-controls" id="pub-controls">
-          <div class="filter-tabs" role="tablist" aria-label="Filter publications by research domain" id="pub-filters">
-            <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">
-              All
-            </button>
-            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="systems-biology">
-              Systems Biology &amp; Omics
-            </button>
-            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="medical-ai">
-              Medical AI &amp; Imaging
-            </button>
-            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="clinical-ml">
-              Biosignals &amp; Clinical ML
-            </button>
-          </div>
-
-          <div class="pub-search-wrap">
-            <label for="pub-search" class="sr-only">Search publications</label>
-            <input
-              id="pub-search"
-              class="pub-search"
-              type="search"
-              placeholder="Search title, journal, or topic..."
-              autocomplete="off"
-            />
-          </div>
-        </div>
-
-        <ol class="pub-list" id="pub-list"></ol>
-        <p class="empty-state" id="pub-empty" hidden>No publications match your current filter.</p>
-      </div>
-    </section>
-
     <!-- Experience -->
-    <section class="section section-tinted" id="experience">
+    <section class="section" id="experience">
       <div class="container">
         <div class="section-header section-header-row" data-reveal>
           <div>
@@ -852,7 +852,7 @@
     </section>
 
     <!-- Education -->
-    <section class="section" id="education">
+    <section class="section section-tinted" id="education">
       <div class="container">
         <div class="section-header" data-reveal>
           <h2 class="section-title">Education</h2>
@@ -866,7 +866,7 @@
     </section>
 
     <!-- About Me -->
-    <section class="section section-tinted" id="about-me">
+    <section class="section" id="about-me">
       <div class="container">
         <div class="section-header" data-reveal>
           <h2 class="section-title">About Me</h2>
@@ -909,7 +909,7 @@
     </section>
 
     <!-- Contact -->
-    <section class="section" id="contact">
+    <section class="section section-tinted" id="contact">
       <div class="container">
         <div class="contact-card spotlight-card" data-reveal>
           <div class="contact-copy">
@@ -1414,7 +1414,7 @@
   </script>
 <!-- REPO_JSONLD_END -->
 
-  <script src="js/data.js?v=20261212i"></script>
-  <script src="js/main.js?v=20261212i"></script>
+  <script src="js/data.js?v=20261212j"></script>
+  <script src="js/main.js?v=20261212j"></script>
 </body>
 </html>
