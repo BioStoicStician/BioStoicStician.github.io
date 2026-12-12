@@ -15,31 +15,29 @@
 - GitHub: https://github.com/BioStoicStician
 
 ## Research Overview
-My research lies at the intersection of computational systems biology, bioinformatics, and artificial intelligence, with a particular focus on understanding the molecular architecture of human diseases.
+My research lies at the intersection of computational systems biology, bioinformatics, and artificial intelligence, with a particular focus on understanding the molecular architecture and pathogenesis of human diseases, particularly mitochondrial and neurodegenerative disorders.
 
-I integrate large-scale proteomics, protein–protein interaction networks, structural bioinformatics, and single-cell and spatial omics to decipher disease mechanisms, particularly in mitochondrial disorders and neurodegenerative diseases.
+I integrate large-scale proteomics, phosphoproteomics, protein–protein interaction networks, structural bioinformatics, and single-cell and spatial omics to decipher disease mechanisms and uncover functional relationships within complex biological systems.
 
-My research also extends to AI-driven drug discovery, molecular modeling, knowledge graph–guided therapeutic discovery, and the development of agentic AI frameworks for genomics and proteomics.
+My research also extends to AI-driven drug discovery, molecular modeling, knowledge graph–guided therapeutic discovery, and the development of agentic AI frameworks for genomics and proteomics. Alongside my computational research, I am developing hands-on expertise in experimental biology and cell-based drug screening.
 
 My overarching goal is to bridge computational innovation and experimental biology through lab-in-the-loop discovery—iteratively coupling AI-driven hypothesis generation with experimental validation to translate complex biological data into mechanistic insights and actionable therapeutic opportunities.
 
-## Research Keywords
-- Computational Systems Biology
-- Bioinformatics
-- Artificial Intelligence
-- Large-Scale Proteomics
-- Protein–Protein Interaction Networks
-- Structural Bioinformatics
+## Current Research Expertise
+- Computational Systems Biology & Bioinformatics
+- Large-Scale Proteomics & Phosphoproteomics
+- Protein–Protein Interaction (PPI) Networks
+- Structural Bioinformatics & Molecular Modeling
 - Single-Cell & Spatial Omics
-- Mitochondrial Disorders
-- Neurodegenerative Disease Pathogenesis
-- AI-Driven Drug Discovery
-- Molecular Modeling
-- Knowledge Graph Therapeutics
-- Agentic AI for Genomics & Proteomics
+- Mitochondrial Disorders & Neurodegenerative Disease Pathogenesis
+- AI-Driven Drug Discovery & Knowledge Graph–Guided Therapeutic Discovery
+- Agentic AI Frameworks for Genomics and Proteomics
 - Lab-in-the-Loop Discovery
-- Medical Computer Vision
-- Biosignal Processing
+- Medical Computer Vision & Biosignal Processing
+
+## Developing Experimental Skills
+- Hands-on Experimental Biology
+- Cell-Based Drug Screening
 
 ## Research Impact Summary (Last updated: December 2026)
 - Google Scholar: 540 citations · h-index 13 · i10-index 14 (https://scholar.google.com/citations?user=TB1ACNsAAAAJ)
@@ -87,3 +85,20 @@ My overarching goal is to bridge computational innovation and experimental biolo
 - **MSc in Biochemistry** — University of Regina, Department of Biochemistry, Regina, SK, Canada
 - **MSc in Computer Science and Engineering**
 - **BSc in Biomedical Engineering**
+
+## About Me
+
+### Research Philosophy
+I believe science should serve the betterment of human life, creating opportunities for all, particularly the underprivileged and underserved. Guided by peace, love, compassion, and the fundamental equality of all human beings, I see science as a unifying force that brings people together in the pursuit of knowledge and collective progress.
+
+### Perspective on Artificial Intelligence
+I believe artificial intelligence will play a pivotal role in shaping our future, advancing human well-being, democratizing access to knowledge, and enabling us to solve some of humanity's most complex scientific and societal challenges.
+
+### Future Career Aspirations — At the Frontiers of Scientific Discovery
+My long-term goal is to work at the forefront of autonomous scientific discovery, in a fully automated laboratory where artificial intelligence, robotics, and experimental biology converge to explore some of the most profound unanswered questions of life, from disease pathogenesis and human consciousness to the fundamental principles governing biological systems. Whether in academia or industry, my aspirations are centred on advancing scientific discovery, expanding the frontiers of human knowledge, and contributing to the betterment of humanity.
+
+### Funding Acknowledgements
+I am deeply grateful to the people of Canada, particularly the people of Saskatchewan, as well as the Canadian Institutes of Health Research (CIHR), Mitacs, and the ARSACS Foundation, whose support and investment in science have made my doctoral research possible. Through my research into neurodegenerative diseases and potential therapeutic opportunities, I aspire to give back to the society that has invested in my scientific journey.
+
+### Personal Motto
+*Science for humanity. Knowledge for all. Innovation for a better future.*

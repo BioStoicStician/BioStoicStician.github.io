@@ -65,17 +65,47 @@ window.SITE_DATA = {
   ],
 
   about: [
-    "My research lies at the intersection of <strong>computational systems biology, bioinformatics, and artificial intelligence</strong>, with a particular focus on understanding the molecular architecture of human diseases.",
-    "I integrate <strong>large-scale proteomics, protein–protein interaction networks, structural bioinformatics, and single-cell and spatial omics</strong> to decipher disease mechanisms, particularly in <strong>mitochondrial disorders</strong> and <strong>neurodegenerative diseases</strong>.",
-    "My research also extends to <strong>AI-driven drug discovery, molecular modeling, knowledge graph–guided therapeutic discovery</strong>, and the development of <strong>agentic AI frameworks for genomics and proteomics</strong>.",
-    "My overarching goal is to bridge computational innovation and experimental biology through <strong>lab-in-the-loop</strong> discovery—iteratively coupling AI-driven hypothesis generation with experimental validation to translate complex biological data into mechanistic insights and actionable therapeutic opportunities."
+    "My research lies at the intersection of <strong>computational systems biology, bioinformatics, and artificial intelligence</strong>, with a particular focus on understanding the molecular architecture and pathogenesis of human diseases, particularly mitochondrial and neurodegenerative disorders.",
+    "I integrate <strong>large-scale proteomics, phosphoproteomics, protein–protein interaction networks, structural bioinformatics, and single-cell and spatial omics</strong> to decipher disease mechanisms and uncover functional relationships within complex biological systems.",
+    "My research also extends to <strong>AI-driven drug discovery, molecular modeling, knowledge graph–guided therapeutic discovery</strong>, and the development of <strong>agentic AI frameworks for genomics and proteomics</strong>. Alongside my computational research, I am developing hands-on expertise in experimental biology and cell-based drug screening.",
+    "My overarching goal is to bridge computational innovation and experimental biology through <strong>lab-in-the-loop discovery</strong>—iteratively coupling AI-driven hypothesis generation with experimental validation to translate complex biological data into mechanistic insights and actionable therapeutic opportunities."
   ],
+
+  aboutMe: {
+    philosophy: {
+      heading: "Research Philosophy",
+      text: "I believe science should serve the betterment of human life, creating opportunities for all, particularly the underprivileged and underserved. Guided by peace, love, compassion, and the fundamental equality of all human beings, I see science as a unifying force that brings people together in the pursuit of knowledge and collective progress."
+    },
+    aiPerspective: {
+      heading: "Perspective on Artificial Intelligence",
+      text: "I believe artificial intelligence will play a pivotal role in shaping our future, advancing human well-being, democratizing access to knowledge, and enabling us to solve some of humanity's most complex scientific and societal challenges."
+    },
+    frontiers: {
+      heading: "At the Frontiers of Scientific Discovery",
+      text: "My long-term goal is to work at the forefront of autonomous scientific discovery, in a fully automated laboratory where artificial intelligence, robotics, and experimental biology converge to explore some of the most profound unanswered questions of life, from disease pathogenesis and human consciousness to the fundamental principles governing biological systems. Whether in academia or industry, my aspirations are centred on advancing scientific discovery, expanding the frontiers of human knowledge, and contributing to the betterment of humanity."
+    },
+    acknowledgements: {
+      heading: "Acknowledgements",
+      text: "I am deeply grateful to the people of Canada, particularly the people of Saskatchewan, as well as the Canadian Institutes of Health Research (CIHR), Mitacs, and the ARSACS Foundation, whose support and investment in science have made my doctoral research possible. Through my research into neurodegenerative diseases and potential therapeutic opportunities, I aspire to give back to the society that has invested in my scientific journey.",
+      supporters: [
+        { name: "Canadian Institutes of Health Research (CIHR)", url: "https://cihr-irsc.gc.ca/" },
+        { name: "Mitacs", url: "https://www.mitacs.ca/" },
+        { name: "ARSACS Foundation", url: "https://www.arsacs.com/" }
+      ]
+    },
+    motto: "Science for humanity. Knowledge for all. Innovation for a better future.",
+    developingExperimentalSkills: [
+      "Experimental Biology",
+      "Cell-Based Drug Screening"
+    ]
+  },
 
   keywords: [
     "Computational Systems Biology",
     "Bioinformatics",
     "Artificial Intelligence",
     "Large-Scale Proteomics",
+    "Phosphoproteomics",
     "Protein–Protein Interaction Networks",
     "Structural Bioinformatics",
     "Single-Cell & Spatial Omics",
@@ -86,6 +116,7 @@ window.SITE_DATA = {
     "Knowledge Graph Therapeutics",
     "Agentic AI for Genomics & Proteomics",
     "Lab-in-the-Loop Discovery",
+    "Cell-Based Drug Screening",
     "Medical Computer Vision",
     "Biosignal Processing"
   ],

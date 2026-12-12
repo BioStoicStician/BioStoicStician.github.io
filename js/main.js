@@ -287,9 +287,16 @@
       "",
       "## Research Overview",
       ...data.about.map((para) => `${stripTags(para)}\n`),
-      "## Research Keywords",
+      "## Current Research Expertise",
       ...data.keywords.map((kw) => `- ${kw}`),
       "",
+      ...(data.aboutMe && Array.isArray(data.aboutMe.developingExperimentalSkills)
+        ? [
+            "## Developing Experimental Skills",
+            ...data.aboutMe.developingExperimentalSkills.map((s) => `- ${s}`),
+            ""
+          ]
+        : []),
       ...(data.researchImpact
         ? [
             `## Research Impact Summary (Last updated: ${data.researchImpact.lastUpdated})`,
@@ -335,7 +342,28 @@
         const meta = [edu.institution, edu.location].filter(Boolean).join(", ");
         const status = edu.status ? ` (${edu.status})` : "";
         return `- **${edu.degree}**${status}${meta ? ` — ${meta}` : ""}`;
-      })
+      }),
+      ...(data.aboutMe
+        ? [
+            "",
+            "## About Me",
+            "",
+            `### ${data.aboutMe.philosophy.heading}`,
+            data.aboutMe.philosophy.text,
+            "",
+            `### ${data.aboutMe.aiPerspective.heading}`,
+            data.aboutMe.aiPerspective.text,
+            "",
+            `### Future Career Aspirations — ${data.aboutMe.frontiers.heading}`,
+            data.aboutMe.frontiers.text,
+            "",
+            `### ${data.aboutMe.acknowledgements.heading}`,
+            data.aboutMe.acknowledgements.text,
+            "",
+            "### Personal Motto",
+            `*${data.aboutMe.motto}*`
+          ]
+        : [])
     ];
     return lines.join("\n");
   }
@@ -365,7 +393,26 @@
           ...data.links.map((l) => l.url)
         ],
         researchOverview: data.about.map(stripTags),
-        keywords: data.keywords,
+        currentResearchExpertise: data.keywords,
+        ...(data.aboutMe
+          ? {
+              developingExperimentalSkills: data.aboutMe.developingExperimentalSkills,
+              futureCareerAspirations: {
+                title: data.aboutMe.frontiers.heading,
+                sectors: ["Academia", "Industry"],
+                statement: data.aboutMe.frontiers.text
+              },
+              aboutMe: {
+                researchPhilosophy: data.aboutMe.philosophy.text,
+                perspectiveOnAI: data.aboutMe.aiPerspective.text,
+                fundingAcknowledgements: {
+                  statement: data.aboutMe.acknowledgements.text,
+                  supporters: data.aboutMe.acknowledgements.supporters
+                },
+                personalMotto: data.aboutMe.motto
+              }
+            }
+          : {}),
         ...(data.researchImpact ? { researchImpact: data.researchImpact } : {}),
         researchAreas: data.researchPillars.map((a) => ({
           title: a.title,
