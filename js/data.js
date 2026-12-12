@@ -28,7 +28,7 @@ window.SITE_DATA = {
   links: [
     {
       label: "Google Scholar",
-      url: "https://scholar.google.com/citations?user=KjJ28s4AAAAJ",
+      url: "https://scholar.google.com/citations?user=TB1ACNsAAAAJ",
       icon: "scholar",
       primary: true
     },
@@ -89,6 +89,72 @@ window.SITE_DATA = {
     "Medical Computer Vision",
     "Biosignal Processing"
   ],
+
+  researchImpact: {
+    lastUpdated: "December 2026",
+    sources: [
+      {
+        platform: "Google Scholar",
+        url: "https://scholar.google.com/citations?user=TB1ACNsAAAAJ",
+        citations: "540",
+        hIndex: "13",
+        extraLabel: "i10-index",
+        extraValue: "14"
+      },
+      {
+        platform: "ResearchGate",
+        url: "https://www.researchgate.net/profile/Sakib-Hossain-27",
+        citations: "510",
+        hIndex: "13",
+        extraLabel: "",
+        extraValue: ""
+      }
+    ],
+    metrics: [
+      { value: "26", label: "Total Journal Articles", accent: "teal" },
+      {
+        value: "123.5",
+        label: "Cumulative Journal Impact Factor",
+        accent: "cyan",
+        tooltip:
+          "Descriptive publication metric (not a standardized measure of individual research impact): sum of Journal Impact Factors across 26 published journal articles, excluding preprints, conference papers, and book chapters."
+      },
+      { value: "4.75", label: "Average Journal Impact Factor", accent: "teal" },
+      { value: "17", label: "Unique Journals", accent: "violet" },
+      { value: "2", label: "Nature Communications", accent: "amber" },
+      { value: "18.1", label: "Highest Journal Impact Factor", accent: "cyan" }
+    ],
+    resources: [
+      {
+        value: "3",
+        label: "Interactive R Shiny Web Portals",
+        detail: "yeastportaldb · scov2db · ecoliessportal"
+      },
+      {
+        value: "11",
+        label: "Public GitHub Repositories",
+        detail: "Portfolio, bioinformatics & archived ML/embedded codebases"
+      }
+    ],
+    coauthorInstitutions: [
+      "University of Regina",
+      "University of Toronto",
+      "UCLA",
+      "Stanford University",
+      "University of Oxford",
+      "McGill University",
+      "Yale University",
+      "Weill Cornell Medicine",
+      "Icahn School of Medicine at Mount Sinai",
+      "University of Illinois Chicago (UIC)",
+      "University of Nottingham",
+      "Qatar University",
+      "Carleton University",
+      "University of New Brunswick"
+    ],
+    methodologicalNote:
+      "Data source: Google Scholar, ResearchGate publication records, and the latest available Journal Impact Factors (last updated: December 2026). Cumulative Journal Impact Factor is presented as a descriptive publication metric, not a standardized measure of individual research impact; it is calculated by summing the Journal Impact Factors for individual published journal articles (excluding preprints, conference papers, and book chapters), using 2025 Impact Factors wherever available and the 2023 Impact Factor for Neural Computing and Applications."
+  },
 
   researchPillars: [
     {
@@ -168,7 +234,7 @@ window.SITE_DATA = {
       category: "systems-biology",
       categoryLabel: "Systems Biology & Omics",
       featured: true,
-      url: "https://scholar.google.com/citations?user=KjJ28s4AAAAJ",
+      url: "https://scholar.google.com/citations?user=TB1ACNsAAAAJ",
       portalUrl: "https://babulab-uofr.shinyapps.io/yeastportaldb/",
       portalLabel: "Interactive Portal (yeastportaldb)",
       tags: ["Mitochondrial Proteomics", "PPI Networks", "Babu Lab"]
@@ -183,7 +249,7 @@ window.SITE_DATA = {
       category: "systems-biology",
       categoryLabel: "Systems Biology & Omics",
       featured: true,
-      url: "https://scholar.google.com/citations?user=KjJ28s4AAAAJ",
+      url: "https://scholar.google.com/citations?user=TB1ACNsAAAAJ",
       portalUrl: "https://babulab-uofr.shinyapps.io/scov2db/",
       portalLabel: "Interactive Portal (scov2db)",
       tags: ["Interactomics", "Mass Spectrometry", "Babu Lab"]

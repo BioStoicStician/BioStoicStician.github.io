@@ -7,7 +7,7 @@
 - AI-Friendly Text (this file): https://biostoicstician.github.io/llms.txt
 - Structured JSON Profile: https://biostoicstician.github.io/profile.json
 - Babu Lab (University of Regina): https://babulab.ca/
-- Google Scholar: https://scholar.google.com/citations?user=KjJ28s4AAAAJ
+- Google Scholar: https://scholar.google.com/citations?user=TB1ACNsAAAAJ
 - ResearchGate: https://www.researchgate.net/profile/Sakib-Hossain-27
 - LinkedIn: https://www.linkedin.com/in/sakib-abrar-hossain-765773185/
 - ORCID: https://orcid.org/0000-0002-5000-761X
@@ -41,6 +41,19 @@ My overarching goal is to bridge computational innovation and experimental biolo
 - Medical Computer Vision
 - Biosignal Processing
 
+## Research Impact Summary (Last updated: December 2026)
+- Google Scholar: 540 citations · h-index 13 · i10-index 14 (https://scholar.google.com/citations?user=TB1ACNsAAAAJ)
+- ResearchGate: 510 citations · h-index 13 (https://www.researchgate.net/profile/Sakib-Hossain-27)
+- Total Journal Articles: 26
+- Cumulative Journal Impact Factor (descriptive metric): 123.5
+- Average Journal Impact Factor: 4.75
+- Unique Journals: 17
+- Nature Communications Publications: 2
+- Highest Journal Impact Factor: 18.1
+- Public Scientific Tools & Resources: 3 Interactive R Shiny Web Portals (`yeastportaldb`, `scov2db`, `ecoliessportal`), 11 public GitHub repositories
+- Coauthor Institutions (Google Scholar): University of Regina, University of Toronto, UCLA, Stanford University, University of Oxford, McGill University, Yale University, Weill Cornell Medicine, Icahn School of Medicine at Mount Sinai, University of Illinois Chicago (UIC), University of Nottingham, Qatar University, Carleton University, University of New Brunswick
+- Methodological note: Cumulative impact factor is a descriptive publication metric (not a standardized measure of individual research impact) calculated by summing Journal Impact Factors for individual published journal articles, excluding preprints, conference papers, and book chapters (2025 Impact Factors used where available; 2023 Impact Factor used for Neural Computing and Applications).
+
 ## Research Areas
 1. **Neurodegenerative & Mitochondrial Disease Pathogenesis**: Deciphering the molecular mechanisms of neurodegenerative disease pathogenesis and mitochondrial disorders through large-scale mass spectrometry proteomics, protein–protein interaction networks, and conserved macromolecular assemblies.
 2. **Structural Bioinformatics & Multi-Omics**: Integrating structural bioinformatics and molecular modeling with single-cell and spatial omics to resolve cellular vulnerability and mechanistic pathways across human disease states.
@@ -58,7 +71,7 @@ My overarching goal is to bridge computational innovation and experimental biolo
 ## Selected Publications
 - **2026** — M. Jessulat, S. Phanse, H. Aoki, K. Broderick, Q. Zhang, I. Gomes Castro, N. A. Novales, **S. A. Hossain**, et al., M. Babu. *Global mitochondrial connectivity map reveals the landscape of yeast functional assemblies and conserved protein communities*. **Nature Communications**. Portal: https://babulab-uofr.shinyapps.io/yeastportaldb/
 - **2025** — K. Broderick, M. T. Moutaoufik, **S. A. Hossain**, M. M. Hossain, et al., M. Babu. *Human protein interaction networks of ancestral and variant SARS-CoV-2 in organ-specific cells and bodily fluids*. **Nature Communications**. Portal: https://babulab-uofr.shinyapps.io/scov2db/
-- Full publication list: https://scholar.google.com/citations?user=KjJ28s4AAAAJ
+- Full publication list: https://scholar.google.com/citations?user=TB1ACNsAAAAJ
 
 ## Research Experience
 - **Graduate Research Assistant & PhD Researcher** — Babu Lab, Department of Biochemistry, University of Regina, Regina, SK, Canada (Aug 2023 – Present)

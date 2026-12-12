@@ -169,6 +169,98 @@
     }
   }
 
+  function renderResearchImpact() {
+    const impact = data.researchImpact;
+    if (!impact) return;
+
+    const updatedEl = document.getElementById("impact-updated");
+    if (updatedEl && impact.lastUpdated) {
+      updatedEl.textContent = `Last updated: ${impact.lastUpdated}`;
+    }
+
+    const sourcesEl = document.getElementById("impact-sources");
+    if (sourcesEl && Array.isArray(impact.sources)) {
+      sourcesEl.innerHTML = impact.sources
+        .map((src) => {
+          const hasStats = Boolean(src.citations || src.hIndex);
+          const statsHtml = hasStats
+            ? `<div class="impact-source-metrics">
+                ${
+                  src.citations
+                    ? `<span class="impact-mini-stat"><span class="impact-mini-val">${escapeHtml(src.citations)}</span><span class="impact-mini-lbl">Citations</span></span>`
+                    : ""
+                }
+                ${
+                  src.hIndex
+                    ? `<span class="impact-mini-stat"><span class="impact-mini-val">${escapeHtml(src.hIndex)}</span><span class="impact-mini-lbl">h-index</span></span>`
+                    : ""
+                }
+                ${
+                  src.extraValue
+                    ? `<span class="impact-mini-stat"><span class="impact-mini-val">${escapeHtml(src.extraValue)}</span><span class="impact-mini-lbl">${escapeHtml(src.extraLabel || "")}</span></span>`
+                    : ""
+                }
+              </div>`
+            : `<span class="impact-source-cta">${escapeHtml(src.extraValue || "View Profile ↗")}</span>`;
+
+          return `
+            <a class="impact-source-card" href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer">
+              <span class="impact-source-title">${escapeHtml(src.platform)} ↗</span>
+              ${statsHtml}
+            </a>`;
+        })
+        .join("");
+    }
+
+    const metricsEl = document.getElementById("impact-metrics");
+    if (metricsEl && Array.isArray(impact.metrics)) {
+      metricsEl.innerHTML = impact.metrics
+        .map(
+          (m) => `
+          <div class="impact-kpi" data-accent="${escapeHtml(m.accent || "teal")}">
+            <div class="impact-kpi-top">
+              <span class="impact-kpi-val">${escapeHtml(m.value)}</span>
+              ${
+                m.tooltip
+                  ? `<button type="button" class="info-tip-btn" aria-label="Methodological note for ${escapeHtml(m.label)}">i<span class="info-tip-pop" role="tooltip">${escapeHtml(m.tooltip)}</span></button>`
+                  : ""
+              }
+            </div>
+            <span class="impact-kpi-label">${escapeHtml(m.label)}</span>
+          </div>`
+        )
+        .join("");
+    }
+
+    const resourcesEl = document.getElementById("impact-resources");
+    if (resourcesEl && Array.isArray(impact.resources)) {
+      resourcesEl.innerHTML = impact.resources
+        .map(
+          (r) => `
+          <div class="impact-resource-pill">
+            <span class="impact-resource-num">${escapeHtml(r.value)}</span>
+            <div>
+              <div class="impact-resource-title">${escapeHtml(r.label)}</div>
+              <div class="impact-resource-detail">${escapeHtml(r.detail)}</div>
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+
+    const instEl = document.getElementById("impact-institutions");
+    if (instEl && Array.isArray(impact.coauthorInstitutions)) {
+      instEl.innerHTML = impact.coauthorInstitutions
+        .map((inst) => `<li class="impact-inst-chip">${escapeHtml(inst)}</li>`)
+        .join("");
+    }
+
+    const footEl = document.getElementById("impact-footnote");
+    if (footEl && impact.methodologicalNote) {
+      footEl.textContent = impact.methodologicalNote;
+    }
+  }
+
   function renderPillars() {
     const grid = document.getElementById("pillars-grid");
     if (!grid) return;
@@ -214,6 +306,20 @@
       "## Research Keywords",
       ...data.keywords.map((kw) => `- ${kw}`),
       "",
+      ...(data.researchImpact
+        ? [
+            `## Research Impact Summary (Last updated: ${data.researchImpact.lastUpdated})`,
+            ...data.researchImpact.sources.map((s) =>
+              s.citations
+                ? `- ${s.platform}: ${s.citations} citations · h-index ${s.hIndex}${s.extraValue ? ` · ${s.extraLabel} ${s.extraValue}` : ""} (${s.url})`
+                : `- ${s.platform}: ${s.url}`
+            ),
+            ...data.researchImpact.metrics.map((m) => `- ${m.label}: ${m.value}`),
+            `- Coauthor Institutions (Google Scholar): ${data.researchImpact.coauthorInstitutions.join(", ")}`,
+            `- Note: ${data.researchImpact.methodologicalNote}`,
+            ""
+          ]
+        : []),
       "## Research Areas",
       ...data.researchPillars.map(
         (a, i) => `${i + 1}. **${a.title}**: ${a.description}`
@@ -276,6 +382,7 @@
         ],
         researchOverview: data.about.map(stripTags),
         keywords: data.keywords,
+        ...(data.researchImpact ? { researchImpact: data.researchImpact } : {}),
         researchAreas: data.researchPillars.map((a) => ({
           title: a.title,
           description: a.description,
@@ -1557,6 +1664,7 @@
   renderProfile();
   renderMarquee();
   renderAbout();
+  renderResearchImpact();
   renderPillars();
   renderPortals();
   renderExperience();

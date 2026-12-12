@@ -17,7 +17,7 @@
   },
   "sameAs": [
     "https://www.wikidata.org/wiki/Q142468462",
-    "https://scholar.google.com/citations?user=KjJ28s4AAAAJ",
+    "https://scholar.google.com/citations?user=TB1ACNsAAAAJ",
     "https://www.researchgate.net/profile/Sakib-Hossain-27",
     "https://www.linkedin.com/in/sakib-abrar-hossain-765773185/",
     "https://orcid.org/0000-0002-5000-761X",
@@ -45,6 +45,43 @@
     "Agentic AI for Genomics and Proteomics",
     "Lab-in-the-Loop Discovery"
   ],
+  "researchImpact": {
+    "lastUpdated": "December 2026",
+    "googleScholar": {
+      "citations": 540,
+      "hIndex": 13,
+      "i10Index": 14,
+      "url": "https://scholar.google.com/citations?user=TB1ACNsAAAAJ"
+    },
+    "researchGate": {
+      "citations": 510,
+      "hIndex": 13,
+      "url": "https://www.researchgate.net/profile/Sakib-Hossain-27"
+    },
+    "totalJournalArticles": 26,
+    "cumulativeJournalImpactFactor": 123.5,
+    "averageJournalImpactFactor": 4.75,
+    "uniqueJournals": 17,
+    "natureCommunicationsPublications": 2,
+    "highestJournalImpactFactor": 18.1,
+    "publicWebPortals": 3,
+    "coauthorInstitutions": [
+      "University of Regina",
+      "University of Toronto",
+      "UCLA",
+      "Stanford University",
+      "University of Oxford",
+      "McGill University",
+      "Yale University",
+      "Weill Cornell Medicine",
+      "Icahn School of Medicine at Mount Sinai",
+      "University of Illinois Chicago (UIC)",
+      "University of Nottingham",
+      "Qatar University",
+      "Carleton University",
+      "University of New Brunswick"
+    ]
+  },
   "researchPortals": [
     {
       "name": "Yeast Mitochondrial Connectivity Portal",
