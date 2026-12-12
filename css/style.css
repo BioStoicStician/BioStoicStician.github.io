@@ -178,32 +178,6 @@ img {
   height: 70px;
 }
 
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 11px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
-  color: #04131c;
-  font-family: var(--font-mono);
-  font-size: 0.84rem;
-  font-weight: 700;
-  box-shadow: 0 0 20px -4px rgba(45, 212, 191, 0.55);
-}
-
-.brand-text {
-  font-size: 0.98rem;
-}
-
 .site-nav {
   display: flex;
   align-items: center;
@@ -262,6 +236,9 @@ img {
   display: flex;
   align-items: center;
   gap: 8px;
+  /* The header no longer opens with a brand, so this keeps the controls on the
+     right even when the nav collapses into the mobile menu. */
+  margin-left: auto;
 }
 
 .icon-btn {
