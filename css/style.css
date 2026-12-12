@@ -2401,8 +2401,9 @@ html[data-theme="light"] .gh-l4 {
 
 .personal-motto {
   margin: 8px 0 0;
-  padding: 28px 0 4px;
+  padding: 24px 0 4px 22px;
   border-top: 1px solid var(--border);
+  border-left: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
 }
 
 .personal-motto p {
@@ -2411,7 +2412,7 @@ html[data-theme="light"] .gh-l4 {
   font-style: italic;
   font-size: clamp(1.22rem, 2.2vw, 1.48rem);
   font-weight: 400;
-  line-height: 1.45;
+  line-height: 1.48;
   letter-spacing: -0.005em;
   color: var(--accent);
 }
