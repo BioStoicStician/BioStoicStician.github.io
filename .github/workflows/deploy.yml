@@ -3,6 +3,8 @@ name: Deploy Personal Website to GitHub Pages
 on:
   push:
     branches: ["main"]
+  schedule:
+    - cron: "0 6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -23,6 +25,59 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Refresh GitHub contribution heatmap snapshot
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, subprocess
+          from datetime import datetime, timezone
+
+          q = """query {
+            user(login: "BioStoicStician") {
+              repositories(privacy: PUBLIC) { totalCount }
+              contributionsCollection {
+                contributionCalendar {
+                  totalContributions
+                  weeks {
+                    contributionDays {
+                      date
+                      contributionCount
+                      contributionLevel
+                    }
+                  }
+                }
+              }
+            }
+          }"""
+          raw = subprocess.check_output(["gh", "api", "graphql", "-f", f"query={q}"], text=True)
+          d = json.loads(raw)["data"]["user"]
+          lvl_map = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
+          weeks = [
+              [
+                  {
+                      "date": day["date"],
+                      "count": day["contributionCount"],
+                      "level": lvl_map.get(day["contributionLevel"], 0),
+                  }
+                  for day in w["contributionDays"]
+              ]
+              for w in d["contributionsCollection"]["contributionCalendar"]["weeks"]
+          ]
+          out = {
+              "username": "BioStoicStician",
+              "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "publicRepos": d["repositories"]["totalCount"],
+              "totalContributions": d["contributionsCollection"]["contributionCalendar"]["totalContributions"],
+              "weeks": weeks,
+          }
+          os.makedirs("data", exist_ok=True)
+          with open("data/github-contributions.json", "w") as f:
+              json.dump(out, f, separators=(",", ":"))
+          print("Refreshed data/github-contributions.json:", out["totalContributions"], "contributions")
+          EOF
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

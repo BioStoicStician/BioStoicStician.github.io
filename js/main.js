@@ -1361,6 +1361,198 @@
     });
   }
 
+  /* ------------------------------------------------------------------
+     6. Live GitHub Activity & Commit Heatmap
+     ------------------------------------------------------------------ */
+  function setupGitHubHeatmap() {
+    const gridEl = document.getElementById("gh-grid");
+    const monthsEl = document.getElementById("gh-months");
+    const tooltipEl = document.getElementById("gh-tooltip");
+    const totalEl = document.getElementById("gh-total-count");
+    const repoEl = document.getElementById("gh-repo-count");
+    const activeDaysEl = document.getElementById("gh-active-days");
+    const streakEl = document.getElementById("gh-longest-streak");
+    const noteEl = document.getElementById("gh-sync-note");
+    if (!gridEl || !monthsEl) return;
+
+    const USERNAME = "BioStoicStician";
+    const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+    function formatDate(iso) {
+      const [y, m, d] = iso.split("-").map(Number);
+      return `${MONTHS[(m || 1) - 1]} ${d}, ${y}`;
+    }
+
+    function normalizeWeeksFromFlat(contributions) {
+      if (!Array.isArray(contributions) || !contributions.length) return [];
+      const sorted = contributions.slice().sort((a, b) => a.date.localeCompare(b.date));
+      const weeks = [];
+      let week = [];
+      // Pad first week to Sunday (0)
+      const firstDow = new Date(`${sorted[0].date}T00:00:00Z`).getUTCDay();
+      for (let i = 0; i < firstDow; i++) {
+        week.push(null);
+      }
+      sorted.forEach((item) => {
+        week.push({ date: item.date, count: item.count, level: item.level });
+        if (week.length === 7) {
+          weeks.push(week);
+          week = [];
+        }
+      });
+      if (week.length) {
+        while (week.length < 7) week.push(null);
+        weeks.push(week);
+      }
+      return weeks.slice(-53);
+    }
+
+    function computeStats(weeks) {
+      let total = 0;
+      let activeDays = 0;
+      let longestStreak = 0;
+      let currentStreak = 0;
+      weeks.forEach((w) => {
+        w.forEach((day) => {
+          if (!day) return;
+          total += day.count;
+          if (day.count > 0) {
+            activeDays += 1;
+            currentStreak += 1;
+            if (currentStreak > longestStreak) longestStreak = currentStreak;
+          } else {
+            currentStreak = 0;
+          }
+        });
+      });
+      return { total, activeDays, longestStreak };
+    }
+
+    function renderHeatmap(weeks, publicRepos, sourceLabel) {
+      if (!weeks || !weeks.length) return;
+      const stats = computeStats(weeks);
+      if (totalEl) totalEl.textContent = String(stats.total);
+      if (activeDaysEl) activeDaysEl.textContent = String(stats.activeDays);
+      if (streakEl) streakEl.textContent = `${stats.longestStreak}d`;
+      if (repoEl && typeof publicRepos === "number") {
+        repoEl.textContent = String(publicRepos);
+      }
+      if (noteEl && sourceLabel) {
+        noteEl.textContent = sourceLabel;
+      }
+
+      // Render aligned month headers
+      monthsEl.style.gridTemplateColumns = `32px repeat(${weeks.length}, 14px)`;
+      let lastMonth = -1;
+      const monthCells = ['<span></span>'];
+      weeks.forEach((w, wi) => {
+        const firstDay = w.find(Boolean);
+        let label = "";
+        if (firstDay) {
+          const m = Number(firstDay.date.split("-")[1]) - 1;
+          if (m !== lastMonth && (wi > 0 || Number(firstDay.date.split("-")[2]) <= 7)) {
+            label = MONTHS[m];
+            lastMonth = m;
+          }
+        }
+        monthCells.push(`<span class="gh-month-label">${label}</span>`);
+      });
+      monthsEl.innerHTML = monthCells.join("");
+
+      // Render 7 x N cells
+      const frag = document.createDocumentFragment();
+      weeks.forEach((w) => {
+        for (let r = 0; r < 7; r++) {
+          const day = w[r];
+          const cell = document.createElement("button");
+          cell.type = "button";
+          if (!day) {
+            cell.className = "gh-cell gh-l0";
+            cell.disabled = true;
+            cell.style.opacity = "0";
+            cell.style.pointerEvents = "none";
+          } else {
+            const lvl = Math.min(4, Math.max(0, Number(day.level) || 0));
+            const label = `${day.count} contribution${day.count === 1 ? "" : "s"} on ${formatDate(day.date)}`;
+            cell.className = `gh-cell gh-l${lvl}`;
+            cell.setAttribute("aria-label", label);
+            cell.dataset.tip = label;
+          }
+          frag.appendChild(cell);
+        }
+      });
+      gridEl.innerHTML = "";
+      gridEl.appendChild(frag);
+    }
+
+    function showTooltip(target) {
+      if (!tooltipEl || !target || !target.dataset || !target.dataset.tip) return;
+      const shell = gridEl.closest(".gh-heatmap-shell");
+      if (!shell) return;
+      const shellRect = shell.getBoundingClientRect();
+      const cellRect = target.getBoundingClientRect();
+      tooltipEl.textContent = target.dataset.tip;
+      tooltipEl.hidden = false;
+      const center = cellRect.left - shellRect.left + cellRect.width / 2;
+      const clamped = Math.max(96, Math.min(shellRect.width - 96, center));
+      tooltipEl.style.left = `${clamped}px`;
+      tooltipEl.style.top = `${cellRect.top - shellRect.top - 36}px`;
+    }
+
+    gridEl.addEventListener("pointerover", (e) => {
+      const cell = e.target.closest && e.target.closest(".gh-cell");
+      if (cell && cell.dataset.tip) showTooltip(cell);
+    });
+    gridEl.addEventListener("focusin", (e) => {
+      const cell = e.target.closest && e.target.closest(".gh-cell");
+      if (cell && cell.dataset.tip) showTooltip(cell);
+    });
+    gridEl.addEventListener("pointerleave", () => {
+      if (tooltipEl) tooltipEl.hidden = true;
+    });
+    gridEl.addEventListener("focusout", () => {
+      if (tooltipEl) tooltipEl.hidden = true;
+    });
+
+    let latestRepoCount = null;
+
+    // 1. Instant local snapshot (auto-refreshed daily by GitHub Actions)
+    fetch("data/github-contributions.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((snap) => {
+        if (!snap || !Array.isArray(snap.weeks)) return;
+        latestRepoCount = snap.publicRepos;
+        renderHeatmap(
+          snap.weeks,
+          snap.publicRepos,
+          `Synced from GitHub · @${USERNAME}`
+        );
+      })
+      .catch(() => {});
+
+    // 2. Live refresh from public GitHub APIs in browser
+    Promise.allSettled([
+      fetch(`https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=last`).then((r) =>
+        r.ok ? r.json() : null
+      ),
+      fetch(`https://api.github.com/users/${USERNAME}`).then((r) => (r.ok ? r.json() : null))
+    ]).then(([contribRes, userRes]) => {
+      if (userRes.status === "fulfilled" && userRes.value && typeof userRes.value.public_repos === "number") {
+        latestRepoCount = userRes.value.public_repos;
+        if (repoEl) repoEl.textContent = String(latestRepoCount);
+      }
+      if (
+        contribRes.status === "fulfilled" &&
+        contribRes.value &&
+        Array.isArray(contribRes.value.contributions) &&
+        contribRes.value.contributions.length
+      ) {
+        const weeks = normalizeWeeksFromFlat(contribRes.value.contributions);
+        renderHeatmap(weeks, latestRepoCount, `Live GitHub activity · @${USERNAME}`);
+      }
+    });
+  }
+
   /* Initialize */
   renderProfile();
   renderMarquee();
@@ -1377,4 +1569,5 @@
   setupNavigationAndTheme();
   setupHeroNetworkCanvas();
   setupBioVisualizer();
+  setupGitHubHeatmap();
 })();

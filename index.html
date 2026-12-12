@@ -295,6 +295,7 @@
         <a href="#about">Research</a>
         <a href="#research">Areas</a>
         <a href="#portals">Portals</a>
+        <a href="#github">GitHub</a>
         <a href="#publications">Publications</a>
         <a href="#experience">Experience</a>
         <a href="#education">Education</a>
@@ -480,12 +481,89 @@
       </div>
     </section>
 
-    <!-- Publications -->
-    <section class="section section-tinted" id="publications">
+    <!-- GitHub Activity & Commit Heatmap -->
+    <section class="section section-tinted" id="github">
       <div class="container">
         <div class="section-header section-header-row" data-reveal>
           <div>
-            <span class="section-kicker">04 / Scholarship</span>
+            <span class="section-kicker">04 / Open Source &amp; Code</span>
+            <h2 class="section-title">GitHub Activity</h2>
+            <p class="section-lead">
+              Live contribution heatmap and repository activity from
+              <a href="https://github.com/BioStoicStician" target="_blank" rel="noopener noreferrer" class="inline-link">@BioStoicStician</a>.
+            </p>
+          </div>
+          <a
+            href="https://github.com/BioStoicStician"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-sm"
+          >
+            View GitHub Profile ↗
+          </a>
+        </div>
+
+        <div class="github-card spotlight-card" data-reveal>
+          <div class="github-stats" id="github-stats">
+            <div class="gh-stat">
+              <span class="gh-stat-value" id="gh-total-count">—</span>
+              <span class="gh-stat-label">Contributions (Last Year)</span>
+            </div>
+            <div class="gh-stat">
+              <span class="gh-stat-value" id="gh-repo-count">—</span>
+              <span class="gh-stat-label">Public Repositories</span>
+            </div>
+            <div class="gh-stat">
+              <span class="gh-stat-value" id="gh-active-days">—</span>
+              <span class="gh-stat-label">Active Days</span>
+            </div>
+            <div class="gh-stat">
+              <span class="gh-stat-value" id="gh-longest-streak">—</span>
+              <span class="gh-stat-label">Longest Streak</span>
+            </div>
+          </div>
+
+          <div class="gh-heatmap-shell">
+            <div class="gh-heatmap-scroll">
+              <div class="gh-months" id="gh-months" aria-hidden="true"></div>
+              <div class="gh-grid-wrap">
+                <div class="gh-weekdays" aria-hidden="true">
+                  <span></span>
+                  <span>Mon</span>
+                  <span></span>
+                  <span>Wed</span>
+                  <span></span>
+                  <span>Fri</span>
+                  <span></span>
+                </div>
+                <div class="gh-grid" id="gh-grid" role="grid" aria-label="GitHub commit contribution heatmap"></div>
+              </div>
+            </div>
+            <div class="gh-tooltip" id="gh-tooltip" role="status" aria-live="polite" hidden></div>
+          </div>
+
+          <div class="gh-card-footer">
+            <span class="gh-sync-note" id="gh-sync-note">Synced with GitHub · @BioStoicStician</span>
+            <div class="gh-legend" aria-label="Contribution intensity legend">
+              <span>Less</span>
+              <span class="gh-cell gh-l0" aria-hidden="true"></span>
+              <span class="gh-cell gh-l1" aria-hidden="true"></span>
+              <span class="gh-cell gh-l2" aria-hidden="true"></span>
+              <span class="gh-cell gh-l3" aria-hidden="true"></span>
+              <span class="gh-cell gh-l4" aria-hidden="true"></span>
+              <span>More</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Publications -->
+    <section class="section" id="publications">
+      <div class="container">
+        <div class="section-header section-header-row" data-reveal>
+          <div>
+            <span class="section-kicker">05 / Scholarship</span>
             <h2 class="section-title">Selected Publications</h2>
             <p class="section-lead">
               Featured systems proteomics and interactomics studies in <em>Nature Communications</em>. See Google Scholar or ResearchGate for the complete publication list.
@@ -545,11 +623,11 @@
     </section>
 
     <!-- Experience -->
-    <section class="section" id="experience">
+    <section class="section section-tinted" id="experience">
       <div class="container">
         <div class="section-header section-header-row" data-reveal>
           <div>
-            <span class="section-kicker">05 / Career</span>
+            <span class="section-kicker">06 / Career</span>
             <h2 class="section-title">Research Experience</h2>
             <p class="section-lead">
               Interdisciplinary research spanning computational systems biology, proteomics, and translational medical AI.
@@ -570,10 +648,10 @@
     </section>
 
     <!-- Education -->
-    <section class="section section-tinted" id="education">
+    <section class="section" id="education">
       <div class="container">
         <div class="section-header" data-reveal>
-          <span class="section-kicker">06 / Academic Background</span>
+          <span class="section-kicker">07 / Academic Background</span>
           <h2 class="section-title">Education</h2>
           <p class="section-lead">
             Cross-disciplinary training uniting biomedical engineering, computer science, biochemistry, and computational systems biology.
@@ -585,11 +663,11 @@
     </section>
 
     <!-- Contact -->
-    <section class="section" id="contact">
+    <section class="section section-tinted" id="contact">
       <div class="container">
         <div class="contact-card spotlight-card" data-reveal>
           <div class="contact-copy">
-            <span class="section-kicker">07 / Connect</span>
+            <span class="section-kicker">08 / Connect</span>
             <h2 class="section-title">Connect</h2>
             <p class="section-lead">
               Feel free to connect with me through
