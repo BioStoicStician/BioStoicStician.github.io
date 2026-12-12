@@ -173,28 +173,24 @@ window.SITE_DATA = {
 
   researchPillars: [
     {
-      number: "01",
       title: "Neurodegenerative & Mitochondrial Disease Pathogenesis",
       description:
         "Deciphering the molecular mechanisms of neurodegenerative disease pathogenesis and mitochondrial disorders through large-scale mass spectrometry proteomics, protein–protein interaction networks, and conserved macromolecular assemblies.",
       tags: ["Neurodegenerative Disease Pathogenesis", "Proteomics & PPI", "Mitochondrial Biology"]
     },
     {
-      number: "02",
       title: "Structural Bioinformatics & Multi-Omics",
       description:
         "Integrating structural bioinformatics and molecular modeling with single-cell and spatial omics to resolve cellular vulnerability and mechanistic pathways across human disease states.",
       tags: ["Structural Bioinformatics", "Single-Cell Omics", "Spatial Omics"]
     },
     {
-      number: "03",
       title: "AI & Knowledge Graph Therapeutics",
       description:
         "Designing machine learning models, biomedical knowledge graphs, and molecular modeling pipelines to prioritize druggable targets and accelerate therapeutic discovery and repurposing.",
       tags: ["AI Drug Discovery", "Knowledge Graphs", "Molecular Modeling"]
     },
     {
-      number: "04",
       title: "Lab-in-the-Loop & Agentic AI Discovery",
       description:
         "Building lab-in-the-loop workflows and autonomous agentic AI frameworks for genomics and proteomics—iteratively coupling computational prediction with wet-lab experimental feedback alongside biomedical imaging, metabolomics, and biosignal models.",

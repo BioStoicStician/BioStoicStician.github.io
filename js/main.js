@@ -254,7 +254,6 @@
         (pillar, idx) => `
         <article class="pillar-card spotlight-card" data-reveal style="--reveal-delay: ${idx * 75}ms">
           <div class="pillar-top">
-            <span class="pillar-number">${escapeHtml(pillar.number)}</span>
             <div class="bio-glyph">${AREA_GLYPHS[idx % AREA_GLYPHS.length]}</div>
           </div>
           <h3 class="pillar-title">${escapeHtml(pillar.title)}</h3>

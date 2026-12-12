@@ -1376,16 +1376,6 @@ html[data-theme="light"] .ambient-orb {
   gap: 14px;
 }
 
-.pillar-number {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--accent);
-  font-weight: 600;
-  background: var(--accent-soft);
-  padding: 4px 10px;
-  border-radius: 999px;
-}
-
 .bio-glyph {
   width: 58px;
   height: 58px;
