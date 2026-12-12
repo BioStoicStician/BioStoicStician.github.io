@@ -51,7 +51,7 @@ My overarching goal is to bridge computational innovation and experimental biolo
 - Coauthor Institutions: University of Regina, Qatar University, University of Toronto, Weizmann Institute of Science, UCLA, Stanford University, McGill University, Weill Cornell Medicine, Icahn School of Medicine at Mount Sinai, University of Illinois Chicago (UIC), University of Nottingham, Carleton University, University of New Brunswick
 - Methodological note: Cumulative impact factor is a descriptive publication metric (not a standardized measure of individual research impact) calculated by summing Journal Impact Factors for individual published journal articles, excluding preprints, conference papers, and book chapters (2025 Impact Factors used where available; 2023 Impact Factor used for Neural Computing and Applications).
 
-## Research Areas
+## Research Domain
 1. **Neurodegenerative & Mitochondrial Disease Pathogenesis**: Deciphering the molecular mechanisms of neurodegenerative disease pathogenesis and mitochondrial disorders through large-scale mass spectrometry proteomics, protein–protein interaction networks, and conserved macromolecular assemblies.
 2. **Structural Bioinformatics & Multi-Omics**: Integrating structural bioinformatics and molecular modeling with single-cell and spatial omics to resolve cellular vulnerability and mechanistic pathways across human disease states.
 3. **AI & Knowledge Graph Therapeutics**: Designing machine learning models, biomedical knowledge graphs, and molecular modeling pipelines to prioritize druggable targets and accelerate therapeutic discovery and repurposing.

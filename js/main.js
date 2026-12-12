@@ -23,7 +23,7 @@
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.8 18.4A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.6L14 9.5V3"/><path d="M8.5 14h7"/></svg>'
   };
 
-  /* Bespoke animated scientific SVG glyphs for the 4 Research Areas */
+  /* Bespoke animated scientific SVG glyphs for the 4 Research Domain cards */
   const AREA_GLYPHS = [
     // 01: Neurodegenerative & Mitochondrial Proteomics Interactome
     `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
@@ -99,7 +99,7 @@
   }
 
   /* ------------------------------------------------------------------
-     1. Populate Profile, Marquee, About, Research Areas, Portals, etc.
+     1. Populate Profile, Marquee, About, Research Domain, Portals, etc.
      ------------------------------------------------------------------ */
   function renderProfile() {
     const p = data.profile;
@@ -311,15 +311,9 @@
             ""
           ]
         : []),
-      "## Research Areas",
+      "## Research Domain",
       ...data.researchPillars.map(
         (a, i) => `${i + 1}. **${a.title}**: ${a.description}`
-      ),
-      "",
-      "## Interactive Web Portals & Databases (Lead Developer · R Shiny)",
-      ...data.portals.map(
-        (pt) =>
-          `- **${pt.name} (\`${pt.slug}\`)** [${pt.status}]: ${pt.url}\n  ${pt.description}`
       ),
       "",
       "## Selected Publications",
@@ -328,6 +322,12 @@
           `- **${pub.year}** — ${pub.authors}. *${pub.title}*. **${pub.venue}**.${
             pub.portalUrl ? ` Portal: ${pub.portalUrl}` : ""
           }`
+      ),
+      "",
+      "## Interactive Web Portals & Databases (Lead Developer · R Shiny)",
+      ...data.portals.map(
+        (pt) =>
+          `- **${pt.name} (\`${pt.slug}\`)** [${pt.status}]: ${pt.url}\n  ${pt.description}`
       ),
       "",
       "## Research Experience",
