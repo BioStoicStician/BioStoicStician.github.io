@@ -150,8 +150,6 @@ window.SITE_DATA = {
         tooltip:
           "Descriptive publication metric (not a standardized measure of individual research impact): sum of Journal Impact Factors across 26 published journal articles, excluding preprints, conference papers, and book chapters."
       },
-      { value: "17", label: "Unique Journals", accent: "violet" },
-      { value: "2", label: "Nature Communications", accent: "amber" },
       { value: "18.1", label: "Highest Journal Impact Factor", accent: "cyan" }
     ],
     coauthorInstitutions: [
@@ -170,7 +168,7 @@ window.SITE_DATA = {
       "University of New Brunswick"
     ],
     methodologicalNote:
-      "Data source: Google Scholar, ResearchGate publication records, and the latest available Journal Impact Factors (last updated: December 2026). Cumulative Journal Impact Factor is presented as a descriptive publication metric, not a standardized measure of individual research impact; it is calculated by summing the Journal Impact Factors for individual published journal articles (excluding preprints, conference papers, and book chapters), using 2025 Impact Factors wherever available and the 2023 Impact Factor for Neural Computing and Applications."
+      "Data source: Google Scholar, ResearchGate publication records, and the latest available Journal Impact Factors (last updated: December 2026)."
   },
 
   researchPillars: [

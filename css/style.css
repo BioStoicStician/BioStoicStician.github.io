@@ -1142,7 +1142,7 @@ html[data-theme="light"] .ambient-orb {
 
 .impact-metrics-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -2544,10 +2544,6 @@ html[data-theme="light"] .gh-l4 {
   .impact-sources,
   .impact-resources {
     grid-template-columns: 1fr;
-  }
-
-  .impact-metrics-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .hero {
