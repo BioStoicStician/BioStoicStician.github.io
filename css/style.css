@@ -2752,36 +2752,6 @@ html[data-theme="light"] .gh-l4 {
   flex: 1 1 420px;
 }
 
-.repo-tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
-}
-
-.repo-search-wrap {
-  min-width: 220px;
-  flex: 0 1 280px;
-}
-
-.repo-sort {
-  padding: 9px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-secondary);
-  font-family: inherit;
-  font-size: 0.85rem;
-  cursor: pointer;
-  outline: none;
-  transition: border-color 0.16s ease, box-shadow 0.16s ease;
-}
-
-.repo-sort:focus-visible {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
-}
-
 .repo-result-count {
   margin: -6px 0 0;
   font-family: var(--font-mono);
@@ -3009,17 +2979,6 @@ html[data-theme="light"] .gh-l4 {
 
   .repo-controls {
     align-items: stretch;
-  }
-
-  .repo-tools {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .repo-search-wrap,
-  .repo-sort {
-    flex: 1 1 auto;
-    width: 100%;
   }
 }
 

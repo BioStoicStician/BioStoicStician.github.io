@@ -1748,13 +1748,11 @@
     });
 
     const filtersEl = document.getElementById("repo-filters");
-    const searchEl = document.getElementById("repo-search");
-    const sortEl = document.getElementById("repo-sort");
     const countEl = document.getElementById("repo-count");
     const emptyEl = document.getElementById("repo-empty");
     const moreEl = document.getElementById("repo-more");
 
-    const state = { filter: "all", query: "", sort: "curated", expanded: false };
+    const state = { filter: "all", expanded: false };
     // Live metadata keyed by repository name; starts empty and is filled by GitHub.
     const live = {};
 
@@ -1818,32 +1816,7 @@
     }
 
     function matches(repo) {
-      if (state.filter !== "all" && repo.category !== state.filter) return false;
-      if (!state.query) return true;
-      const haystack = [
-        repo.name,
-        repo.displayName || "",
-        repo.description,
-        repo.type,
-        metaFor(repo).language,
-        categoryLabel[repo.category] || "",
-        (repo.topics || []).join(" ")
-      ]
-        .join(" ")
-        .toLowerCase();
-      return haystack.includes(state.query);
-    }
-
-    function sortRepos(list) {
-      const sorted = list.slice();
-      if (state.sort === "name") {
-        sorted.sort((a, b) => displayName(a).localeCompare(displayName(b)));
-      } else if (state.sort === "updated") {
-        sorted.sort((a, b) => String(metaFor(b).updated).localeCompare(String(metaFor(a).updated)));
-      } else if (state.sort === "stars") {
-        sorted.sort((a, b) => metaFor(b).stars - metaFor(a).stars || displayName(a).localeCompare(displayName(b)));
-      }
-      return sorted;
+      return state.filter === "all" || repo.category === state.filter;
     }
 
     /* ---------- card ---------- */
@@ -1916,8 +1889,8 @@
 
     /* ---------- render ---------- */
     function render() {
-      const filtered = sortRepos(repos.filter(matches));
-      const isFiltering = state.filter !== "all" || state.query !== "";
+      const filtered = repos.filter(matches);
+      const isFiltering = state.filter !== "all";
       const visible = state.expanded ? filtered : filtered.slice(0, INITIAL_VISIBLE);
 
       gridEl.innerHTML = visible.map(cardHtml).join("");
@@ -1958,25 +1931,6 @@
           btn.classList.toggle("is-active", active);
           btn.setAttribute("aria-selected", active ? "true" : "false");
         });
-        render();
-      });
-    }
-
-    if (searchEl) {
-      let debounce;
-      searchEl.addEventListener("input", () => {
-        clearTimeout(debounce);
-        debounce = setTimeout(() => {
-          state.query = searchEl.value.trim().toLowerCase();
-          state.expanded = false;
-          render();
-        }, 120);
-      });
-    }
-
-    if (sortEl) {
-      sortEl.addEventListener("change", () => {
-        state.sort = sortEl.value;
         render();
       });
     }
