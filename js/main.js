@@ -1756,22 +1756,6 @@
     // Live metadata keyed by repository name; starts empty and is filled by GitHub.
     const live = {};
 
-    /* ---------- metrics ---------- */
-    function setMetric(id, value) {
-      const el = document.getElementById(id);
-      if (el) el.textContent = String(value);
-    }
-
-    function renderMetrics(publicRepoCount) {
-      const languages = new Set(repos.map((r) => live[r.name]?.language || r.language).filter(Boolean));
-      const publicCount =
-        publicRepoCount == null ? config.fallbackPublicRepos || repos.length : publicRepoCount;
-      setMetric("repo-metric-public", publicCount);
-      setMetric("repo-metric-curated", repos.length);
-      setMetric("repo-metric-domains", categories.length);
-      setMetric("repo-metric-languages", languages.size);
-    }
-
     /* ---------- filter tabs ---------- */
     function renderFilters() {
       if (!filtersEl) return;
@@ -1966,7 +1950,6 @@
         applied += 1;
       });
       if (!applied) return false;
-      renderMetrics(payload.publicRepos);
       render();
       return true;
     }
@@ -1992,22 +1975,13 @@
     }
 
     function refreshFromGitHub() {
-      Promise.allSettled([
-        fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=updated`).then((r) =>
-          r.ok ? r.json() : null
-        ),
-        fetch(`https://api.github.com/users/${USER}`).then((r) => (r.ok ? r.json() : null))
-      ])
-        .then(([listRes, userRes]) => {
-          const list =
-            listRes.status === "fulfilled" && Array.isArray(listRes.value) ? listRes.value : null;
-          const user = userRes.status === "fulfilled" ? userRes.value : null;
-          if (!list) return;
+      fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=updated`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((list) => {
+          if (!Array.isArray(list)) return;
 
           const payload = {
             time: Date.now(),
-            publicRepos:
-              user && typeof user.public_repos === "number" ? user.public_repos : null,
             repos: list.map((r) => ({
               name: r.name,
               language: r.language,
@@ -2027,7 +2001,6 @@
     renderFilters();
     const cached = readCache();
     if (!cached || !applyGitHubData(cached)) {
-      renderMetrics(null);
       render();
     }
     refreshFromGitHub();
