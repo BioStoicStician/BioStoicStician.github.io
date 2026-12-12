@@ -49,7 +49,7 @@ My overarching goal is to bridge computational innovation and experimental biolo
 - Unique Journals: 17
 - Nature Communications Publications: 2
 - Highest Journal Impact Factor: 18.1
-- Coauthor Institutions: University of Regina, University of Toronto, Weizmann Institute of Science, UCLA, Stanford University, University of Oxford, McGill University, Yale University, Weill Cornell Medicine, Icahn School of Medicine at Mount Sinai, University of Illinois Chicago (UIC), University of Nottingham, Qatar University, Carleton University, University of New Brunswick
+- Coauthor Institutions: University of Regina, Qatar University, University of Toronto, Weizmann Institute of Science, UCLA, Stanford University, McGill University, Weill Cornell Medicine, Icahn School of Medicine at Mount Sinai, University of Illinois Chicago (UIC), University of Nottingham, Carleton University, University of New Brunswick
 - Methodological note: Cumulative impact factor is a descriptive publication metric (not a standardized measure of individual research impact) calculated by summing Journal Impact Factors for individual published journal articles, excluding preprints, conference papers, and book chapters (2025 Impact Factors used where available; 2023 Impact Factor used for Neural Computing and Applications).
 
 ## Research Areas
