@@ -126,6 +126,7 @@ window.SITE_DATA = {
     coauthorInstitutions: [
       "University of Regina",
       "University of Toronto",
+      "Weizmann Institute of Science",
       "UCLA",
       "Stanford University",
       "University of Oxford",
