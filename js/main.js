@@ -554,14 +554,26 @@
           </div>
           <div class="portal-footer">
             <span class="portal-slug">/${escapeHtml(portal.slug)}</span>
-            <a
-              href="${escapeHtml(portal.url)}"
+            <div class="portal-footer-actions">
+              ${
+                portal.repoUrl
+                  ? `<a
+              href="${escapeHtml(portal.repoUrl)}"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-primary btn-sm"
-            >
-              Launch Portal ↗
-            </a>
+              class="btn btn-secondary btn-sm"
+            >Source ↗</a>`
+                  : ""
+              }
+              <a
+                href="${escapeHtml(portal.url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-sm"
+              >
+                Launch Portal ↗
+              </a>
+            </div>
           </div>
         </article>`
       )
@@ -1691,6 +1703,382 @@
     });
   }
 
+  /* ======================================================================
+     Tools, Pipelines, Workflows & Analyses — curated repository dashboard
+     Data source: data/repositories.json, inlined into #repositories-data by
+     tools/sync_repositories.py. GitHub supplies live stars / languages /
+     update dates on top, with a cache and a fallback to the curated values.
+     ====================================================================== */
+  function setupRepositoryDashboard() {
+    const gridEl = document.getElementById("repo-grid");
+    const configEl = document.getElementById("repositories-data");
+    if (!gridEl || !configEl) return;
+
+    let config;
+    try {
+      config = JSON.parse(configEl.textContent);
+    } catch (err) {
+      return;
+    }
+    const repos = Array.isArray(config.repositories) ? config.repositories : [];
+    if (!repos.length) return;
+
+    const USER = config.githubUser || "BioStoicStician";
+    const CACHE_KEY = "repo-meta-cache-v1";
+    const CACHE_TTL = 6 * 60 * 60 * 1000; // 6 hours
+    const INITIAL_VISIBLE = 6;
+
+    const LANG_COLORS = {
+      Python: "#3572a5",
+      JavaScript: "#f1e05a",
+      MATLAB: "#e16737",
+      HTML: "#e34c26",
+      R: "#198ce7",
+      "Jupyter Notebook": "#da5b0b",
+      Kotlin: "#a97bff",
+      Java: "#b07219"
+    };
+
+    const categories = (config.categories || []).filter((c) => c.id !== "all");
+    const categoryLabel = {};
+    const categoryShort = {};
+    categories.forEach((c) => {
+      categoryLabel[c.id] = c.label;
+      categoryShort[c.id] = c.short || c.label;
+    });
+
+    const filtersEl = document.getElementById("repo-filters");
+    const searchEl = document.getElementById("repo-search");
+    const sortEl = document.getElementById("repo-sort");
+    const countEl = document.getElementById("repo-count");
+    const emptyEl = document.getElementById("repo-empty");
+    const moreEl = document.getElementById("repo-more");
+
+    const state = { filter: "all", query: "", sort: "curated", expanded: false };
+    // Live metadata keyed by repository name; starts empty and is filled by GitHub.
+    const live = {};
+
+    /* ---------- metrics ---------- */
+    function setMetric(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = String(value);
+    }
+
+    function renderMetrics(publicRepoCount) {
+      const languages = new Set(repos.map((r) => live[r.name]?.language || r.language).filter(Boolean));
+      const publicCount =
+        publicRepoCount == null ? config.fallbackPublicRepos || repos.length : publicRepoCount;
+      setMetric("repo-metric-public", publicCount);
+      setMetric("repo-metric-curated", repos.length);
+      setMetric("repo-metric-domains", categories.length);
+      setMetric("repo-metric-languages", languages.size);
+    }
+
+    /* ---------- filter tabs ---------- */
+    function renderFilters() {
+      if (!filtersEl) return;
+      const tabs = [{ id: "all", label: "All" }].concat(
+        categories.map((c) => ({ id: c.id, label: c.label }))
+      );
+      filtersEl.innerHTML = tabs
+        .map(
+          (tab) => `
+          <button
+            class="filter-tab${tab.id === state.filter ? " is-active" : ""}"
+            type="button"
+            role="tab"
+            aria-selected="${tab.id === state.filter ? "true" : "false"}"
+            data-filter="${escapeHtml(tab.id)}"
+          >${escapeHtml(tab.label)}</button>`
+        )
+        .join("");
+    }
+
+    /* ---------- helpers ---------- */
+    function displayName(repo) {
+      return repo.displayName || repo.name;
+    }
+
+    function metaFor(repo) {
+      const extra = live[repo.name] || {};
+      return {
+        language: extra.language || repo.language,
+        stars: typeof extra.stars === "number" ? extra.stars : repo.stars || 0,
+        updated: extra.updated || repo.updated,
+        archived: typeof extra.archived === "boolean" ? extra.archived : !!repo.archived,
+        missing: extra.missing === true
+      };
+    }
+
+    function formatUpdated(iso) {
+      if (!iso) return "";
+      const date = new Date(iso);
+      if (Number.isNaN(date.getTime())) return "";
+      return date.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+    }
+
+    function matches(repo) {
+      if (state.filter !== "all" && repo.category !== state.filter) return false;
+      if (!state.query) return true;
+      const haystack = [
+        repo.name,
+        repo.displayName || "",
+        repo.description,
+        repo.type,
+        metaFor(repo).language,
+        categoryLabel[repo.category] || "",
+        (repo.topics || []).join(" ")
+      ]
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(state.query);
+    }
+
+    function sortRepos(list) {
+      const sorted = list.slice();
+      if (state.sort === "name") {
+        sorted.sort((a, b) => displayName(a).localeCompare(displayName(b)));
+      } else if (state.sort === "updated") {
+        sorted.sort((a, b) => String(metaFor(b).updated).localeCompare(String(metaFor(a).updated)));
+      } else if (state.sort === "stars") {
+        sorted.sort((a, b) => metaFor(b).stars - metaFor(a).stars || displayName(a).localeCompare(displayName(b)));
+      }
+      return sorted;
+    }
+
+    /* ---------- card ---------- */
+    function cardHtml(repo, idx) {
+      const meta = metaFor(repo);
+      const color = LANG_COLORS[meta.language] || "var(--text-muted)";
+      const updated = formatUpdated(meta.updated);
+
+      const badges = [
+        `<span class="repo-badge repo-badge-cat">${escapeHtml(categoryShort[repo.category] || repo.category)}</span>`,
+        `<span class="repo-badge repo-badge-type">${escapeHtml(repo.type)}</span>`
+      ];
+      if (meta.archived) badges.push(`<span class="repo-badge repo-badge-archived">Archived</span>`);
+
+      const topics = (repo.topics || [])
+        .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
+        .join("");
+
+      const stats = [
+        `<span class="repo-stat repo-lang"><span class="repo-lang-dot" style="background:${color}" aria-hidden="true"></span>${escapeHtml(meta.language || "—")}</span>`
+      ];
+      if (meta.stars > 0) {
+        stats.push(
+          `<span class="repo-stat" title="GitHub stars"><span aria-hidden="true">★</span> ${meta.stars}</span>`
+        );
+      }
+      if (updated) {
+        stats.push(`<span class="repo-stat">Updated ${escapeHtml(updated)}</span>`);
+      }
+
+      const publication = repo.publication
+        ? `<a class="repo-pub" href="${escapeHtml(repo.publication.url || "#")}" target="_blank" rel="noopener noreferrer">
+             <span class="repo-pub-tag">${repo.publication.doi ? "DOI" : "Paper"}</span>
+             <span class="repo-pub-label">${escapeHtml(repo.publication.label)}</span>
+           </a>`
+        : "";
+
+      const live_link = repo.liveUrl
+        ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(repo.liveUrl)}" target="_blank" rel="noopener noreferrer">Live ↗</a>`
+        : repo.docsUrl
+        ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(repo.docsUrl)}" target="_blank" rel="noopener noreferrer">Docs ↗</a>`
+        : "";
+
+      return `
+        <article class="repo-card spotlight-card" data-reveal style="--reveal-delay: ${Math.min(idx, 8) * 55}ms">
+          <div class="repo-card-head">
+            <svg class="repo-gh-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path>
+            </svg>
+            <h3 class="repo-name">${escapeHtml(displayName(repo))}</h3>
+          </div>
+
+          <div class="repo-badges">${badges.join("")}</div>
+
+          <p class="repo-desc">${escapeHtml(repo.description)}</p>
+
+          <div class="tag-row repo-topics">${topics}</div>
+
+          ${publication}
+
+          <div class="repo-card-foot">
+            <div class="repo-stats">${stats.join("")}</div>
+            <div class="repo-actions">
+              <a class="btn btn-primary btn-sm" href="${escapeHtml(repo.url)}" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+              ${live_link}
+            </div>
+          </div>
+        </article>`;
+    }
+
+    /* ---------- render ---------- */
+    function render() {
+      const filtered = sortRepos(repos.filter(matches));
+      const isFiltering = state.filter !== "all" || state.query !== "";
+      const visible = state.expanded ? filtered : filtered.slice(0, INITIAL_VISIBLE);
+
+      gridEl.innerHTML = visible.map(cardHtml).join("");
+      if (emptyEl) emptyEl.hidden = filtered.length !== 0;
+
+      if (countEl) {
+        if (!filtered.length) {
+          countEl.textContent = "";
+        } else if (isFiltering) {
+          countEl.textContent = `Showing ${visible.length} of ${filtered.length} matching ${
+            filtered.length === 1 ? "project" : "projects"
+          }`;
+        } else {
+          countEl.textContent = `Showing ${visible.length} of ${repos.length} curated projects`;
+        }
+      }
+
+      if (moreEl) {
+        const hidden = filtered.length - visible.length;
+        moreEl.hidden = filtered.length <= INITIAL_VISIBLE;
+        moreEl.textContent = state.expanded ? "Show Less" : `Show ${hidden} More`;
+        moreEl.setAttribute("aria-expanded", state.expanded ? "true" : "false");
+      }
+
+      if (typeof setupSpotlightCards === "function") setupSpotlightCards();
+      if (typeof setupRevealObserver === "function") setupRevealObserver();
+    }
+
+    /* ---------- events ---------- */
+    if (filtersEl) {
+      filtersEl.addEventListener("click", (e) => {
+        const tab = e.target.closest("button[data-filter]");
+        if (!tab) return;
+        state.filter = tab.dataset.filter;
+        state.expanded = false;
+        filtersEl.querySelectorAll(".filter-tab").forEach((btn) => {
+          const active = btn === tab;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        render();
+      });
+    }
+
+    if (searchEl) {
+      let debounce;
+      searchEl.addEventListener("input", () => {
+        clearTimeout(debounce);
+        debounce = setTimeout(() => {
+          state.query = searchEl.value.trim().toLowerCase();
+          state.expanded = false;
+          render();
+        }, 120);
+      });
+    }
+
+    if (sortEl) {
+      sortEl.addEventListener("change", () => {
+        state.sort = sortEl.value;
+        render();
+      });
+    }
+
+    if (moreEl) {
+      moreEl.addEventListener("click", () => {
+        state.expanded = !state.expanded;
+        render();
+        if (!state.expanded) {
+          const section = document.getElementById("tools");
+          if (section) section.scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth", block: "start" });
+        }
+      });
+    }
+
+    /* ---------- GitHub metadata, cached ---------- */
+    function applyGitHubData(payload) {
+      if (!payload || !Array.isArray(payload.repos)) return false;
+      const byName = {};
+      payload.repos.forEach((r) => {
+        byName[String(r.name).toLowerCase()] = r;
+      });
+      let applied = 0;
+      repos.forEach((repo) => {
+        const found = byName[repo.name.toLowerCase()];
+        if (!found) return;
+        live[repo.name] = {
+          language: found.language || repo.language,
+          stars: found.stars,
+          updated: found.updated,
+          archived: found.archived
+        };
+        applied += 1;
+      });
+      if (!applied) return false;
+      renderMetrics(payload.publicRepos);
+      render();
+      return true;
+    }
+
+    function readCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || Date.now() - parsed.time > CACHE_TTL) return null;
+        return parsed;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function writeCache(payload) {
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify(payload));
+      } catch (err) {
+        /* storage full or blocked — the dashboard works without it */
+      }
+    }
+
+    function refreshFromGitHub() {
+      Promise.allSettled([
+        fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=updated`).then((r) =>
+          r.ok ? r.json() : null
+        ),
+        fetch(`https://api.github.com/users/${USER}`).then((r) => (r.ok ? r.json() : null))
+      ])
+        .then(([listRes, userRes]) => {
+          const list =
+            listRes.status === "fulfilled" && Array.isArray(listRes.value) ? listRes.value : null;
+          const user = userRes.status === "fulfilled" ? userRes.value : null;
+          if (!list) return;
+
+          const payload = {
+            time: Date.now(),
+            publicRepos:
+              user && typeof user.public_repos === "number" ? user.public_repos : null,
+            repos: list.map((r) => ({
+              name: r.name,
+              language: r.language,
+              stars: r.stargazers_count,
+              updated: (r.pushed_at || r.updated_at || "").slice(0, 10),
+              archived: !!r.archived
+            }))
+          };
+          if (applyGitHubData(payload)) writeCache(payload);
+        })
+        .catch(() => {
+          /* offline or rate-limited — curated values stay on screen */
+        });
+    }
+
+    /* ---------- boot ---------- */
+    renderFilters();
+    const cached = readCache();
+    if (!cached || !applyGitHubData(cached)) {
+      renderMetrics(null);
+      render();
+    }
+    refreshFromGitHub();
+  }
+
   /* Initialize */
   renderProfile();
   renderMarquee();
@@ -1709,4 +2097,5 @@
   setupHeroNetworkCanvas();
   setupBioVisualizer();
   setupGitHubHeatmap();
+  setupRepositoryDashboard();
 })();

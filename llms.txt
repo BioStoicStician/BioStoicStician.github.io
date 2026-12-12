@@ -6,6 +6,7 @@
 - Website: https://biostoicstician.github.io/
 - AI-Friendly Text (this file): https://biostoicstician.github.io/llms.txt
 - Structured JSON Profile: https://biostoicstician.github.io/profile.json
+- Curated Software Portfolio (JSON): https://biostoicstician.github.io/data/repositories.json
 - Babu Lab (University of Regina): https://babulab.ca/
 - Google Scholar: https://scholar.google.com/citations?user=TB1ACNsAAAAJ
 - ResearchGate: https://www.researchgate.net/profile/Sakib-Hossain-27
@@ -64,6 +65,70 @@ My overarching goal is to bridge computational innovation and experimental biolo
 - **E. coli Essentiality & Systems Portal (`ecoliessportal`)** [Manuscript in Preparation]: https://babulab-uofr.shinyapps.io/ecoliessportal/
   Interactive data visualization and query platform for exploring Escherichia coli essential gene systems and functional interaction datasets from the Babu Lab (pre-publication resource).
 
+## Tools, Pipelines, Workflows & Analyses (Curated Software Portfolio)
+
+Curated computational tools, software packages, analytical pipelines, reproducible workflows,
+and scientific software development projects. This list is manually curated: the GitHub account
+holds additional repositories that are not part of this portfolio.
+
+- Portfolio section: https://biostoicstician.github.io/#tools
+- Machine-readable configuration: https://biostoicstician.github.io/data/repositories.json
+
+### Bioinformatics & Computational Biology
+- BactSpadProk (Software Package, Python) — Zero-dependency Python CLI and object-oriented toolkit that automates batch bacterial genome de novo assembly with SPAdes and functional annotation with Prokka, organizing contigs and GFF/GBK outputs into analysis-ready directories.
+  - Repository: https://github.com/BioStoicStician/BactSpadProk
+- GWAS_eXML (Pipeline, Python) — Explainable machine learning over a bacterial pangenome. Runs Roary on BactSpadProk annotations, turns gene presence/absence into a labelled strain matrix, benchmarks classifiers against a binary phenotype with out-of-fold scoring, and ranks the gene clusters behind the predictions using SHAP.
+  - Repository: https://github.com/BioStoicStician/GWAS_eXML
+- RamanSpec-XAI (Workflow, Python) — Cross-instrument Raman spectroscopy workflow covering ZhangFit baseline correction, t-SNE representation analysis, and SHAP interpretability across four spectrometers and five molecular and bacterial biomarker classes over 400–1800 cm⁻¹.
+  - Repository: https://github.com/BioStoicStician/RamanSpec-XAI
+
+### Medical Computer Vision & Biosignal Analysis
+- ModSeg2D (Software Package, Python) — Modular PyTorch toolkit for 2D medical image segmentation, unifying 24 encoder–decoder CNNs, Self-Organized Operational Neural Networks, 5-fold cross-validation training, and a two-stage cascaded network for anatomical ambiguity. Developed for liver segmentation from T1-weighted abdominal MRI.
+  - Repository: https://github.com/BioStoicStician/ModSeg2D
+  - Associated publication: Sensors (2023) 23(21), 8890 — https://doi.org/10.3390/s23218890
+- MRI-DICOM-BCDUNet (Pipeline, Python) — Batch DICOM-to-PNG conversion and multi-organ mask extraction for abdominal MRI corpora, paired with a pretrained DenseNet201-BCDUNet segmentation network using bidirectional ConvLSTM skip connections and dense bottlenecks.
+  - Repository: https://github.com/BioStoicStician/MRI-DICOM-BCDUNet
+  - Associated publication: Computerized Medical Imaging and Graphics (2025) 124, 102578 — https://doi.org/10.1016/j.compmedimag.2025.102578
+- StratDice-SegEval (Computational Tool, Python) — Framework-agnostic CLI that audits segmentation predictions beyond a single aggregate Dice score. Stratifies each slice by ground-truth foreground area and sorts sub-optimal cases into diagnostic Dice bands, exporting stratified and per-image audit tables.
+  - Repository: https://github.com/BioStoicStician/StratDice-SegEval
+  - Associated publication: Sensors (2023) 23(21), 8890 — https://doi.org/10.3390/s23218890
+- CT-Hemo-Mask2YOLO (Pipeline, Python) — Curates intracranial hemorrhage brain CT cohorts across six subtypes and converts binary lesion segmentation masks into normalized YOLO detection labels for downstream detection models.
+  - Repository: https://github.com/BioStoicStician/CT-Hemo-Mask2YOLO
+  - Associated publication: Diagnostics (2023) 13(15), 2537 — https://doi.org/10.3390/diagnostics13152537
+- EEG-3D-VizKit (Computational Tool, Python) — Object-oriented Python CLI for batch 3D spatiotemporal EEG surface plotting across channel, time, and amplitude, with high-amplitude overshoot artifact auditing over hierarchical multi-channel .mat datasets such as the SEED emotion corpus.
+  - Repository: https://github.com/BioStoicStician/EEG-3D-VizKit
+  - Associated publication: Bioengineering (2023) 10(1), 99 — https://doi.org/10.3390/bioengineering10010099
+- EEG-MUSIC-Welch-MATLAB (Pipeline, MATLAB) — Cross-platform MATLAB preprocessing and spectral feature pipeline for multi-channel emotion EEG. Groups scalp electrodes into five cortical regions, applies notch and FIR bandpass filtering, extracts the first principal component per region, and computes MUSIC pseudospectrum and Welch PSD feature tables.
+  - Repository: https://github.com/BioStoicStician/EEG-MUSIC-Welch-MATLAB
+  - Associated publication: Bioengineering (2023) 10(1), 99 — https://doi.org/10.3390/bioengineering10010099
+- InnerSpeech-EEG-Prep (Workflow, Python) — MNE-Python CLI pipeline for the Thinking Out Loud inner speech BIDS EEG dataset. Reads MNE epoch files, exports channel metadata, and organizes epochs into machine-learning-ready NumPy tensors across three speech paradigms and four directional classes.
+  - Repository: https://github.com/BioStoicStician/InnerSpeech-EEG-Prep
+- MUSIC_based_EEG_feature_extraction (Research Analysis, Python) — Archived 2021 M.Sc. thesis codebase in MATLAB and Python for MUSIC-based feature extraction and neural information processing applied to multichannel EEG emotion recognition. Preserved for archival and research reference.
+  - Repository: https://github.com/BioStoicStician/MUSIC_based_EEG_feature_extraction
+  - Associated publication: Bioengineering (2023) 10(1), 99 — https://doi.org/10.3390/bioengineering10010099
+  - Status: Archived, preserved for reference
+
+### Web Portals & Software Development
+- Yeast Mitochondrial Connectivity Portal (Web Portal, HTML) — Shiny for Python portal for the yeast mitochondrial protein interaction network and complex landscape, with searchable AP-MS and CF-MS interaction explorers and interactive multiprotein complex network views.
+  - Repository: https://github.com/BioStoicStician/Yeast_Mitochondrial_Connectivity_Portal
+  - Live application: https://babulab-uofr.shinyapps.io/yeastportaldb/
+  - Associated publication: Nature Communications (2026) — https://doi.org/10.1038/s41467-026-72525-2
+- SARS-CoV-2 Human Interactome Portal (Web Portal, HTML) — Shiny for Python portal for the ancestral and variant SARS-CoV-2 to human protein interaction landscape across organ cell lines, immune cells, and patient saliva, with filterable AP-MS interaction tables and UniProt cross-links.
+  - Repository: https://github.com/BioStoicStician/SARS-CoV-2_Human_Interactome_Portal
+  - Live application: https://babulab-uofr.shinyapps.io/scov2db/
+  - Associated publication: Nature Communications (2025) — https://doi.org/10.1038/s41467-025-60949-1
+- Personal Academic Website (Web Portal, JavaScript) — Source for this site: a zero-dependency static academic portfolio in HTML, CSS, and JavaScript with a light and dark editorial theme, data-driven content configuration, and an interactive protein interaction network canvas.
+  - Repository: https://github.com/BioStoicStician/BioStoicStician.github.io
+  - Live application: https://biostoicstician.github.io/
+- RamanNet API (API, Python) — Flask backend reference for RamanNet. Receives a Raman spectrum, applies Zhang baseline correction, runs the trained ridge classifier, and returns the spectra plus two positively contributing SHAP regions for the frontend to plot.
+  - Repository: https://github.com/BioStoicStician/flask_api_RamanNet
+  - Live application: https://ramannet.netlify.app/
+- Liver Segmentation API (API, Python) — Flask backend reference for a T1-weighted abdominal MRI liver segmentation demo. Converts an uploaded slice to grayscale, resizes it, runs the segmentation model, and renders a binary mask with a liver-content label. Processed in memory, with no checkpoints or patient data in the repository.
+  - Repository: https://github.com/BioStoicStician/flask_api_LiverSegmentation
+  - Associated publication: Sensors (2023) 23(21), 8890 — https://doi.org/10.3390/s23218890
+- Penile Curvature API (API, Python) — Flask backend reference for the image-processing stage of an AI-based penile curvature estimation tool. Receives an image, crops the detected region, and returns the segmentation mask. Covers upload, crop, and segmentation only; angle measurement is outside this snapshot.
+  - Repository: https://github.com/BioStoicStician/flask_api_PenileCurvature
+  - Associated publication: Journal of Pediatric Urology — https://www.sciencedirect.com/science/article/pii/S1477513123004084
 ## Selected Publications
 - **2026** — Matthew Jessulat, Sadhna Phanse, Hiroyuki Aoki, Kirsten Broderick, Qingzhou Zhang, Inês Gomes Castro, Noelle Alexa Novales, **Sakib Abrar Hossain**, Tatiana Saccon, Mohamed Taha Moutaoufik, Thomson Patrick Joseph, Shahreen Amin, Larrisa Hoell, Zoran Minic, Yury Bykov, Noga Preminger, Sahily Gonzalez Crespo, Jamie Snider, Ashkan Golshani, Igor Stagljar, Jose R. Rodriguez-Medina, Catherine F. Clarke, Maya Schuldiner, Mohan Babu. *Global mitochondrial connectivity map reveals the landscape of yeast functional assemblies and conserved protein communities*. **Nature Communications**. DOI: https://doi.org/10.1038/s41467-026-72525-2 | Portal: https://babulab-uofr.shinyapps.io/yeastportaldb/
 - **2025** — Kirsten Broderick, Mohamed Taha Moutaoufik, Tatiana Saccon, Ramy Malty, Shahreen Amin, Sadhna Phanse, Thomson Patrick Joseph, Mara Zilocchi, Ali Hosseinnia, Zoe Istace, Maryam Hajikarimlou, **Sakib Abrar**, Jade Fisher, Raelynn Brassard, Ranawaka Perera, Anil Kumar, Hiroyuki Aoki, Matineh Rahmatbakhsh, Matthew Jessulat, Darwyn Kobasa, Frank Dehne, Bhanu Prasad, Alla Gagarinova, M. Joanne Lemieux, Alan Cochrane, Walid A. Houry, Khaled A. Aly, Ashkan Golshani, Mohan Babu. *Human protein interaction networks of ancestral and variant SARS-CoV-2 in organ-specific cells and bodily fluids*. **Nature Communications**. DOI: https://doi.org/10.1038/s41467-025-60949-1 | Portal: https://babulab-uofr.shinyapps.io/scov2db/

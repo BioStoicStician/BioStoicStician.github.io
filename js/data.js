@@ -208,6 +208,7 @@ window.SITE_DATA = {
     {
       name: "Yeast Mitochondrial Connectivity Portal",
       slug: "yeastportaldb",
+      repoUrl: "https://github.com/BioStoicStician/Yeast_Mitochondrial_Connectivity_Portal",
       url: "https://babulab-uofr.shinyapps.io/yeastportaldb/",
       status: "Published · Nature Communications (2026)",
       published: true,
@@ -219,6 +220,7 @@ window.SITE_DATA = {
     {
       name: "SARS-CoV-2 Human Interactome Portal",
       slug: "scov2db",
+      repoUrl: "https://github.com/BioStoicStician/SARS-CoV-2_Human_Interactome_Portal",
       url: "https://babulab-uofr.shinyapps.io/scov2db/",
       status: "Published · Nature Communications (2025)",
       published: true,

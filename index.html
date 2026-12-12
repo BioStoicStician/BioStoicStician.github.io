@@ -296,7 +296,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=20261212" />
+  <link rel="stylesheet" href="css/style.css?v=20261212b" />
   <script>
     // Always load in dark theme.
     document.documentElement.setAttribute("data-theme", "dark");
@@ -316,6 +316,7 @@
         <a href="#about">Research</a>
         <a href="#research">Areas</a>
         <a href="#portals">Portals</a>
+        <a href="#tools">Tools &amp; Workflows</a>
         <a href="#github">GitHub</a>
         <a href="#publications">Publications</a>
         <a href="#experience">Experience</a>
@@ -504,6 +505,192 @@
         </div>
 
         <div class="portals-grid" id="portals-grid"></div>
+      </div>
+    </section>
+
+    <!-- Tools, Pipelines, Workflows & Analyses -->
+    <section class="section" id="tools">
+      <div class="container">
+        <div class="section-header section-header-row" data-reveal>
+          <div>
+            <h2 class="section-title">Tools, Pipelines, Workflows &amp; Analyses</h2>
+            <p class="section-lead">
+              A curated collection of computational tools, software packages, analytical pipelines,
+              reproducible workflows, and scientific software development projects across bioinformatics,
+              computational biology, medical computer vision, and biosignal analysis.
+            </p>
+          </div>
+          <a
+            href="https://github.com/BioStoicStician?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary btn-sm"
+          >
+            All Repositories ↗
+          </a>
+        </div>
+
+        <div class="repo-dashboard" data-reveal>
+          <!-- Headline metrics -->
+          <div class="repo-metrics" id="repo-metrics" aria-label="Repository portfolio metrics">
+            <div class="repo-metric">
+              <span class="repo-metric-value" id="repo-metric-public">—</span>
+              <span class="repo-metric-label">Public Repositories</span>
+            </div>
+            <div class="repo-metric">
+              <span class="repo-metric-value" id="repo-metric-curated">—</span>
+              <span class="repo-metric-label">Curated Projects</span>
+            </div>
+            <div class="repo-metric">
+              <span class="repo-metric-value" id="repo-metric-domains">—</span>
+              <span class="repo-metric-label">R&amp;D Domains</span>
+            </div>
+            <div class="repo-metric">
+              <span class="repo-metric-value" id="repo-metric-languages">—</span>
+              <span class="repo-metric-label">Languages</span>
+            </div>
+          </div>
+
+          <!-- Filters, search, sort -->
+          <div class="repo-controls">
+            <div class="filter-tabs repo-filters" role="tablist" aria-label="Filter repositories by domain" id="repo-filters"></div>
+
+            <div class="repo-tools">
+              <div class="repo-search-wrap">
+                <label for="repo-search" class="sr-only">Search repositories</label>
+                <input
+                  id="repo-search"
+                  class="pub-search repo-search"
+                  type="search"
+                  placeholder="Search name, description, or keyword..."
+                  autocomplete="off"
+                />
+              </div>
+              <div class="repo-sort-wrap">
+                <label for="repo-sort" class="sr-only">Sort repositories</label>
+                <select id="repo-sort" class="repo-sort">
+                  <option value="curated">Sort: Curated order</option>
+                  <option value="name">Sort: Name (A–Z)</option>
+                  <option value="updated">Sort: Last updated</option>
+                  <option value="stars">Sort: Stars</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <p class="repo-result-count" id="repo-count" role="status" aria-live="polite"></p>
+
+          <div class="repo-grid" id="repo-grid"></div>
+          <p class="empty-state" id="repo-empty" hidden>No repositories match your current filter.</p>
+
+          <div class="repo-more-wrap">
+            <button class="btn btn-secondary btn-sm" type="button" id="repo-more" hidden>Show More</button>
+          </div>
+        </div>
+
+        <p class="repo-foot">
+          Only repositories selected for this portfolio are listed here.
+          <a
+            href="https://github.com/BioStoicStician?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-link"
+          >Explore all repositories on GitHub ↗</a>
+        </p>
+
+        <!-- Static fallback for crawlers, AI agents, and no-JavaScript clients.
+             Generated by tools/sync_repositories.py from data/repositories.json. -->
+        <noscript>
+          <ul class="repo-noscript-list" id="repo-noscript">
+            <!-- REPO_NOSCRIPT_START -->
+            <li>
+              <a href="https://github.com/BioStoicStician/BactSpadProk" rel="noopener noreferrer"><strong>BactSpadProk</strong></a>
+              — Bioinformatics &amp; Computational Biology · Software Package · Python<br />
+              Zero-dependency Python CLI and object-oriented toolkit that automates batch bacterial genome de novo assembly with SPAdes and functional annotation with Prokka, organizing contigs and GFF/GBK outputs into analysis-ready directories.
+            </li>
+            <li>
+              <a href="https://github.com/BioStoicStician/GWAS_eXML" rel="noopener noreferrer"><strong>GWAS_eXML</strong></a>
+              — Bioinformatics &amp; Computational Biology · Pipeline · Python<br />
+              Explainable machine learning over a bacterial pangenome. Runs Roary on BactSpadProk annotations, turns gene presence/absence into a labelled strain matrix, benchmarks classifiers against a binary phenotype with out-of-fold scoring, and ranks the gene clusters behind the predictions using SHAP.
+            </li>
+            <li>
+              <a href="https://github.com/BioStoicStician/RamanSpec-XAI" rel="noopener noreferrer"><strong>RamanSpec-XAI</strong></a>
+              — Bioinformatics &amp; Computational Biology · Workflow · Python<br />
+              Cross-instrument Raman spectroscopy workflow covering ZhangFit baseline correction, t-SNE representation analysis, and SHAP interpretability across four spectrometers and five molecular and bacterial biomarker classes over 400–1800 cm⁻¹.
+            </li>
+            <li>
+              <a href="https://github.com/BioStoicStician/ModSeg2D" rel="noopener noreferrer"><strong>ModSeg2D</strong></a>
+              — Medical Computer Vision &amp; Biosignal Analysis · Software Package · Python · <a href="https://doi.org/10.3390/s23218890" rel="noopener noreferrer">Sensors (2023) 23(21), 8890</a><br />
+              Modular PyTorch toolkit for 2D medical image segmentation, unifying 24 encoder–decoder CNNs, Self-Organized Operational Neural Networks, 5-fold cross-validation training, and a two-stage cascaded network for anatomical ambiguity. Developed for liver segmentation from T1-weighted abdominal MRI.
+            </li>
+            <li>
+              <a href="https://github.com/BioStoicStician/MRI-DICOM-BCDUNet" rel="noopener noreferrer"><strong>MRI-DICOM-BCDUNet</strong></a>
+              — Medical Computer Vision &amp; Biosignal Analysis · Pipeline · Python · <a href="https://doi.org/10.1016/j.compmedimag.2025.102578" rel="noopener noreferrer">Computerized Medical Imaging and Graphics (2025) 124, 102578</a><br />
+              Batch DICOM-to-PNG conversion and multi-organ mask extraction for abdominal MRI corpora, paired with a pretrained DenseNet201-BCDUNet segmentation network using bidirectional ConvLSTM skip connections and dense bottlenecks.
+            </li>
+            <li>
+              <a href="https://github.com/BioStoicStician/StratDice-SegEval" rel="noopener noreferrer"><strong>StratDice-SegEval</strong></a>
+              — Medical Computer Vision &amp; Biosignal Analysis · Computational Tool · Python · <a href="https://doi.org/10.3390/s23218890" rel="noopener noreferrer">Sensors (2023) 23(21), 8890</a><br />
+              Framework-agnostic CLI that audits segmentation predictions beyond a single aggregate Dice score. Stratifies each slice by ground-truth foreground area and sorts sub-optimal cases into diagnostic Dice bands, exporting stratified and per-image audit tables.
+            </li>
+            <li>
+              <a href="https://github.com/BioStoicStician/CT-Hemo-Mask2YOLO" rel="noopener noreferrer"><strong>CT-Hemo-Mask2YOLO</strong></a>
+              — Medical Computer Vision &amp; Biosignal Analysis · Pipeline · Python · <a href="https://doi.org/10.3390/diagnostics13152537" rel="noopener noreferrer">Diagnostics (2023) 13(15), 2537</a><br />
+              Curates intracranial hemorrhage brain CT cohorts across six subtypes and converts binary lesion segmentation masks into normalized YOLO detection labels for downstream detection models.
+            </li>
+            <li>
+              <a href="https://github.com/BioStoicStician/EEG-3D-VizKit" rel="noopener noreferrer"><strong>EEG-3D-VizKit</strong></a>
+              — Medical Computer Vision &amp; Biosignal Analysis · Computational Tool · Python · <a href="https://doi.org/10.3390/bioengineering10010099" rel="noopener noreferrer">Bioengineering (2023) 10(1), 99</a><br />
+              Object-oriented Python CLI for batch 3D spatiotemporal EEG surface plotting across channel, time, and amplitude, with high-amplitude overshoot artifact auditing over hierarchical multi-channel .mat datasets such as the SEED emotion corpus.
+            </li>
+            <li>
+              <a href="https://github.com/BioStoicStician/EEG-MUSIC-Welch-MATLAB" rel="noopener noreferrer"><strong>EEG-MUSIC-Welch-MATLAB</strong></a>
+              — Medical Computer Vision &amp; Biosignal Analysis · Pipeline · MATLAB · <a href="https://doi.org/10.3390/bioengineering10010099" rel="noopener noreferrer">Bioengineering (2023) 10(1), 99</a><br />
+              Cross-platform MATLAB preprocessing and spectral feature pipeline for multi-channel emotion EEG. Groups scalp electrodes into five cortical regions, applies notch and FIR bandpass filtering, extracts the first principal component per region, and computes MUSIC pseudospectrum and Welch PSD feature tables.
+            </li>
+            <li>
+              <a href="https://github.com/BioStoicStician/InnerSpeech-EEG-Prep" rel="noopener noreferrer"><strong>InnerSpeech-EEG-Prep</strong></a>
+              — Medical Computer Vision &amp; Biosignal Analysis · Workflow · Python<br />
+              MNE-Python CLI pipeline for the Thinking Out Loud inner speech BIDS EEG dataset. Reads MNE epoch files, exports channel metadata, and organizes epochs into machine-learning-ready NumPy tensors across three speech paradigms and four directional classes.
+            </li>
+            <li>
+              <a href="https://github.com/BioStoicStician/MUSIC_based_EEG_feature_extraction" rel="noopener noreferrer"><strong>MUSIC_based_EEG_feature_extraction</strong></a>
+              — Medical Computer Vision &amp; Biosignal Analysis · Research Analysis · Python · <a href="https://doi.org/10.3390/bioengineering10010099" rel="noopener noreferrer">Bioengineering (2023) 10(1), 99</a><br />
+              Archived 2021 M.Sc. thesis codebase in MATLAB and Python for MUSIC-based feature extraction and neural information processing applied to multichannel EEG emotion recognition. Preserved for archival and research reference.
+            </li>
+            <li>
+              <a href="https://github.com/BioStoicStician/Yeast_Mitochondrial_Connectivity_Portal" rel="noopener noreferrer"><strong>Yeast Mitochondrial Connectivity Portal</strong></a>
+              — Web Portals &amp; Software Development · Web Portal · HTML · <a href="https://babulab-uofr.shinyapps.io/yeastportaldb/" rel="noopener noreferrer">Live</a> · <a href="https://doi.org/10.1038/s41467-026-72525-2" rel="noopener noreferrer">Nature Communications (2026)</a><br />
+              Shiny for Python portal for the yeast mitochondrial protein interaction network and complex landscape, with searchable AP-MS and CF-MS interaction explorers and interactive multiprotein complex network views.
+            </li>
+            <li>
+              <a href="https://github.com/BioStoicStician/SARS-CoV-2_Human_Interactome_Portal" rel="noopener noreferrer"><strong>SARS-CoV-2 Human Interactome Portal</strong></a>
+              — Web Portals &amp; Software Development · Web Portal · HTML · <a href="https://babulab-uofr.shinyapps.io/scov2db/" rel="noopener noreferrer">Live</a> · <a href="https://doi.org/10.1038/s41467-025-60949-1" rel="noopener noreferrer">Nature Communications (2025)</a><br />
+              Shiny for Python portal for the ancestral and variant SARS-CoV-2 to human protein interaction landscape across organ cell lines, immune cells, and patient saliva, with filterable AP-MS interaction tables and UniProt cross-links.
+            </li>
+            <li>
+              <a href="https://github.com/BioStoicStician/BioStoicStician.github.io" rel="noopener noreferrer"><strong>Personal Academic Website</strong></a>
+              — Web Portals &amp; Software Development · Web Portal · JavaScript · <a href="https://biostoicstician.github.io/" rel="noopener noreferrer">Live</a><br />
+              Source for this site: a zero-dependency static academic portfolio in HTML, CSS, and JavaScript with a light and dark editorial theme, data-driven content configuration, and an interactive protein interaction network canvas.
+            </li>
+            <li>
+              <a href="https://github.com/BioStoicStician/flask_api_RamanNet" rel="noopener noreferrer"><strong>RamanNet API</strong></a>
+              — Web Portals &amp; Software Development · API · Python · <a href="https://ramannet.netlify.app/" rel="noopener noreferrer">Live</a><br />
+              Flask backend reference for RamanNet. Receives a Raman spectrum, applies Zhang baseline correction, runs the trained ridge classifier, and returns the spectra plus two positively contributing SHAP regions for the frontend to plot.
+            </li>
+            <li>
+              <a href="https://github.com/BioStoicStician/flask_api_LiverSegmentation" rel="noopener noreferrer"><strong>Liver Segmentation API</strong></a>
+              — Web Portals &amp; Software Development · API · Python · <a href="https://doi.org/10.3390/s23218890" rel="noopener noreferrer">Sensors (2023) 23(21), 8890</a><br />
+              Flask backend reference for a T1-weighted abdominal MRI liver segmentation demo. Converts an uploaded slice to grayscale, resizes it, runs the segmentation model, and renders a binary mask with a liver-content label. Processed in memory, with no checkpoints or patient data in the repository.
+            </li>
+            <li>
+              <a href="https://github.com/BioStoicStician/flask_api_PenileCurvature" rel="noopener noreferrer"><strong>Penile Curvature API</strong></a>
+              — Web Portals &amp; Software Development · API · Python · <a href="https://www.sciencedirect.com/science/article/pii/S1477513123004084" rel="noopener noreferrer">Journal of Pediatric Urology</a><br />
+              Flask backend reference for the image-processing stage of an AI-based penile curvature estimation tool. Receives an image, crops the detected region, and returns the segmentation mask. Covers upload, crop, and segmentation only; angle measurement is outside this snapshot.
+            </li>
+            <!-- REPO_NOSCRIPT_END -->
+          </ul>
+        </noscript>
       </div>
     </section>
 
@@ -848,7 +1035,416 @@
     </div>
   </div>
 
-  <script src="js/data.js?v=20261212"></script>
-  <script src="js/main.js?v=20261212"></script>
+  <script src="js/data.js?v=20261212b"></script>
+  <script src="js/main.js?v=20261212b"></script>
+  <!-- Curated repository portfolio: inline copy of data/repositories.json so the
+       dashboard renders without a network round-trip and crawlers can read it.
+       Generated by tools/sync_repositories.py — do not hand-edit. -->
+<!-- REPO_INLINE_START -->
+  <script type="application/json" id="repositories-data">{"_comment":"Manually curated repository portfolio. This file is the single source of truth for the Tools, Pipelines, Workflows & Analyses dashboard. New GitHub repositories do NOT appear on the site until they are added here. After editing, run `python tools/sync_repositories.py` to refresh the inline copy, the no-JavaScript fallback list, and the JSON-LD block in index.html.","updated":"2026-12-12","githubUser":"BioStoicStician","githubUrl":"https://github.com/BioStoicStician","fallbackPublicRepos":27,"categories":[{"id":"all","label":"All"},{"id":"bioinformatics","label":"Bioinformatics & Computational Biology","short":"Bioinformatics"},{"id":"medical-cv-biosignal","label":"Medical Computer Vision & Biosignal Analysis","short":"Medical CV & Biosignals"},{"id":"web-software","label":"Web Portals & Software Development","short":"Web & Software"}],"repositories":[{"name":"BactSpadProk","category":"bioinformatics","type":"Software Package","description":"Zero-dependency Python CLI and object-oriented toolkit that automates batch bacterial genome de novo assembly with SPAdes and functional annotation with Prokka, organizing contigs and GFF/GBK outputs into analysis-ready directories.","language":"Python","topics":["Genome Assembly","Prokaryotic Annotation","NGS"],"url":"https://github.com/BioStoicStician/BactSpadProk","publication":null,"liveUrl":null,"docsUrl":null,"archived":false,"stars":0,"updated":"2026-12-12"},{"name":"GWAS_eXML","category":"bioinformatics","type":"Pipeline","description":"Explainable machine learning over a bacterial pangenome. Runs Roary on BactSpadProk annotations, turns gene presence/absence into a labelled strain matrix, benchmarks classifiers against a binary phenotype with out-of-fold scoring, and ranks the gene clusters behind the predictions using SHAP.","language":"Python","topics":["Bacterial GWAS","Pangenome","SHAP"],"url":"https://github.com/BioStoicStician/GWAS_eXML","publication":null,"liveUrl":null,"docsUrl":null,"archived":false,"stars":0,"updated":"2026-12-12"},{"name":"RamanSpec-XAI","category":"bioinformatics","type":"Workflow","description":"Cross-instrument Raman spectroscopy workflow covering ZhangFit baseline correction, t-SNE representation analysis, and SHAP interpretability across four spectrometers and five molecular and bacterial biomarker classes over 400–1800 cm⁻¹.","language":"Python","topics":["Raman Spectroscopy","Baseline Correction","Explainable AI"],"url":"https://github.com/BioStoicStician/RamanSpec-XAI","publication":null,"liveUrl":null,"docsUrl":null,"archived":false,"stars":0,"updated":"2026-12-12"},{"name":"ModSeg2D","category":"medical-cv-biosignal","type":"Software Package","description":"Modular PyTorch toolkit for 2D medical image segmentation, unifying 24 encoder–decoder CNNs, Self-Organized Operational Neural Networks, 5-fold cross-validation training, and a two-stage cascaded network for anatomical ambiguity. Developed for liver segmentation from T1-weighted abdominal MRI.","language":"Python","topics":["Medical Imaging","Segmentation","Self-ONN"],"url":"https://github.com/BioStoicStician/ModSeg2D","publication":{"label":"Sensors (2023) 23(21), 8890","doi":"10.3390/s23218890","url":"https://doi.org/10.3390/s23218890"},"liveUrl":null,"docsUrl":null,"archived":false,"stars":0,"updated":"2026-12-12"},{"name":"MRI-DICOM-BCDUNet","category":"medical-cv-biosignal","type":"Pipeline","description":"Batch DICOM-to-PNG conversion and multi-organ mask extraction for abdominal MRI corpora, paired with a pretrained DenseNet201-BCDUNet segmentation network using bidirectional ConvLSTM skip connections and dense bottlenecks.","language":"Python","topics":["DICOM","MRI Preprocessing","BCDUNet"],"url":"https://github.com/BioStoicStician/MRI-DICOM-BCDUNet","publication":{"label":"Computerized Medical Imaging and Graphics (2025) 124, 102578","doi":"10.1016/j.compmedimag.2025.102578","url":"https://doi.org/10.1016/j.compmedimag.2025.102578"},"liveUrl":null,"docsUrl":null,"archived":false,"stars":0,"updated":"2026-12-12"},{"name":"StratDice-SegEval","category":"medical-cv-biosignal","type":"Computational Tool","description":"Framework-agnostic CLI that audits segmentation predictions beyond a single aggregate Dice score. Stratifies each slice by ground-truth foreground area and sorts sub-optimal cases into diagnostic Dice bands, exporting stratified and per-image audit tables.","language":"Python","topics":["Segmentation Evaluation","Dice Audit","Benchmarking"],"url":"https://github.com/BioStoicStician/StratDice-SegEval","publication":{"label":"Sensors (2023) 23(21), 8890","doi":"10.3390/s23218890","url":"https://doi.org/10.3390/s23218890"},"liveUrl":null,"docsUrl":null,"archived":false,"stars":0,"updated":"2026-12-12"},{"name":"CT-Hemo-Mask2YOLO","category":"medical-cv-biosignal","type":"Pipeline","description":"Curates intracranial hemorrhage brain CT cohorts across six subtypes and converts binary lesion segmentation masks into normalized YOLO detection labels for downstream detection models.","language":"Python","topics":["Brain CT","Hemorrhage","YOLO Annotation"],"url":"https://github.com/BioStoicStician/CT-Hemo-Mask2YOLO","publication":{"label":"Diagnostics (2023) 13(15), 2537","doi":"10.3390/diagnostics13152537","url":"https://doi.org/10.3390/diagnostics13152537"},"liveUrl":null,"docsUrl":null,"archived":false,"stars":0,"updated":"2026-12-12"},{"name":"EEG-3D-VizKit","category":"medical-cv-biosignal","type":"Computational Tool","description":"Object-oriented Python CLI for batch 3D spatiotemporal EEG surface plotting across channel, time, and amplitude, with high-amplitude overshoot artifact auditing over hierarchical multi-channel .mat datasets such as the SEED emotion corpus.","language":"Python","topics":["EEG Visualization","Artifact Audit","SEED Dataset"],"url":"https://github.com/BioStoicStician/EEG-3D-VizKit","publication":{"label":"Bioengineering (2023) 10(1), 99","doi":"10.3390/bioengineering10010099","url":"https://doi.org/10.3390/bioengineering10010099"},"liveUrl":null,"docsUrl":null,"archived":false,"stars":0,"updated":"2026-12-12"},{"name":"EEG-MUSIC-Welch-MATLAB","category":"medical-cv-biosignal","type":"Pipeline","description":"Cross-platform MATLAB preprocessing and spectral feature pipeline for multi-channel emotion EEG. Groups scalp electrodes into five cortical regions, applies notch and FIR bandpass filtering, extracts the first principal component per region, and computes MUSIC pseudospectrum and Welch PSD feature tables.","language":"MATLAB","topics":["EEG Spectral Analysis","MUSIC","Welch PSD"],"url":"https://github.com/BioStoicStician/EEG-MUSIC-Welch-MATLAB","publication":{"label":"Bioengineering (2023) 10(1), 99","doi":"10.3390/bioengineering10010099","url":"https://doi.org/10.3390/bioengineering10010099"},"liveUrl":null,"docsUrl":null,"archived":false,"stars":0,"updated":"2026-12-12"},{"name":"InnerSpeech-EEG-Prep","category":"medical-cv-biosignal","type":"Workflow","description":"MNE-Python CLI pipeline for the Thinking Out Loud inner speech BIDS EEG dataset. Reads MNE epoch files, exports channel metadata, and organizes epochs into machine-learning-ready NumPy tensors across three speech paradigms and four directional classes.","language":"Python","topics":["Inner Speech","BIDS EEG","MNE-Python"],"url":"https://github.com/BioStoicStician/InnerSpeech-EEG-Prep","publication":null,"liveUrl":null,"docsUrl":null,"archived":false,"stars":0,"updated":"2026-12-12"},{"name":"MUSIC_based_EEG_feature_extraction","category":"medical-cv-biosignal","type":"Research Analysis","description":"Archived 2021 M.Sc. thesis codebase in MATLAB and Python for MUSIC-based feature extraction and neural information processing applied to multichannel EEG emotion recognition. Preserved for archival and research reference.","language":"Python","topics":["EEG Emotion Recognition","MUSIC Algorithm","M.Sc. Thesis"],"url":"https://github.com/BioStoicStician/MUSIC_based_EEG_feature_extraction","publication":{"label":"Bioengineering (2023) 10(1), 99","doi":"10.3390/bioengineering10010099","url":"https://doi.org/10.3390/bioengineering10010099"},"liveUrl":null,"docsUrl":null,"archived":true,"stars":0,"updated":"2026-12-12"},{"name":"Yeast_Mitochondrial_Connectivity_Portal","displayName":"Yeast Mitochondrial Connectivity Portal","category":"web-software","type":"Web Portal","description":"Shiny for Python portal for the yeast mitochondrial protein interaction network and complex landscape, with searchable AP-MS and CF-MS interaction explorers and interactive multiprotein complex network views.","language":"HTML","topics":["Shiny for Python","Interactome","Scientific Database"],"url":"https://github.com/BioStoicStician/Yeast_Mitochondrial_Connectivity_Portal","publication":{"label":"Nature Communications (2026)","doi":"10.1038/s41467-026-72525-2","url":"https://doi.org/10.1038/s41467-026-72525-2"},"liveUrl":"https://babulab-uofr.shinyapps.io/yeastportaldb/","docsUrl":null,"archived":false,"stars":0,"updated":"2026-12-12"},{"name":"SARS-CoV-2_Human_Interactome_Portal","displayName":"SARS-CoV-2 Human Interactome Portal","category":"web-software","type":"Web Portal","description":"Shiny for Python portal for the ancestral and variant SARS-CoV-2 to human protein interaction landscape across organ cell lines, immune cells, and patient saliva, with filterable AP-MS interaction tables and UniProt cross-links.","language":"HTML","topics":["Shiny for Python","Virus–Host PPI","Scientific Database"],"url":"https://github.com/BioStoicStician/SARS-CoV-2_Human_Interactome_Portal","publication":{"label":"Nature Communications (2025)","doi":"10.1038/s41467-025-60949-1","url":"https://doi.org/10.1038/s41467-025-60949-1"},"liveUrl":"https://babulab-uofr.shinyapps.io/scov2db/","docsUrl":null,"archived":false,"stars":0,"updated":"2026-12-12"},{"name":"BioStoicStician.github.io","displayName":"Personal Academic Website","category":"web-software","type":"Web Portal","description":"Source for this site: a zero-dependency static academic portfolio in HTML, CSS, and JavaScript with a light and dark editorial theme, data-driven content configuration, and an interactive protein interaction network canvas.","language":"JavaScript","topics":["Static Site","GitHub Pages","Scientific Portfolio"],"url":"https://github.com/BioStoicStician/BioStoicStician.github.io","publication":null,"liveUrl":"https://biostoicstician.github.io/","docsUrl":null,"archived":false,"stars":0,"updated":"2026-12-12"},{"name":"flask_api_RamanNet","displayName":"RamanNet API","category":"web-software","type":"API","description":"Flask backend reference for RamanNet. Receives a Raman spectrum, applies Zhang baseline correction, runs the trained ridge classifier, and returns the spectra plus two positively contributing SHAP regions for the frontend to plot.","language":"Python","topics":["Flask","Raman Classification","SHAP"],"url":"https://github.com/BioStoicStician/flask_api_RamanNet","publication":null,"liveUrl":"https://ramannet.netlify.app/","docsUrl":null,"archived":false,"stars":0,"updated":"2026-12-12"},{"name":"flask_api_LiverSegmentation","displayName":"Liver Segmentation API","category":"web-software","type":"API","description":"Flask backend reference for a T1-weighted abdominal MRI liver segmentation demo. Converts an uploaded slice to grayscale, resizes it, runs the segmentation model, and renders a binary mask with a liver-content label. Processed in memory, with no checkpoints or patient data in the repository.","language":"Python","topics":["Flask","MRI Segmentation","Research API"],"url":"https://github.com/BioStoicStician/flask_api_LiverSegmentation","publication":{"label":"Sensors (2023) 23(21), 8890","doi":"10.3390/s23218890","url":"https://doi.org/10.3390/s23218890"},"liveUrl":null,"docsUrl":null,"archived":false,"stars":0,"updated":"2026-12-12"},{"name":"flask_api_PenileCurvature","displayName":"Penile Curvature API","category":"web-software","type":"API","description":"Flask backend reference for the image-processing stage of an AI-based penile curvature estimation tool. Receives an image, crops the detected region, and returns the segmentation mask. Covers upload, crop, and segmentation only; angle measurement is outside this snapshot.","language":"Python","topics":["Flask","Clinical Imaging","Research API"],"url":"https://github.com/BioStoicStician/flask_api_PenileCurvature","publication":{"label":"Journal of Pediatric Urology","doi":null,"url":"https://www.sciencedirect.com/science/article/pii/S1477513123004084"},"liveUrl":null,"docsUrl":null,"archived":false,"stars":0,"updated":"2026-12-12"}]}</script>
+<!-- REPO_INLINE_END -->
+
+<!-- REPO_JSONLD_START -->
+  <script type="application/ld+json" id="repositories-jsonld">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Tools, Pipelines, Workflows & Analyses",
+  "description": "Curated computational tools, software packages, analytical pipelines, reproducible workflows, and scientific software by Sakib Abrar Hossain.",
+  "numberOfItems": 17,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "SoftwareSourceCode",
+        "name": "BactSpadProk",
+        "description": "Zero-dependency Python CLI and object-oriented toolkit that automates batch bacterial genome de novo assembly with SPAdes and functional annotation with Prokka, organizing contigs and GFF/GBK outputs into analysis-ready directories.",
+        "codeRepository": "https://github.com/BioStoicStician/BactSpadProk",
+        "url": "https://github.com/BioStoicStician/BactSpadProk",
+        "programmingLanguage": "Python",
+        "applicationCategory": "Bioinformatics & Computational Biology",
+        "keywords": "Genome Assembly, Prokaryotic Annotation, NGS",
+        "author": {
+          "@type": "Person",
+          "name": "Sakib Abrar Hossain"
+        },
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "SoftwareSourceCode",
+        "name": "GWAS_eXML",
+        "description": "Explainable machine learning over a bacterial pangenome. Runs Roary on BactSpadProk annotations, turns gene presence/absence into a labelled strain matrix, benchmarks classifiers against a binary phenotype with out-of-fold scoring, and ranks the gene clusters behind the predictions using SHAP.",
+        "codeRepository": "https://github.com/BioStoicStician/GWAS_eXML",
+        "url": "https://github.com/BioStoicStician/GWAS_eXML",
+        "programmingLanguage": "Python",
+        "applicationCategory": "Bioinformatics & Computational Biology",
+        "keywords": "Bacterial GWAS, Pangenome, SHAP",
+        "author": {
+          "@type": "Person",
+          "name": "Sakib Abrar Hossain"
+        },
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "SoftwareSourceCode",
+        "name": "RamanSpec-XAI",
+        "description": "Cross-instrument Raman spectroscopy workflow covering ZhangFit baseline correction, t-SNE representation analysis, and SHAP interpretability across four spectrometers and five molecular and bacterial biomarker classes over 400–1800 cm⁻¹.",
+        "codeRepository": "https://github.com/BioStoicStician/RamanSpec-XAI",
+        "url": "https://github.com/BioStoicStician/RamanSpec-XAI",
+        "programmingLanguage": "Python",
+        "applicationCategory": "Bioinformatics & Computational Biology",
+        "keywords": "Raman Spectroscopy, Baseline Correction, Explainable AI",
+        "author": {
+          "@type": "Person",
+          "name": "Sakib Abrar Hossain"
+        },
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "SoftwareSourceCode",
+        "name": "ModSeg2D",
+        "description": "Modular PyTorch toolkit for 2D medical image segmentation, unifying 24 encoder–decoder CNNs, Self-Organized Operational Neural Networks, 5-fold cross-validation training, and a two-stage cascaded network for anatomical ambiguity. Developed for liver segmentation from T1-weighted abdominal MRI.",
+        "codeRepository": "https://github.com/BioStoicStician/ModSeg2D",
+        "url": "https://github.com/BioStoicStician/ModSeg2D",
+        "programmingLanguage": "Python",
+        "applicationCategory": "Medical Computer Vision & Biosignal Analysis",
+        "keywords": "Medical Imaging, Segmentation, Self-ONN",
+        "author": {
+          "@type": "Person",
+          "name": "Sakib Abrar Hossain"
+        },
+        "license": "https://opensource.org/licenses/MIT",
+        "citation": {
+          "@type": "ScholarlyArticle",
+          "name": "Sensors (2023) 23(21), 8890",
+          "url": "https://doi.org/10.3390/s23218890",
+          "identifier": "https://doi.org/10.3390/s23218890"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+        "@type": "SoftwareSourceCode",
+        "name": "MRI-DICOM-BCDUNet",
+        "description": "Batch DICOM-to-PNG conversion and multi-organ mask extraction for abdominal MRI corpora, paired with a pretrained DenseNet201-BCDUNet segmentation network using bidirectional ConvLSTM skip connections and dense bottlenecks.",
+        "codeRepository": "https://github.com/BioStoicStician/MRI-DICOM-BCDUNet",
+        "url": "https://github.com/BioStoicStician/MRI-DICOM-BCDUNet",
+        "programmingLanguage": "Python",
+        "applicationCategory": "Medical Computer Vision & Biosignal Analysis",
+        "keywords": "DICOM, MRI Preprocessing, BCDUNet",
+        "author": {
+          "@type": "Person",
+          "name": "Sakib Abrar Hossain"
+        },
+        "license": "https://opensource.org/licenses/MIT",
+        "citation": {
+          "@type": "ScholarlyArticle",
+          "name": "Computerized Medical Imaging and Graphics (2025) 124, 102578",
+          "url": "https://doi.org/10.1016/j.compmedimag.2025.102578",
+          "identifier": "https://doi.org/10.1016/j.compmedimag.2025.102578"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "item": {
+        "@type": "SoftwareSourceCode",
+        "name": "StratDice-SegEval",
+        "description": "Framework-agnostic CLI that audits segmentation predictions beyond a single aggregate Dice score. Stratifies each slice by ground-truth foreground area and sorts sub-optimal cases into diagnostic Dice bands, exporting stratified and per-image audit tables.",
+        "codeRepository": "https://github.com/BioStoicStician/StratDice-SegEval",
+        "url": "https://github.com/BioStoicStician/StratDice-SegEval",
+        "programmingLanguage": "Python",
+        "applicationCategory": "Medical Computer Vision & Biosignal Analysis",
+        "keywords": "Segmentation Evaluation, Dice Audit, Benchmarking",
+        "author": {
+          "@type": "Person",
+          "name": "Sakib Abrar Hossain"
+        },
+        "license": "https://opensource.org/licenses/MIT",
+        "citation": {
+          "@type": "ScholarlyArticle",
+          "name": "Sensors (2023) 23(21), 8890",
+          "url": "https://doi.org/10.3390/s23218890",
+          "identifier": "https://doi.org/10.3390/s23218890"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "item": {
+        "@type": "SoftwareSourceCode",
+        "name": "CT-Hemo-Mask2YOLO",
+        "description": "Curates intracranial hemorrhage brain CT cohorts across six subtypes and converts binary lesion segmentation masks into normalized YOLO detection labels for downstream detection models.",
+        "codeRepository": "https://github.com/BioStoicStician/CT-Hemo-Mask2YOLO",
+        "url": "https://github.com/BioStoicStician/CT-Hemo-Mask2YOLO",
+        "programmingLanguage": "Python",
+        "applicationCategory": "Medical Computer Vision & Biosignal Analysis",
+        "keywords": "Brain CT, Hemorrhage, YOLO Annotation",
+        "author": {
+          "@type": "Person",
+          "name": "Sakib Abrar Hossain"
+        },
+        "license": "https://opensource.org/licenses/MIT",
+        "citation": {
+          "@type": "ScholarlyArticle",
+          "name": "Diagnostics (2023) 13(15), 2537",
+          "url": "https://doi.org/10.3390/diagnostics13152537",
+          "identifier": "https://doi.org/10.3390/diagnostics13152537"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "item": {
+        "@type": "SoftwareSourceCode",
+        "name": "EEG-3D-VizKit",
+        "description": "Object-oriented Python CLI for batch 3D spatiotemporal EEG surface plotting across channel, time, and amplitude, with high-amplitude overshoot artifact auditing over hierarchical multi-channel .mat datasets such as the SEED emotion corpus.",
+        "codeRepository": "https://github.com/BioStoicStician/EEG-3D-VizKit",
+        "url": "https://github.com/BioStoicStician/EEG-3D-VizKit",
+        "programmingLanguage": "Python",
+        "applicationCategory": "Medical Computer Vision & Biosignal Analysis",
+        "keywords": "EEG Visualization, Artifact Audit, SEED Dataset",
+        "author": {
+          "@type": "Person",
+          "name": "Sakib Abrar Hossain"
+        },
+        "license": "https://opensource.org/licenses/MIT",
+        "citation": {
+          "@type": "ScholarlyArticle",
+          "name": "Bioengineering (2023) 10(1), 99",
+          "url": "https://doi.org/10.3390/bioengineering10010099",
+          "identifier": "https://doi.org/10.3390/bioengineering10010099"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "item": {
+        "@type": "SoftwareSourceCode",
+        "name": "EEG-MUSIC-Welch-MATLAB",
+        "description": "Cross-platform MATLAB preprocessing and spectral feature pipeline for multi-channel emotion EEG. Groups scalp electrodes into five cortical regions, applies notch and FIR bandpass filtering, extracts the first principal component per region, and computes MUSIC pseudospectrum and Welch PSD feature tables.",
+        "codeRepository": "https://github.com/BioStoicStician/EEG-MUSIC-Welch-MATLAB",
+        "url": "https://github.com/BioStoicStician/EEG-MUSIC-Welch-MATLAB",
+        "programmingLanguage": "MATLAB",
+        "applicationCategory": "Medical Computer Vision & Biosignal Analysis",
+        "keywords": "EEG Spectral Analysis, MUSIC, Welch PSD",
+        "author": {
+          "@type": "Person",
+          "name": "Sakib Abrar Hossain"
+        },
+        "license": "https://opensource.org/licenses/MIT",
+        "citation": {
+          "@type": "ScholarlyArticle",
+          "name": "Bioengineering (2023) 10(1), 99",
+          "url": "https://doi.org/10.3390/bioengineering10010099",
+          "identifier": "https://doi.org/10.3390/bioengineering10010099"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "item": {
+        "@type": "SoftwareSourceCode",
+        "name": "InnerSpeech-EEG-Prep",
+        "description": "MNE-Python CLI pipeline for the Thinking Out Loud inner speech BIDS EEG dataset. Reads MNE epoch files, exports channel metadata, and organizes epochs into machine-learning-ready NumPy tensors across three speech paradigms and four directional classes.",
+        "codeRepository": "https://github.com/BioStoicStician/InnerSpeech-EEG-Prep",
+        "url": "https://github.com/BioStoicStician/InnerSpeech-EEG-Prep",
+        "programmingLanguage": "Python",
+        "applicationCategory": "Medical Computer Vision & Biosignal Analysis",
+        "keywords": "Inner Speech, BIDS EEG, MNE-Python",
+        "author": {
+          "@type": "Person",
+          "name": "Sakib Abrar Hossain"
+        },
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "item": {
+        "@type": "SoftwareSourceCode",
+        "name": "MUSIC_based_EEG_feature_extraction",
+        "description": "Archived 2021 M.Sc. thesis codebase in MATLAB and Python for MUSIC-based feature extraction and neural information processing applied to multichannel EEG emotion recognition. Preserved for archival and research reference.",
+        "codeRepository": "https://github.com/BioStoicStician/MUSIC_based_EEG_feature_extraction",
+        "url": "https://github.com/BioStoicStician/MUSIC_based_EEG_feature_extraction",
+        "programmingLanguage": "Python",
+        "applicationCategory": "Medical Computer Vision & Biosignal Analysis",
+        "keywords": "EEG Emotion Recognition, MUSIC Algorithm, M.Sc. Thesis",
+        "author": {
+          "@type": "Person",
+          "name": "Sakib Abrar Hossain"
+        },
+        "license": "https://opensource.org/licenses/MIT",
+        "citation": {
+          "@type": "ScholarlyArticle",
+          "name": "Bioengineering (2023) 10(1), 99",
+          "url": "https://doi.org/10.3390/bioengineering10010099",
+          "identifier": "https://doi.org/10.3390/bioengineering10010099"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "item": {
+        "@type": "WebApplication",
+        "name": "Yeast Mitochondrial Connectivity Portal",
+        "description": "Shiny for Python portal for the yeast mitochondrial protein interaction network and complex landscape, with searchable AP-MS and CF-MS interaction explorers and interactive multiprotein complex network views.",
+        "codeRepository": "https://github.com/BioStoicStician/Yeast_Mitochondrial_Connectivity_Portal",
+        "url": "https://babulab-uofr.shinyapps.io/yeastportaldb/",
+        "programmingLanguage": "HTML",
+        "applicationCategory": "Web Portals & Software Development",
+        "keywords": "Shiny for Python, Interactome, Scientific Database",
+        "author": {
+          "@type": "Person",
+          "name": "Sakib Abrar Hossain"
+        },
+        "license": "https://opensource.org/licenses/MIT",
+        "citation": {
+          "@type": "ScholarlyArticle",
+          "name": "Nature Communications (2026)",
+          "url": "https://doi.org/10.1038/s41467-026-72525-2",
+          "identifier": "https://doi.org/10.1038/s41467-026-72525-2"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "item": {
+        "@type": "WebApplication",
+        "name": "SARS-CoV-2 Human Interactome Portal",
+        "description": "Shiny for Python portal for the ancestral and variant SARS-CoV-2 to human protein interaction landscape across organ cell lines, immune cells, and patient saliva, with filterable AP-MS interaction tables and UniProt cross-links.",
+        "codeRepository": "https://github.com/BioStoicStician/SARS-CoV-2_Human_Interactome_Portal",
+        "url": "https://babulab-uofr.shinyapps.io/scov2db/",
+        "programmingLanguage": "HTML",
+        "applicationCategory": "Web Portals & Software Development",
+        "keywords": "Shiny for Python, Virus–Host PPI, Scientific Database",
+        "author": {
+          "@type": "Person",
+          "name": "Sakib Abrar Hossain"
+        },
+        "license": "https://opensource.org/licenses/MIT",
+        "citation": {
+          "@type": "ScholarlyArticle",
+          "name": "Nature Communications (2025)",
+          "url": "https://doi.org/10.1038/s41467-025-60949-1",
+          "identifier": "https://doi.org/10.1038/s41467-025-60949-1"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "item": {
+        "@type": "WebApplication",
+        "name": "Personal Academic Website",
+        "description": "Source for this site: a zero-dependency static academic portfolio in HTML, CSS, and JavaScript with a light and dark editorial theme, data-driven content configuration, and an interactive protein interaction network canvas.",
+        "codeRepository": "https://github.com/BioStoicStician/BioStoicStician.github.io",
+        "url": "https://biostoicstician.github.io/",
+        "programmingLanguage": "JavaScript",
+        "applicationCategory": "Web Portals & Software Development",
+        "keywords": "Static Site, GitHub Pages, Scientific Portfolio",
+        "author": {
+          "@type": "Person",
+          "name": "Sakib Abrar Hossain"
+        },
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 15,
+      "item": {
+        "@type": "WebAPI",
+        "name": "RamanNet API",
+        "description": "Flask backend reference for RamanNet. Receives a Raman spectrum, applies Zhang baseline correction, runs the trained ridge classifier, and returns the spectra plus two positively contributing SHAP regions for the frontend to plot.",
+        "codeRepository": "https://github.com/BioStoicStician/flask_api_RamanNet",
+        "url": "https://ramannet.netlify.app/",
+        "programmingLanguage": "Python",
+        "applicationCategory": "Web Portals & Software Development",
+        "keywords": "Flask, Raman Classification, SHAP",
+        "author": {
+          "@type": "Person",
+          "name": "Sakib Abrar Hossain"
+        },
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 16,
+      "item": {
+        "@type": "WebAPI",
+        "name": "Liver Segmentation API",
+        "description": "Flask backend reference for a T1-weighted abdominal MRI liver segmentation demo. Converts an uploaded slice to grayscale, resizes it, runs the segmentation model, and renders a binary mask with a liver-content label. Processed in memory, with no checkpoints or patient data in the repository.",
+        "codeRepository": "https://github.com/BioStoicStician/flask_api_LiverSegmentation",
+        "url": "https://github.com/BioStoicStician/flask_api_LiverSegmentation",
+        "programmingLanguage": "Python",
+        "applicationCategory": "Web Portals & Software Development",
+        "keywords": "Flask, MRI Segmentation, Research API",
+        "author": {
+          "@type": "Person",
+          "name": "Sakib Abrar Hossain"
+        },
+        "license": "https://opensource.org/licenses/MIT",
+        "citation": {
+          "@type": "ScholarlyArticle",
+          "name": "Sensors (2023) 23(21), 8890",
+          "url": "https://doi.org/10.3390/s23218890",
+          "identifier": "https://doi.org/10.3390/s23218890"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 17,
+      "item": {
+        "@type": "WebAPI",
+        "name": "Penile Curvature API",
+        "description": "Flask backend reference for the image-processing stage of an AI-based penile curvature estimation tool. Receives an image, crops the detected region, and returns the segmentation mask. Covers upload, crop, and segmentation only; angle measurement is outside this snapshot.",
+        "codeRepository": "https://github.com/BioStoicStician/flask_api_PenileCurvature",
+        "url": "https://github.com/BioStoicStician/flask_api_PenileCurvature",
+        "programmingLanguage": "Python",
+        "applicationCategory": "Web Portals & Software Development",
+        "keywords": "Flask, Clinical Imaging, Research API",
+        "author": {
+          "@type": "Person",
+          "name": "Sakib Abrar Hossain"
+        },
+        "license": "https://opensource.org/licenses/MIT",
+        "citation": {
+          "@type": "ScholarlyArticle",
+          "name": "Journal of Pediatric Urology",
+          "url": "https://www.sciencedirect.com/science/article/pii/S1477513123004084"
+        }
+      }
+    }
+  ]
+}
+  </script>
+<!-- REPO_JSONLD_END -->
+
 </body>
 </html>
