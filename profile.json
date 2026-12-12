@@ -168,10 +168,20 @@
       "institution": "University of Regina, Department of Biochemistry"
     },
     {
-      "degree": "MSc in Computer Science and Engineering"
+      "degree": "MSc in Computer Science and Engineering",
+      "selectedCoursework": [
+        "Natural Language Processing",
+        "Advanced Graph Networks",
+        "Machine Learning"
+      ]
     },
     {
-      "degree": "BSc in Biomedical Engineering"
+      "degree": "BSc in Biomedical Engineering",
+      "selectedCoursework": [
+        "Biosignal and Image Processing",
+        "Biomedical Instrumentation",
+        "Embedded Systems"
+      ]
     }
   ]
 }

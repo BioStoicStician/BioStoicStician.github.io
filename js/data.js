@@ -321,14 +321,16 @@ window.SITE_DATA = {
       status: "",
       institution: "",
       location: "",
-      details: ""
+      details:
+        "Selected Coursework: Natural Language Processing, Advanced Graph Networks, Machine Learning"
     },
     {
       degree: "BSc in Biomedical Engineering",
       status: "",
       institution: "",
       location: "",
-      details: ""
+      details:
+        "Selected Coursework: Biosignal and Image Processing, Biomedical Instrumentation, Embedded Systems"
     }
   ]
 };

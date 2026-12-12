@@ -83,8 +83,8 @@ My overarching goal is to bridge computational innovation and experimental biolo
 ## Education
 - **PhD in Computational Systems Biology** (In Progress) — University of Regina, Department of Biochemistry (Babu Lab), Regina, SK, Canada
 - **MSc in Biochemistry** — University of Regina, Department of Biochemistry, Regina, SK, Canada
-- **MSc in Computer Science and Engineering**
-- **BSc in Biomedical Engineering**
+- **MSc in Computer Science and Engineering** — Selected Coursework: Natural Language Processing, Advanced Graph Networks, Machine Learning
+- **BSc in Biomedical Engineering** — Selected Coursework: Biosignal and Image Processing, Biomedical Instrumentation, Embedded Systems
 
 ## About Me
 
