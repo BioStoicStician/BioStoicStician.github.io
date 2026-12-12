@@ -93,8 +93,8 @@
   function highlightAuthor(authors) {
     const safe = escapeHtml(authors);
     return safe.replace(
-      /(M\.\s*S\.\s*A\.\s*Hossain|S\.\s*A\.\s*Hossain|Sakib Abrar Hossain)/g,
-      "<strong>$1</strong>"
+      /(M\.\s*S\.\s*A\.\s*Hossain|S\.\s*A\.\s*Hossain|Sakib Abrar Hossain|Sakib Abrar)/g,
+      '<strong class="author-self">$1</strong>'
     );
   }
 

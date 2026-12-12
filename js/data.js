@@ -245,13 +245,13 @@ window.SITE_DATA = {
       title:
         "Global mitochondrial connectivity map reveals the landscape of yeast functional assemblies and conserved protein communities",
       authors:
-        "M. Jessulat, S. Phanse, H. Aoki, K. Broderick, Q. Zhang, I. Gomes Castro, N. A. Novales, S. A. Hossain, et al., M. Babu",
+        "Matthew Jessulat, Sadhna Phanse, Hiroyuki Aoki, Kirsten Broderick, Qingzhou Zhang, Inês Gomes Castro, Noelle Alexa Novales, Sakib Abrar Hossain, Tatiana Saccon, Mohamed Taha Moutaoufik, Thomson Patrick Joseph, Shahreen Amin, Larrisa Hoell, Zoran Minic, Yury Bykov, Noga Preminger, Sahily Gonzalez Crespo, Jamie Snider, Ashkan Golshani, Igor Stagljar, Jose R. Rodriguez-Medina, Catherine F. Clarke, Maya Schuldiner, Mohan Babu",
       venue: "Nature Communications",
       year: 2026,
       category: "systems-biology",
       categoryLabel: "Systems Biology & Omics",
       featured: true,
-      url: "https://scholar.google.com/citations?user=TB1ACNsAAAAJ",
+      url: "https://doi.org/10.1038/s41467-026-72525-2",
       portalUrl: "https://babulab-uofr.shinyapps.io/yeastportaldb/",
       portalLabel: "Interactive Portal (yeastportaldb)",
       tags: ["Mitochondrial Proteomics", "PPI Networks", "Babu Lab"]
@@ -260,13 +260,13 @@ window.SITE_DATA = {
       title:
         "Human protein interaction networks of ancestral and variant SARS-CoV-2 in organ-specific cells and bodily fluids",
       authors:
-        "K. Broderick, M. T. Moutaoufik, S. A. Hossain, M. M. Hossain, et al., M. Babu",
+        "Kirsten Broderick, Mohamed Taha Moutaoufik, Tatiana Saccon, Ramy Malty, Shahreen Amin, Sadhna Phanse, Thomson Patrick Joseph, Mara Zilocchi, Ali Hosseinnia, Zoe Istace, Maryam Hajikarimlou, Sakib Abrar, Jade Fisher, Raelynn Brassard, Ranawaka Perera, Anil Kumar, Hiroyuki Aoki, Matineh Rahmatbakhsh, Matthew Jessulat, Darwyn Kobasa, Frank Dehne, Bhanu Prasad, Alla Gagarinova, M. Joanne Lemieux, Alan Cochrane, Walid A. Houry, Khaled A. Aly, Ashkan Golshani, Mohan Babu",
       venue: "Nature Communications",
       year: 2025,
       category: "systems-biology",
       categoryLabel: "Systems Biology & Omics",
       featured: true,
-      url: "https://scholar.google.com/citations?user=TB1ACNsAAAAJ",
+      url: "https://doi.org/10.1038/s41467-025-60949-1",
       portalUrl: "https://babulab-uofr.shinyapps.io/scov2db/",
       portalLabel: "Interactive Portal (scov2db)",
       tags: ["Interactomics", "Mass Spectrometry", "Babu Lab"]
