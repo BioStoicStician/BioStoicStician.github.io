@@ -224,32 +224,28 @@ window.SITE_DATA = {
       status: "In Progress",
       institution: "University of Regina — Department of Biochemistry (Babu Lab)",
       location: "Regina, SK, Canada",
-      details:
-        "Research in large-scale proteomics, protein–protein interaction networks, structural bioinformatics, single-cell/spatial omics, neurodegenerative disease pathogenesis, AI-driven drug discovery, and lab-in-the-loop agentic AI."
+      details: ""
     },
     {
       degree: "MSc in Biochemistry",
       status: "",
       institution: "University of Regina — Department of Biochemistry",
       location: "Regina, SK, Canada",
-      details:
-        "Graduate research in computational systems biology, proteomics network analysis, and disease mechanisms at the Babu Lab."
+      details: ""
     },
     {
       degree: "MSc in Computer Science and Engineering",
       status: "",
-      institution: "", // Optional: add university name & graduation year
+      institution: "",
       location: "",
-      details:
-        "Graduate training in machine learning, deep learning, biomedical computer vision, and physiological signal processing."
+      details: ""
     },
     {
       degree: "BSc in Biomedical Engineering",
       status: "",
-      institution: "", // Optional: add university name & graduation year
+      institution: "",
       location: "",
-      details:
-        "Undergraduate foundation in biomedical instrumentation, biosignal analysis, medical imaging, and quantitative biology."
+      details: ""
     }
   ]
 };

@@ -105,22 +105,13 @@
     const p = data.profile;
     const statusEl = document.getElementById("hero-status");
     const nameEl = document.getElementById("hero-name");
-    const cardNameEl = document.getElementById("card-name");
     const taglineEl = document.getElementById("hero-tagline");
-    const avatarEl = document.getElementById("profile-avatar");
     const footerYearEl = document.getElementById("footer-year");
 
     if (statusEl) statusEl.textContent = p.statusBadge;
     if (nameEl) nameEl.textContent = p.name;
-    if (cardNameEl) cardNameEl.textContent = p.name;
     if (taglineEl) taglineEl.textContent = p.tagline;
     if (footerYearEl) footerYearEl.textContent = String(new Date().getFullYear());
-
-    if (avatarEl && p.photo) {
-      avatarEl.innerHTML = `<img src="${escapeHtml(p.photo)}" alt="${escapeHtml(p.name)}" />`;
-    } else if (avatarEl) {
-      avatarEl.textContent = p.initials;
-    }
 
     const heroLinksEl = document.getElementById("hero-links");
     if (heroLinksEl) {
@@ -137,7 +128,9 @@
 
     const contactLinksEl = document.getElementById("contact-links");
     if (contactLinksEl) {
+      const connectIcons = new Set(["linkedin", "lab"]);
       contactLinksEl.innerHTML = data.links
+        .filter((item) => connectIcons.has(item.icon))
         .map(
           (item) => `
           <a class="contact-link-card" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
