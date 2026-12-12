@@ -1053,10 +1053,27 @@ html[data-theme="light"] .ambient-orb {
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
   border-radius: var(--radius-lg);
-  padding: 28px;
+  padding: 26px;
+  margin-bottom: 34px;
   box-shadow: var(--shadow-md);
   display: grid;
-  gap: 20px;
+  gap: 18px;
+}
+
+.impact-bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pub-subheading {
+  margin: 0 0 16px;
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--text);
 }
 
 .impact-sources {
@@ -1125,7 +1142,7 @@ html[data-theme="light"] .ambient-orb {
 
 .impact-metrics-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -2148,7 +2165,7 @@ html[data-theme="light"] .gh-l4 {
   border-radius: 50%;
   background: var(--accent);
   box-shadow: 0 0 12px var(--accent);
-  border: 3px solid var(--bg);
+  border: 3px solid var(--bg-tinted);
 }
 
 .timeline-head {

@@ -46,11 +46,9 @@ My overarching goal is to bridge computational innovation and experimental biolo
 - ResearchGate: 510 citations · h-index 13 (https://www.researchgate.net/profile/Sakib-Hossain-27)
 - Total Journal Articles: 26
 - Cumulative Journal Impact Factor (descriptive metric): 123.5
-- Average Journal Impact Factor: 4.75
 - Unique Journals: 17
 - Nature Communications Publications: 2
 - Highest Journal Impact Factor: 18.1
-- Public Scientific Tools & Resources: 3 Interactive R Shiny Web Portals (`yeastportaldb`, `scov2db`, `ecoliessportal`), 11 public GitHub repositories
 - Coauthor Institutions (Google Scholar): University of Regina, University of Toronto, UCLA, Stanford University, University of Oxford, McGill University, Yale University, Weill Cornell Medicine, Icahn School of Medicine at Mount Sinai, University of Illinois Chicago (UIC), University of Nottingham, Qatar University, Carleton University, University of New Brunswick
 - Methodological note: Cumulative impact factor is a descriptive publication metric (not a standardized measure of individual research impact) calculated by summing Journal Impact Factors for individual published journal articles, excluding preprints, conference papers, and book chapters (2025 Impact Factors used where available; 2023 Impact Factor used for Neural Computing and Applications).
 

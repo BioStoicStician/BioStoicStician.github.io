@@ -232,22 +232,6 @@
         .join("");
     }
 
-    const resourcesEl = document.getElementById("impact-resources");
-    if (resourcesEl && Array.isArray(impact.resources)) {
-      resourcesEl.innerHTML = impact.resources
-        .map(
-          (r) => `
-          <div class="impact-resource-pill">
-            <span class="impact-resource-num">${escapeHtml(r.value)}</span>
-            <div>
-              <div class="impact-resource-title">${escapeHtml(r.label)}</div>
-              <div class="impact-resource-detail">${escapeHtml(r.detail)}</div>
-            </div>
-          </div>`
-        )
-        .join("");
-    }
-
     const instEl = document.getElementById("impact-institutions");
     if (instEl && Array.isArray(impact.coauthorInstitutions)) {
       instEl.innerHTML = impact.coauthorInstitutions

@@ -119,22 +119,9 @@ window.SITE_DATA = {
         tooltip:
           "Descriptive publication metric (not a standardized measure of individual research impact): sum of Journal Impact Factors across 26 published journal articles, excluding preprints, conference papers, and book chapters."
       },
-      { value: "4.75", label: "Average Journal Impact Factor", accent: "teal" },
       { value: "17", label: "Unique Journals", accent: "violet" },
       { value: "2", label: "Nature Communications", accent: "amber" },
       { value: "18.1", label: "Highest Journal Impact Factor", accent: "cyan" }
-    ],
-    resources: [
-      {
-        value: "3",
-        label: "Interactive R Shiny Web Portals",
-        detail: "yeastportaldb · scov2db · ecoliessportal"
-      },
-      {
-        value: "11",
-        label: "Public GitHub Repositories",
-        detail: "Portfolio, bioinformatics & archived ML/embedded codebases"
-      }
     ],
     coauthorInstitutions: [
       "University of Regina",
