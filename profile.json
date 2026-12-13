@@ -2,8 +2,17 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Sakib Abrar Hossain",
+  "alternateName": [
+    "Md. Sakib Abrar Hossain",
+    "Md Sakib Abrar Hossain",
+    "S. A. Hossain",
+    "M. S. A. Hossain",
+    "Sakib Abrar",
+    "BioStoicStician"
+  ],
   "jobTitle": "PhD Researcher in Computational Systems Biology",
   "url": "https://biostoicstician.github.io/",
+  "lastUpdated": "2026-12-13",
   "affiliation": {
     "@type": "Organization",
     "name": "Babu Lab, Department of Biochemistry, University of Regina",
@@ -21,6 +30,7 @@
     "https://www.researchgate.net/profile/Sakib-Hossain-27",
     "https://www.linkedin.com/in/sakib-abrar-hossain-765773185/",
     "https://orcid.org/0000-0002-5000-761X",
+    "https://www.scopus.com/authid/detail.uri?authorId=57202418009",
     "https://github.com/BioStoicStician",
     "https://babulab.ca/"
   ],
@@ -50,7 +60,9 @@
     "Molecular Modeling",
     "Knowledge Graph Therapeutics",
     "Agentic AI for Genomics and Proteomics",
-    "Lab-in-the-Loop Discovery"
+    "Lab-in-the-Loop Discovery",
+    "Medical Computer Vision",
+    "Biosignal Processing"
   ],
   "developingExperimentalSkills": [
     "Experimental Biology",
@@ -128,22 +140,221 @@
       "University of New Brunswick"
     ]
   },
+  "researchContributions": [
+    {
+      "domain": "Mitochondrial Systems Biology & Interactome Portals",
+      "summary": "Contributed to mapping the global yeast mitochondrial connectivity landscape across AP-MS and CF-MS proteomics (13,716 mtPPIs and 556 conserved macromolecular complexes) and built the public Yeast Mitochondrial Connectivity Portal (yeastportaldb) for exploring assemblies and human disease-linked orthologs.",
+      "dois": [
+        "10.1038/s41467-026-72525-2"
+      ],
+      "repositories": [
+        "https://github.com/BioStoicStician/Yeast_Mitochondrial_Connectivity_Portal"
+      ],
+      "liveResources": [
+        "https://babulab-uofr.shinyapps.io/yeastportaldb/"
+      ]
+    },
+    {
+      "domain": "Virus–Host Proteomics & SARS-CoV-2 Interactomics",
+      "summary": "Contributed to characterizing ancestral and variant SARS-CoV-2 human protein interaction networks across organ-specific cells, immune cells, and bodily fluids, and engineered the interactive SARS-CoV-2 Human Interactome Portal (scov2db) for querying AP-MS interactomes and remodeled host complexes.",
+      "dois": [
+        "10.1038/s41467-025-60949-1"
+      ],
+      "repositories": [
+        "https://github.com/BioStoicStician/SARS-CoV-2_Human_Interactome_Portal"
+      ],
+      "liveResources": [
+        "https://babulab-uofr.shinyapps.io/scov2db/"
+      ]
+    },
+    {
+      "domain": "Bacterial Comparative Genomics, Pangenome GWAS & Longitudinal Surveillance",
+      "summary": "Developed reproducible open-source pipelines spanning batch prokaryotic de novo genome assembly and annotation (BactSpadProk), Roary pangenome explainable ML GWAS with SHAP gene-cluster ranking (GWAS_eXML), and longitudinal 1958–2021 Vibrio cholerae pangenome gene prevalence analysis.",
+      "dois": [],
+      "repositories": [
+        "https://github.com/BioStoicStician/BactSpadProk",
+        "https://github.com/BioStoicStician/GWAS_eXML",
+        "https://github.com/BioStoicStician/cholera_year_wise_gene_analysis"
+      ],
+      "liveResources": []
+    },
+    {
+      "domain": "Explainable Raman Spectroscopy & Translational ML APIs",
+      "summary": "Built cross-instrument Raman spectroscopy preprocessing (ZhangFit baseline correction), t-SNE representation analysis, and SHAP spectral interpretability workflows across four spectrometers, paired with a Flask inference backend serving RamanNet.",
+      "dois": [],
+      "repositories": [
+        "https://github.com/BioStoicStician/RamanSpec-XAI",
+        "https://github.com/BioStoicStician/flask_api_RamanNet"
+      ],
+      "liveResources": [
+        "https://ramannet.netlify.app/"
+      ]
+    },
+    {
+      "domain": "Medical Image Segmentation, Self-ONN & Clinical Vision Evaluation",
+      "summary": "Engineered modular PyTorch 2D medical segmentation architectures unifying 24 CNN encoder-decoders, Self-Organized Operational Neural Networks (Self-ONN), and two-stage cascaded liver MRI refinement (ModSeg2D); abdominal MRI DICOM-to-BCDUNet pipelines; area-stratified Dice failure auditing used across six peer-reviewed imaging studies (StratDice-SegEval); brain hemorrhage CT YOLO curation; and clinical Flask inference APIs for liver MRI and penile curvature estimation.",
+      "dois": [
+        "10.3390/s23218890",
+        "10.58530/2022/3201",
+        "10.1016/j.compmedimag.2025.102578",
+        "10.3390/diagnostics13152537",
+        "10.3390/diagnostics14232761",
+        "10.1007/s00521-025-11097-6",
+        "10.1016/j.jpurol.2023.09.008"
+      ],
+      "repositories": [
+        "https://github.com/BioStoicStician/ModSeg2D",
+        "https://github.com/BioStoicStician/MRI-DICOM-BCDUNet",
+        "https://github.com/BioStoicStician/StratDice-SegEval",
+        "https://github.com/BioStoicStician/CT-Hemo-Mask2YOLO",
+        "https://github.com/BioStoicStician/flask_api_LiverSegmentation",
+        "https://github.com/BioStoicStician/flask_api_PenileCurvature"
+      ],
+      "liveResources": []
+    },
+    {
+      "domain": "Neural Signal Processing & Multichannel EEG Pipelines",
+      "summary": "Developed cortical-region PCA + MUSIC/Welch spectral feature extraction pipelines in MATLAB, 3D spatiotemporal EEG surface visualization and overshoot artifact auditing in Python, and MNE-Python BIDS inner speech tensor preparation workflows for EEG emotion recognition and neural decoding.",
+      "dois": [
+        "10.3390/bioengineering10010099"
+      ],
+      "repositories": [
+        "https://github.com/BioStoicStician/EEG-MUSIC-Welch-MATLAB",
+        "https://github.com/BioStoicStician/EEG-3D-VizKit",
+        "https://github.com/BioStoicStician/InnerSpeech-EEG-Prep",
+        "https://github.com/BioStoicStician/MUSIC_based_EEG_feature_extraction"
+      ],
+      "liveResources": []
+    }
+  ],
   "selectedPublications": [
     {
       "title": "Global mitochondrial connectivity map reveals the landscape of yeast functional assemblies and conserved protein communities",
       "authors": "Matthew Jessulat, Sadhna Phanse, Hiroyuki Aoki, Kirsten Broderick, Qingzhou Zhang, Inês Gomes Castro, Noelle Alexa Novales, Sakib Abrar Hossain, Tatiana Saccon, Mohamed Taha Moutaoufik, Thomson Patrick Joseph, Shahreen Amin, Larrisa Hoell, Zoran Minic, Yury Bykov, Noga Preminger, Sahily Gonzalez Crespo, Jamie Snider, Ashkan Golshani, Igor Stagljar, Jose R. Rodriguez-Medina, Catherine F. Clarke, Maya Schuldiner, Mohan Babu",
       "venue": "Nature Communications",
       "year": 2026,
-      "doi": "https://doi.org/10.1038/s41467-026-72525-2",
-      "portalUrl": "https://babulab-uofr.shinyapps.io/yeastportaldb/"
+      "doi": "10.1038/s41467-026-72525-2",
+      "doiUrl": "https://doi.org/10.1038/s41467-026-72525-2",
+      "portalUrl": "https://babulab-uofr.shinyapps.io/yeastportaldb/",
+      "repositoryUrl": "https://github.com/BioStoicStician/Yeast_Mitochondrial_Connectivity_Portal"
     },
     {
       "title": "Human protein interaction networks of ancestral and variant SARS-CoV-2 in organ-specific cells and bodily fluids",
       "authors": "Kirsten Broderick, Mohamed Taha Moutaoufik, Tatiana Saccon, Ramy Malty, Shahreen Amin, Sadhna Phanse, Thomson Patrick Joseph, Mara Zilocchi, Ali Hosseinnia, Zoe Istace, Maryam Hajikarimlou, Sakib Abrar, Jade Fisher, Raelynn Brassard, Ranawaka Perera, Anil Kumar, Hiroyuki Aoki, Matineh Rahmatbakhsh, Matthew Jessulat, Darwyn Kobasa, Frank Dehne, Bhanu Prasad, Alla Gagarinova, M. Joanne Lemieux, Alan Cochrane, Walid A. Houry, Khaled A. Aly, Ashkan Golshani, Mohan Babu",
       "venue": "Nature Communications",
       "year": 2025,
-      "doi": "https://doi.org/10.1038/s41467-025-60949-1",
-      "portalUrl": "https://babulab-uofr.shinyapps.io/scov2db/"
+      "doi": "10.1038/s41467-025-60949-1",
+      "doiUrl": "https://doi.org/10.1038/s41467-025-60949-1",
+      "portalUrl": "https://babulab-uofr.shinyapps.io/scov2db/",
+      "repositoryUrl": "https://github.com/BioStoicStician/SARS-CoV-2_Human_Interactome_Portal"
+    }
+  ],
+  "publicationsAndDOIs": [
+    {
+      "doi": "10.1038/s41467-026-72525-2",
+      "url": "https://doi.org/10.1038/s41467-026-72525-2",
+      "venue": "Nature Communications",
+      "year": 2026,
+      "title": "Global mitochondrial connectivity map reveals the landscape of yeast functional assemblies and conserved protein communities",
+      "associatedRepositories": [
+        "Yeast_Mitochondrial_Connectivity_Portal"
+      ]
+    },
+    {
+      "doi": "10.1038/s41467-025-60949-1",
+      "url": "https://doi.org/10.1038/s41467-025-60949-1",
+      "venue": "Nature Communications",
+      "year": 2025,
+      "title": "Human protein interaction networks of ancestral and variant SARS-CoV-2 in organ-specific cells and bodily fluids",
+      "associatedRepositories": [
+        "SARS-CoV-2_Human_Interactome_Portal"
+      ]
+    },
+    {
+      "doi": "10.1016/j.compmedimag.2025.102578",
+      "url": "https://doi.org/10.1016/j.compmedimag.2025.102578",
+      "venue": "Computerized Medical Imaging and Graphics (2025) 124, 102578",
+      "year": 2025,
+      "title": "Abdominal MRI multi-organ preprocessing and DenseNet201-BCDUNet segmentation study",
+      "associatedRepositories": [
+        "MRI-DICOM-BCDUNet"
+      ]
+    },
+    {
+      "doi": "10.1007/s00521-025-11097-6",
+      "url": "https://doi.org/10.1007/s00521-025-11097-6",
+      "venue": "Neural Computing and Applications (2025)",
+      "year": 2025,
+      "title": "Self-CephaloNet automated cephalometric landmarking and segmentation evaluation study",
+      "associatedRepositories": [
+        "StratDice-SegEval"
+      ]
+    },
+    {
+      "doi": "10.1016/j.jpurol.2023.09.008",
+      "url": "https://doi.org/10.1016/j.jpurol.2023.09.008",
+      "venue": "Journal of Pediatric Urology (2024) 20(1), 90.e1–90.e6",
+      "year": 2024,
+      "title": "Urologist validation of an artificial intelligence-based tool for automated estimation of penile curvature",
+      "associatedRepositories": [
+        "flask_api_PenileCurvature"
+      ]
+    },
+    {
+      "doi": "10.3390/diagnostics14232761",
+      "url": "https://doi.org/10.3390/diagnostics14232761",
+      "venue": "Diagnostics (2024) 14(23), 2761",
+      "year": 2024,
+      "title": "Medical image segmentation benchmarking and stratified Dice evaluation",
+      "associatedRepositories": [
+        "StratDice-SegEval"
+      ]
+    },
+    {
+      "doi": "10.3390/s23218890",
+      "url": "https://doi.org/10.3390/s23218890",
+      "venue": "Sensors (2023) 23(21), 8890",
+      "year": 2023,
+      "title": "Deep Learning Framework for Liver Segmentation from T1-Weighted MRI Images",
+      "associatedRepositories": [
+        "ModSeg2D",
+        "StratDice-SegEval",
+        "flask_api_LiverSegmentation"
+      ]
+    },
+    {
+      "doi": "10.3390/diagnostics13152537",
+      "url": "https://doi.org/10.3390/diagnostics13152537",
+      "venue": "Diagnostics (2023) 13(15), 2537",
+      "year": 2023,
+      "title": "Intracranial hemorrhage CT lesion curation, YOLO annotation, and segmentation evaluation",
+      "associatedRepositories": [
+        "CT-Hemo-Mask2YOLO",
+        "StratDice-SegEval"
+      ]
+    },
+    {
+      "doi": "10.3390/bioengineering10010099",
+      "url": "https://doi.org/10.3390/bioengineering10010099",
+      "venue": "Bioengineering (2023) 10(1), 99",
+      "year": 2023,
+      "title": "MUSIC-based and Welch spectral EEG feature extraction for multichannel emotion recognition",
+      "associatedRepositories": [
+        "EEG-3D-VizKit",
+        "EEG-MUSIC-Welch-MATLAB",
+        "MUSIC_based_EEG_feature_extraction"
+      ]
+    },
+    {
+      "doi": "10.58530/2022/3201",
+      "url": "https://doi.org/10.58530/2022/3201",
+      "venue": "ISMRM Annual Meeting (2022) Abstract #3201",
+      "year": 2022,
+      "title": "Automated T1-weighted abdominal MRI liver segmentation and area-stratified evaluation",
+      "associatedRepositories": [
+        "ModSeg2D",
+        "StratDice-SegEval"
+      ]
     }
   ],
   "researchPortals": [
@@ -151,30 +362,36 @@
       "name": "Yeast Mitochondrial Connectivity Portal",
       "slug": "yeastportaldb",
       "url": "https://babulab-uofr.shinyapps.io/yeastportaldb/",
+      "repositoryUrl": "https://github.com/BioStoicStician/Yeast_Mitochondrial_Connectivity_Portal",
+      "doi": "10.1038/s41467-026-72525-2",
       "status": "Published — Nature Communications (2026)",
-      "technology": "R Shiny"
+      "technology": "Shiny for Python"
     },
     {
       "name": "SARS-CoV-2 Human Interactome Portal",
       "slug": "scov2db",
       "url": "https://babulab-uofr.shinyapps.io/scov2db/",
+      "repositoryUrl": "https://github.com/BioStoicStician/SARS-CoV-2_Human_Interactome_Portal",
+      "doi": "10.1038/s41467-025-60949-1",
       "status": "Published — Nature Communications (2025)",
-      "technology": "R Shiny"
+      "technology": "Shiny for Python"
     },
     {
       "name": "E. coli Essentiality & Systems Portal",
       "slug": "ecoliessportal",
       "url": "https://babulab-uofr.shinyapps.io/ecoliessportal/",
+      "repositoryUrl": null,
+      "doi": null,
       "status": "Manuscript in Preparation",
       "technology": "R Shiny"
     }
   ],
   "softwarePortfolio": {
     "name": "Tools, Pipelines, Workflows & Analyses",
-    "description": "Curated computational tools, software packages, analytical pipelines, reproducible workflows, and scientific software development projects. Only repositories selected for this portfolio are listed; the GitHub account holds further repositories.",
+    "description": "Curated computational tools, software packages, analytical pipelines, reproducible workflows, interactive portals, and scientific backend APIs. Only repositories selected for this portfolio are listed; the GitHub account holds additional repositories.",
     "url": "https://biostoicstician.github.io/#tools",
     "configurationFile": "https://biostoicstician.github.io/data/repositories.json",
-    "numberOfItems": 17,
+    "numberOfItems": 18,
     "categories": [
       "Bioinformatics & Computational Biology",
       "Medical Computer Vision & Biosignal Analysis",
@@ -188,6 +405,11 @@
         "category": "Bioinformatics & Computational Biology",
         "resourceType": "Software Package",
         "programmingLanguage": "Python",
+        "topics": [
+          "Genome Assembly",
+          "Prokaryotic Annotation",
+          "NGS"
+        ],
         "url": "https://github.com/BioStoicStician/BactSpadProk"
       },
       {
@@ -197,6 +419,11 @@
         "category": "Bioinformatics & Computational Biology",
         "resourceType": "Pipeline",
         "programmingLanguage": "Python",
+        "topics": [
+          "Bacterial GWAS",
+          "Pangenome",
+          "SHAP"
+        ],
         "url": "https://github.com/BioStoicStician/GWAS_eXML"
       },
       {
@@ -206,7 +433,26 @@
         "category": "Bioinformatics & Computational Biology",
         "resourceType": "Workflow",
         "programmingLanguage": "Python",
+        "topics": [
+          "Raman Spectroscopy",
+          "Baseline Correction",
+          "Explainable AI"
+        ],
         "url": "https://github.com/BioStoicStician/RamanSpec-XAI"
+      },
+      {
+        "name": "Cholera Year-Wise Gene Analysis (1958–2021)",
+        "repository": "cholera_year_wise_gene_analysis",
+        "description": "Retrospective pangenome workflow analyzing longitudinal gene presence/absence across Bangladesh Vibrio cholerae human isolates (1958–2021) by integrating PATRIC and in-house collection-year metadata with Roary tables and clustered prevalence heatmaps.",
+        "category": "Bioinformatics & Computational Biology",
+        "resourceType": "Research Analysis",
+        "programmingLanguage": "Python",
+        "topics": [
+          "Vibrio cholerae",
+          "Pangenome",
+          "Longitudinal Genomics"
+        ],
+        "url": "https://github.com/BioStoicStician/cholera_year_wise_gene_analysis"
       },
       {
         "name": "ModSeg2D",
@@ -215,12 +461,20 @@
         "category": "Medical Computer Vision & Biosignal Analysis",
         "resourceType": "Software Package",
         "programmingLanguage": "Python",
+        "topics": [
+          "Medical Imaging",
+          "Segmentation",
+          "Self-ONN"
+        ],
         "url": "https://github.com/BioStoicStician/ModSeg2D",
         "associatedPublication": {
           "citation": "Sensors (2023) 23(21), 8890",
           "doi": "10.3390/s23218890",
           "url": "https://doi.org/10.3390/s23218890"
-        }
+        },
+        "additionalDOIs": [
+          "10.58530/2022/3201"
+        ]
       },
       {
         "name": "MRI-DICOM-BCDUNet",
@@ -229,6 +483,11 @@
         "category": "Medical Computer Vision & Biosignal Analysis",
         "resourceType": "Pipeline",
         "programmingLanguage": "Python",
+        "topics": [
+          "DICOM",
+          "MRI Preprocessing",
+          "BCDUNet"
+        ],
         "url": "https://github.com/BioStoicStician/MRI-DICOM-BCDUNet",
         "associatedPublication": {
           "citation": "Computerized Medical Imaging and Graphics (2025) 124, 102578",
@@ -243,12 +502,23 @@
         "category": "Medical Computer Vision & Biosignal Analysis",
         "resourceType": "Computational Tool",
         "programmingLanguage": "Python",
+        "topics": [
+          "Segmentation Evaluation",
+          "Dice Audit",
+          "Benchmarking"
+        ],
         "url": "https://github.com/BioStoicStician/StratDice-SegEval",
         "associatedPublication": {
           "citation": "Sensors (2023) 23(21), 8890",
           "doi": "10.3390/s23218890",
           "url": "https://doi.org/10.3390/s23218890"
-        }
+        },
+        "additionalDOIs": [
+          "10.58530/2022/3201",
+          "10.3390/diagnostics13152537",
+          "10.3390/diagnostics14232761",
+          "10.1007/s00521-025-11097-6"
+        ]
       },
       {
         "name": "CT-Hemo-Mask2YOLO",
@@ -257,6 +527,11 @@
         "category": "Medical Computer Vision & Biosignal Analysis",
         "resourceType": "Pipeline",
         "programmingLanguage": "Python",
+        "topics": [
+          "Brain CT",
+          "Hemorrhage",
+          "YOLO Annotation"
+        ],
         "url": "https://github.com/BioStoicStician/CT-Hemo-Mask2YOLO",
         "associatedPublication": {
           "citation": "Diagnostics (2023) 13(15), 2537",
@@ -271,6 +546,11 @@
         "category": "Medical Computer Vision & Biosignal Analysis",
         "resourceType": "Computational Tool",
         "programmingLanguage": "Python",
+        "topics": [
+          "EEG Visualization",
+          "Artifact Audit",
+          "SEED Dataset"
+        ],
         "url": "https://github.com/BioStoicStician/EEG-3D-VizKit",
         "associatedPublication": {
           "citation": "Bioengineering (2023) 10(1), 99",
@@ -285,6 +565,11 @@
         "category": "Medical Computer Vision & Biosignal Analysis",
         "resourceType": "Pipeline",
         "programmingLanguage": "MATLAB",
+        "topics": [
+          "EEG Spectral Analysis",
+          "MUSIC",
+          "Welch PSD"
+        ],
         "url": "https://github.com/BioStoicStician/EEG-MUSIC-Welch-MATLAB",
         "associatedPublication": {
           "citation": "Bioengineering (2023) 10(1), 99",
@@ -299,6 +584,11 @@
         "category": "Medical Computer Vision & Biosignal Analysis",
         "resourceType": "Workflow",
         "programmingLanguage": "Python",
+        "topics": [
+          "Inner Speech",
+          "BIDS EEG",
+          "MNE-Python"
+        ],
         "url": "https://github.com/BioStoicStician/InnerSpeech-EEG-Prep"
       },
       {
@@ -308,6 +598,11 @@
         "category": "Medical Computer Vision & Biosignal Analysis",
         "resourceType": "Research Analysis",
         "programmingLanguage": "Python",
+        "topics": [
+          "EEG Emotion Recognition",
+          "MUSIC Algorithm",
+          "M.Sc. Thesis"
+        ],
         "url": "https://github.com/BioStoicStician/MUSIC_based_EEG_feature_extraction",
         "associatedPublication": {
           "citation": "Bioengineering (2023) 10(1), 99",
@@ -322,7 +617,12 @@
         "description": "Shiny for Python portal for the yeast mitochondrial protein interaction network and complex landscape, with searchable AP-MS and CF-MS interaction explorers and interactive multiprotein complex network views.",
         "category": "Web Portals & Software Development",
         "resourceType": "Web Portal",
-        "programmingLanguage": "HTML",
+        "programmingLanguage": "Python",
+        "topics": [
+          "Shiny for Python",
+          "Interactome",
+          "Scientific Database"
+        ],
         "url": "https://github.com/BioStoicStician/Yeast_Mitochondrial_Connectivity_Portal",
         "liveApplication": "https://babulab-uofr.shinyapps.io/yeastportaldb/",
         "associatedPublication": {
@@ -337,7 +637,12 @@
         "description": "Shiny for Python portal for the ancestral and variant SARS-CoV-2 to human protein interaction landscape across organ cell lines, immune cells, and patient saliva, with filterable AP-MS interaction tables and UniProt cross-links.",
         "category": "Web Portals & Software Development",
         "resourceType": "Web Portal",
-        "programmingLanguage": "HTML",
+        "programmingLanguage": "Python",
+        "topics": [
+          "Shiny for Python",
+          "Virus–Host PPI",
+          "Scientific Database"
+        ],
         "url": "https://github.com/BioStoicStician/SARS-CoV-2_Human_Interactome_Portal",
         "liveApplication": "https://babulab-uofr.shinyapps.io/scov2db/",
         "associatedPublication": {
@@ -349,10 +654,15 @@
       {
         "name": "Personal Academic Website",
         "repository": "BioStoicStician.github.io",
-        "description": "Source for this site: a zero-dependency static academic portfolio in HTML, CSS, and JavaScript with a light and dark editorial theme, data-driven content configuration, and an interactive protein interaction network canvas.",
+        "description": "Source for this site: a zero-dependency static academic portfolio in HTML, CSS, and JavaScript with a dark and light editorial theme, data-driven content configuration, interactive multi-omics visualizer, and AI-agent endpoints.",
         "category": "Web Portals & Software Development",
         "resourceType": "Web Portal",
         "programmingLanguage": "JavaScript",
+        "topics": [
+          "Static Site",
+          "GitHub Pages",
+          "Scientific Portfolio"
+        ],
         "url": "https://github.com/BioStoicStician/BioStoicStician.github.io",
         "liveApplication": "https://biostoicstician.github.io/"
       },
@@ -363,6 +673,11 @@
         "category": "Web Portals & Software Development",
         "resourceType": "API",
         "programmingLanguage": "Python",
+        "topics": [
+          "Flask",
+          "Raman Classification",
+          "SHAP"
+        ],
         "url": "https://github.com/BioStoicStician/flask_api_RamanNet",
         "liveApplication": "https://ramannet.netlify.app/"
       },
@@ -373,6 +688,11 @@
         "category": "Web Portals & Software Development",
         "resourceType": "API",
         "programmingLanguage": "Python",
+        "topics": [
+          "Flask",
+          "MRI Segmentation",
+          "Research API"
+        ],
         "url": "https://github.com/BioStoicStician/flask_api_LiverSegmentation",
         "associatedPublication": {
           "citation": "Sensors (2023) 23(21), 8890",
@@ -387,23 +707,57 @@
         "category": "Web Portals & Software Development",
         "resourceType": "API",
         "programmingLanguage": "Python",
+        "topics": [
+          "Flask",
+          "Clinical Imaging",
+          "Research API"
+        ],
         "url": "https://github.com/BioStoicStician/flask_api_PenileCurvature",
         "associatedPublication": {
-          "citation": "Journal of Pediatric Urology",
-          "url": "https://www.sciencedirect.com/science/article/pii/S1477513123004084"
+          "citation": "Journal of Pediatric Urology (2024) 20(1), 90.e1–90.e6",
+          "doi": "10.1016/j.jpurol.2023.09.008",
+          "url": "https://doi.org/10.1016/j.jpurol.2023.09.008"
         }
       }
     ]
   },
+  "experience": [
+    {
+      "role": "Graduate Research Assistant & PhD Researcher",
+      "organization": "Babu Lab, Department of Biochemistry — University of Regina",
+      "organizationUrl": "https://babulab.ca/",
+      "location": "Regina, SK, Canada",
+      "period": "Aug 2023 – Present",
+      "highlights": [
+        "Conducting doctoral and graduate research in computational systems biology under Dr. Mohan Babu, integrating large-scale proteomics, protein–protein interaction networks, structural bioinformatics, and single-cell/spatial omics.",
+        "Investigating mitochondrial macromolecular assemblies and molecular mechanisms underlying mitochondrial and neurodegenerative disorders.",
+        "Developing AI-driven therapeutic discovery pipelines, knowledge graph–guided target prioritization models, and agentic AI workflows for genomics and proteomics."
+      ]
+    },
+    {
+      "role": "Research Engineer",
+      "organization": "Machine Learning Research Group, Qatar University",
+      "location": "Doha, Qatar",
+      "period": "Aug 2021 – Jul 2023",
+      "highlights": [
+        "Engineered deep learning and computer vision frameworks for biomedical imaging across MRI, CT, and chest X-ray modalities (organ/lesion segmentation, disease severity assessment, and 3D visualization).",
+        "Built machine learning pipelines for physiological biosignals (EEG, ECG, PPG), clinical electronic health records, and small-molecule metabolomics biomarker discovery.",
+        "Developed embedded engineering solutions, scalable backend services, and DevOps infrastructure to deploy and maintain production research applications and data pipelines.",
+        "Contributed to comparative bacterial genomics and genome-wide association studies (GWAS) targeting antimicrobial resistance (AMR)."
+      ]
+    }
+  ],
   "education": [
     {
       "degree": "PhD in Computational Systems Biology",
       "status": "In Progress",
-      "institution": "University of Regina, Department of Biochemistry (Babu Lab)"
+      "institution": "University of Regina, Department of Biochemistry (Babu Lab)",
+      "location": "Regina, SK, Canada"
     },
     {
       "degree": "MSc in Biochemistry",
-      "institution": "University of Regina, Department of Biochemistry"
+      "institution": "University of Regina, Department of Biochemistry",
+      "location": "Regina, SK, Canada"
     },
     {
       "degree": "MSc in Computer Science and Engineering",

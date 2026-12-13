@@ -270,8 +270,62 @@
     return String(html).replace(/<[^>]+>/g, "");
   }
 
+  function readCuratedRepositories() {
+    const inlineEl = document.getElementById("repositories-data");
+    if (!inlineEl) return null;
+    try {
+      return JSON.parse(inlineEl.textContent || "");
+    } catch (_) {
+      return null;
+    }
+  }
+
   function buildAIMarkdown() {
     const p = data.profile;
+    const repoConfig = readCuratedRepositories();
+    const softwareLines = [];
+
+    if (repoConfig && Array.isArray(repoConfig.repositories) && repoConfig.repositories.length) {
+      softwareLines.push(
+        "## Selected Software & Research Workflows (Curated Portfolio)",
+        `Curated computational tools, software packages, analytical pipelines, reproducible workflows, web portals, and scientific APIs (${repoConfig.repositories.length} selected repositories).`,
+        "- Portfolio section: https://biostoicstician.github.io/#tools",
+        "- Machine-readable catalog: https://biostoicstician.github.io/data/repositories.json",
+        ""
+      );
+
+      const categoryMap = new Map();
+      (repoConfig.categories || [])
+        .filter((c) => c.id !== "all")
+        .forEach((c) => categoryMap.set(c.id, { label: c.label, items: [] }));
+
+      repoConfig.repositories.forEach((r) => {
+        if (!categoryMap.has(r.category)) {
+          categoryMap.set(r.category, { label: r.category, items: [] });
+        }
+        categoryMap.get(r.category).items.push(r);
+      });
+
+      categoryMap.forEach((group) => {
+        if (!group.items.length) return;
+        softwareLines.push(`### ${group.label}`);
+        group.items.forEach((r) => {
+          const title = r.displayName || r.name;
+          const archTag = r.archived ? ", Archived" : "";
+          softwareLines.push(
+            `- **${title}** (${r.type}, ${r.language}${archTag}) — ${r.description}`
+          );
+          softwareLines.push(`  - Repository: ${r.url}`);
+          if (r.liveUrl) softwareLines.push(`  - Live application: ${r.liveUrl}`);
+          if (r.publication) {
+            const pubLink = r.publication.url ? ` — ${r.publication.url}` : "";
+            softwareLines.push(`  - Associated publication: ${r.publication.label}${pubLink}`);
+          }
+        });
+        softwareLines.push("");
+      });
+    }
+
     const lines = [
       `# ${p.name}`,
       "",
@@ -281,6 +335,7 @@
       "- Website: https://biostoicstician.github.io/",
       "- AI-Friendly Text (llms.txt): https://biostoicstician.github.io/llms.txt",
       "- Structured JSON Profile: https://biostoicstician.github.io/profile.json",
+      "- Curated Software Portfolio (JSON): https://biostoicstician.github.io/data/repositories.json",
       ...(p.wikidataId ? [`- Wikidata: https://www.wikidata.org/wiki/${p.wikidataId}`] : []),
       ...data.links.map((l) => `- ${l.label}: ${l.url}`),
       "",
@@ -319,16 +374,19 @@
       ...data.publications.map(
         (pub) =>
           `- **${pub.year}** — ${pub.authors}. *${pub.title}*. **${pub.venue}**.${
-            pub.portalUrl ? ` Portal: ${pub.portalUrl}` : ""
-          }`
+            pub.url ? ` DOI: ${pub.url}` : ""
+          }${pub.portalUrl ? ` | Portal: ${pub.portalUrl}` : ""}`
       ),
       "",
-      "## Interactive Web Portals & Databases (Lead Developer · R Shiny)",
+      "## Interactive Web Portals & Databases (Lead Developer)",
       ...data.portals.map(
         (pt) =>
-          `- **${pt.name} (\`${pt.slug}\`)** [${pt.status}]: ${pt.url}\n  ${pt.description}`
+          `- **${pt.name} (\`${pt.slug}\`)** [${pt.status}]: ${pt.url}${
+            pt.repoUrl ? ` | Repo: ${pt.repoUrl}` : ""
+          }\n  ${pt.description}`
       ),
       "",
+      ...softwareLines,
       "## Research Experience",
       ...data.experience.map(
         (exp) =>
@@ -340,7 +398,8 @@
       ...data.education.map((edu) => {
         const meta = [edu.institution, edu.location].filter(Boolean).join(", ");
         const status = edu.status ? ` (${edu.status})` : "";
-        return `- **${edu.degree}**${status}${meta ? ` — ${meta}` : ""}`;
+        const details = edu.details ? ` — ${edu.details}` : "";
+        return `- **${edu.degree}**${status}${meta ? ` — ${meta}` : ""}${details}`;
       }),
       ...(data.aboutMe
         ? [
@@ -369,6 +428,39 @@
 
   function buildAIJson() {
     const p = data.profile;
+    const repoConfig = readCuratedRepositories();
+    const catLabels = {};
+    if (repoConfig && Array.isArray(repoConfig.categories)) {
+      repoConfig.categories.forEach((c) => {
+        catLabels[c.id] = c.label;
+      });
+    }
+
+    const softwareItems =
+      repoConfig && Array.isArray(repoConfig.repositories)
+        ? repoConfig.repositories.map((r) => ({
+            name: r.displayName || r.name,
+            repository: r.name,
+            description: r.description,
+            category: catLabels[r.category] || r.category,
+            resourceType: r.type,
+            programmingLanguage: r.language,
+            topics: r.topics || [],
+            url: r.url,
+            ...(r.liveUrl ? { liveApplication: r.liveUrl } : {}),
+            ...(r.publication
+              ? {
+                  associatedPublication: {
+                    citation: r.publication.label,
+                    ...(r.publication.doi ? { doi: r.publication.doi } : {}),
+                    ...(r.publication.url ? { url: r.publication.url } : {})
+                  }
+                }
+              : {}),
+            ...(r.archived ? { status: "Archived" } : {})
+          }))
+        : [];
+
     return JSON.stringify(
       {
         "@context": "https://schema.org",
@@ -422,6 +514,7 @@
           name: pt.name,
           slug: pt.slug,
           url: pt.url,
+          ...(pt.repoUrl ? { repositoryUrl: pt.repoUrl } : {}),
           status: pt.status,
           published: pt.published,
           role: pt.role,
@@ -432,14 +525,28 @@
           authors: pub.authors,
           venue: pub.venue,
           year: pub.year,
+          doi: pub.url ? pub.url.replace(/^https?:\/\/doi\.org\//i, "") : null,
+          doiUrl: pub.url || null,
           portalUrl: pub.portalUrl || null
         })),
+        ...(softwareItems.length
+          ? {
+              softwarePortfolio: {
+                name: "Tools, Pipelines, Workflows & Analyses",
+                url: "https://biostoicstician.github.io/#tools",
+                configurationFile: "https://biostoicstician.github.io/data/repositories.json",
+                numberOfItems: softwareItems.length,
+                items: softwareItems
+              }
+            }
+          : {}),
         experience: data.experience,
         education: data.education.map((e) => ({
           degree: e.degree,
           ...(e.status ? { status: e.status } : {}),
           ...(e.institution ? { institution: e.institution } : {}),
-          ...(e.location ? { location: e.location } : {})
+          ...(e.location ? { location: e.location } : {}),
+          ...(e.details ? { details: e.details } : {})
         }))
       },
       null,
@@ -471,6 +578,28 @@
         tab.setAttribute("aria-selected", String(active));
       });
     }
+
+    // Hydrate with canonical llms.txt and profile.json so the modal always matches
+    // the exact machine-readable files (including software, workflows, DOIs, and contributions).
+    fetch("llms.txt?v=20261213c")
+      .then((r) => (r.ok ? r.text() : null))
+      .then((txt) => {
+        if (txt && txt.trim()) {
+          cache.markdown = txt.trim();
+          if (!modal.hidden && currentFormat === "markdown") renderFormat("markdown");
+        }
+      })
+      .catch(() => {});
+
+    fetch("profile.json?v=20261213c")
+      .then((r) => (r.ok ? r.text() : null))
+      .then((txt) => {
+        if (txt && txt.trim()) {
+          cache.json = txt.trim();
+          if (!modal.hidden && currentFormat === "json") renderFormat("json");
+        }
+      })
+      .catch(() => {});
 
     function openModal() {
       renderFormat(currentFormat);

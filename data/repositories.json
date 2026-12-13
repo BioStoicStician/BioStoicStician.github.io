@@ -1,6 +1,6 @@
 {
   "_comment": "Manually curated repository portfolio. This file is the single source of truth for the Tools, Pipelines, Workflows & Analyses dashboard. New GitHub repositories do NOT appear on the site until they are added here. After editing, run `python tools/sync_repositories.py` to refresh the inline copy, the no-JavaScript fallback list, and the JSON-LD block in index.html.",
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "githubUser": "BioStoicStician",
   "githubUrl": "https://github.com/BioStoicStician",
   "categories": [
@@ -75,6 +75,26 @@
         "Explainable AI"
       ],
       "url": "https://github.com/BioStoicStician/RamanSpec-XAI",
+      "publication": null,
+      "liveUrl": null,
+      "docsUrl": null,
+      "archived": false,
+      "stars": 0,
+      "updated": "2026-12-12"
+    },
+    {
+      "name": "cholera_year_wise_gene_analysis",
+      "displayName": "Cholera Year-Wise Gene Analysis (1958–2021)",
+      "category": "bioinformatics",
+      "type": "Research Analysis",
+      "description": "Retrospective pangenome workflow analyzing longitudinal gene presence/absence across Bangladesh Vibrio cholerae human isolates (1958–2021) by integrating PATRIC and in-house collection-year metadata with Roary tables and clustered prevalence heatmaps.",
+      "language": "Python",
+      "topics": [
+        "Vibrio cholerae",
+        "Pangenome",
+        "Longitudinal Genomics"
+      ],
+      "url": "https://github.com/BioStoicStician/cholera_year_wise_gene_analysis",
       "publication": null,
       "liveUrl": null,
       "docsUrl": null,
@@ -388,9 +408,9 @@
       ],
       "url": "https://github.com/BioStoicStician/flask_api_PenileCurvature",
       "publication": {
-        "label": "Journal of Pediatric Urology",
-        "doi": null,
-        "url": "https://www.sciencedirect.com/science/article/pii/S1477513123004084"
+        "label": "Journal of Pediatric Urology (2024) 20(1), 90.e1–90.e6",
+        "doi": "10.1016/j.jpurol.2023.09.008",
+        "url": "https://doi.org/10.1016/j.jpurol.2023.09.008"
       },
       "liveUrl": null,
       "docsUrl": null,
