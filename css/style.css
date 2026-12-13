@@ -3023,3 +3023,18 @@ html[data-theme="light"] .gh-l4 {
   gap: 8px;
   align-items: center;
 }
+
+/* Justified alignment for multi-line body prose and written descriptions
+   (intentionally excludes headings, captions, footnotes, and short one-liners) */
+.hero-tagline,
+.about-prose p,
+.pillar-desc,
+.portal-desc,
+.repo-desc,
+.timeline-bullets li,
+.editorial-text {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
