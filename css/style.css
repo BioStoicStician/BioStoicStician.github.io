@@ -672,10 +672,78 @@ html[data-theme="light"] .ambient-orb {
   display: block;
 }
 
+.viz-figure-view {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  animation: vizFigFade 0.35s ease;
+}
+
+@keyframes vizFigFade {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.viz-figure-img {
+  width: 100%;
+  height: calc(100% - 38px);
+  object-fit: contain;
+  padding: 6px 8px 4px;
+  display: block;
+  background: #ffffff;
+}
+
+.viz-figure-bar {
+  height: 38px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(7, 13, 27, 0.94);
+  border-top: 1px solid rgba(45, 212, 191, 0.25);
+}
+
+.viz-figure-tag {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: #cbd5e1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.viz-figure-link {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  background: rgba(45, 212, 191, 0.1);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.viz-figure-link:hover {
+  background: var(--accent);
+  color: #050914;
+}
+
 .viz-tabs {
   margin-top: 12px;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
 }
 

@@ -995,6 +995,10 @@
 
     const captionEl = document.getElementById("viz-caption");
     const sublabelEl = document.getElementById("viz-sublabel");
+    const figureViewEl = document.getElementById("viz-figure-view");
+    const figureImgEl = document.getElementById("viz-figure-img");
+    const figureTagEl = document.getElementById("viz-figure-tag");
+    const figureLinkEl = document.getElementById("viz-figure-link");
     const tabs = Array.from(document.querySelectorAll(".viz-tab"));
 
     const MODES = {
@@ -1013,10 +1017,26 @@
       labloop: {
         caption: "Lab-in-the-Loop AI Cycle",
         sublabel: "Closed-Loop Discovery"
+      },
+      yeastportal: {
+        caption: "Yeast Mitochondrial Interactome",
+        sublabel: "Nat. Commun. 2026 · yeastportaldb",
+        image: "assets/portal-yeast-mito.jpg",
+        alt: "Yeast mitochondrial AP-MS and CF-MS protein interaction landscape and sub-compartment map (Nature Communications 2026)",
+        tag: "13,716 mtPPIs · 556 Complexes · yeastportaldb",
+        url: "https://babulab-uofr.shinyapps.io/yeastportaldb/"
+      },
+      scov2portal: {
+        caption: "SARS-CoV-2–Human Interactome",
+        sublabel: "Nat. Commun. 2025 · scov2db",
+        image: "assets/portal-scov2-ppi.jpg",
+        alt: "Ancestral and variant SARS-CoV-2 to human AP-MS and CF-MS protein interaction network landscape (Nature Communications 2025)",
+        tag: "6,097 Virus–Host PPIs · scov2db",
+        url: "https://babulab-uofr.shinyapps.io/scov2db/"
       }
     };
 
-    const MODE_ORDER = ["singlecell", "proteomics", "genomics", "labloop"];
+    const MODE_ORDER = ["singlecell", "proteomics", "genomics", "labloop", "yeastportal", "scov2portal"];
     let activeMode = "singlecell";
     let userLocked = false;
     let width = 0;
@@ -1113,8 +1133,25 @@
     function setMode(mode) {
       if (!MODES[mode]) return;
       activeMode = mode;
-      if (captionEl) captionEl.textContent = MODES[mode].caption;
-      if (sublabelEl) sublabelEl.textContent = MODES[mode].sublabel;
+      const spec = MODES[mode];
+      if (captionEl) captionEl.textContent = spec.caption;
+      if (sublabelEl) sublabelEl.textContent = spec.sublabel;
+
+      const isImageMode = Boolean(spec.image);
+      if (figureViewEl && figureImgEl) {
+        if (isImageMode) {
+          figureImgEl.src = spec.image;
+          figureImgEl.alt = spec.alt || spec.caption;
+          if (figureTagEl) figureTagEl.textContent = spec.tag || "";
+          if (figureLinkEl && spec.url) figureLinkEl.href = spec.url;
+          figureViewEl.hidden = false;
+          canvas.hidden = true;
+        } else {
+          figureViewEl.hidden = true;
+          canvas.hidden = false;
+        }
+      }
+
       tabs.forEach((btn) => {
         const isActive = btn.dataset.mode === mode;
         btn.classList.toggle("is-active", isActive);
@@ -1477,12 +1514,14 @@
     function render(ts) {
       const t = REDUCED_MOTION ? 1.2 : (ts || 0) * 0.001;
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      ctx.clearRect(0, 0, width, height);
+      if (!MODES[activeMode]?.image) {
+        ctx.clearRect(0, 0, width, height);
 
-      if (activeMode === "singlecell") drawSingleCell(t, isDark);
-      else if (activeMode === "proteomics") drawProteomics(t, isDark);
-      else if (activeMode === "genomics") drawGenomics(t, isDark);
-      else drawLabLoop(t, isDark);
+        if (activeMode === "singlecell") drawSingleCell(t, isDark);
+        else if (activeMode === "proteomics") drawProteomics(t, isDark);
+        else if (activeMode === "genomics") drawGenomics(t, isDark);
+        else drawLabLoop(t, isDark);
+      }
 
       if (!REDUCED_MOTION) {
         window.requestAnimationFrame(render);

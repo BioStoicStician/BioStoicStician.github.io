@@ -305,7 +305,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=20261212m" />
+  <link rel="stylesheet" href="css/style.css?v=20261213a" />
   <script>
     // Always load in dark theme.
     document.documentElement.setAttribute("data-theme", "dark");
@@ -443,6 +443,21 @@
 
             <div class="viz-stage">
               <canvas id="bio-visualizer" class="viz-canvas" aria-label="Interactive computational biology simulation"></canvas>
+              <div class="viz-figure-view" id="viz-figure-view" hidden>
+                <img id="viz-figure-img" class="viz-figure-img" src="" alt="" loading="lazy" />
+                <div class="viz-figure-bar">
+                  <span class="viz-figure-tag" id="viz-figure-tag"></span>
+                  <a
+                    id="viz-figure-link"
+                    class="viz-figure-link"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open Portal ↗
+                  </a>
+                </div>
+              </div>
             </div>
 
             <div class="viz-tabs" role="tablist" aria-label="Select biological visualization">
@@ -457,6 +472,12 @@
               </button>
               <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="labloop">
                 Lab-in-Loop
+              </button>
+              <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="yeastportal">
+                Yeast Mito
+              </button>
+              <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="scov2portal">
+                SCoV2 Map
               </button>
             </div>
           </div>
@@ -1423,7 +1444,7 @@
   </script>
 <!-- REPO_JSONLD_END -->
 
-  <script src="js/data.js?v=20261212m"></script>
-  <script src="js/main.js?v=20261212m"></script>
+  <script src="js/data.js?v=20261213a"></script>
+  <script src="js/main.js?v=20261213a"></script>
 </body>
 </html>
