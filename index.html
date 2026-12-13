@@ -305,7 +305,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=20261213a" />
+  <link rel="stylesheet" href="css/style.css?v=20261213b" />
   <script>
     // Always load in dark theme.
     document.documentElement.setAttribute("data-theme", "dark");
@@ -436,21 +436,26 @@
             <div class="viz-header">
               <div class="viz-title-wrap">
                 <span class="live-indicator" aria-hidden="true"></span>
-                <span class="viz-label" id="viz-caption">Single-Cell Manifold (UMAP)</span>
+                <span class="viz-label" id="viz-caption">Yeast Mitochondrial Interactome</span>
               </div>
-              <span class="viz-meta" id="viz-sublabel">scRNA-seq · Spatial</span>
+              <span class="viz-meta" id="viz-sublabel">Nat. Commun. 2026 · yeastportaldb</span>
             </div>
 
             <div class="viz-stage">
-              <canvas id="bio-visualizer" class="viz-canvas" aria-label="Interactive computational biology simulation"></canvas>
-              <div class="viz-figure-view" id="viz-figure-view" hidden>
-                <img id="viz-figure-img" class="viz-figure-img" src="" alt="" loading="lazy" />
+              <canvas id="bio-visualizer" class="viz-canvas" aria-label="Interactive computational biology simulation" hidden></canvas>
+              <div class="viz-figure-view" id="viz-figure-view">
+                <img
+                  id="viz-figure-img"
+                  class="viz-figure-img"
+                  src="assets/portal-yeast-mito.jpg"
+                  alt="Yeast mitochondrial AP-MS and CF-MS protein interaction landscape and sub-compartment map (Nature Communications 2026)"
+                />
                 <div class="viz-figure-bar">
-                  <span class="viz-figure-tag" id="viz-figure-tag"></span>
+                  <span class="viz-figure-tag" id="viz-figure-tag">13,716 mtPPIs · 556 Complexes · yeastportaldb</span>
                   <a
                     id="viz-figure-link"
                     class="viz-figure-link"
-                    href="#"
+                    href="https://babulab-uofr.shinyapps.io/yeastportaldb/"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -461,7 +466,13 @@
             </div>
 
             <div class="viz-tabs" role="tablist" aria-label="Select biological visualization">
-              <button class="viz-tab is-active" type="button" role="tab" aria-selected="true" data-mode="singlecell">
+              <button class="viz-tab is-active" type="button" role="tab" aria-selected="true" data-mode="yeastportal">
+                Yeast Portal
+              </button>
+              <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="scov2portal">
+                SCoV2 Portal
+              </button>
+              <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="singlecell">
                 Single-Cell
               </button>
               <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="proteomics">
@@ -472,12 +483,6 @@
               </button>
               <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="labloop">
                 Lab-in-Loop
-              </button>
-              <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="yeastportal">
-                Yeast Mito
-              </button>
-              <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="scov2portal">
-                SCoV2 Map
               </button>
             </div>
           </div>
@@ -1444,7 +1449,7 @@
   </script>
 <!-- REPO_JSONLD_END -->
 
-  <script src="js/data.js?v=20261213a"></script>
-  <script src="js/main.js?v=20261213a"></script>
+  <script src="js/data.js?v=20261213b"></script>
+  <script src="js/main.js?v=20261213b"></script>
 </body>
 </html>

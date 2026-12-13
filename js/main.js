@@ -1036,8 +1036,8 @@
       }
     };
 
-    const MODE_ORDER = ["singlecell", "proteomics", "genomics", "labloop", "yeastportal", "scov2portal"];
-    let activeMode = "singlecell";
+    const MODE_ORDER = ["yeastportal", "scov2portal", "singlecell", "proteomics", "genomics", "labloop"];
+    let activeMode = "yeastportal";
     let userLocked = false;
     let width = 0;
     let height = 0;
@@ -1149,6 +1149,7 @@
         } else {
           figureViewEl.hidden = true;
           canvas.hidden = false;
+          resize();
         }
       }
 
