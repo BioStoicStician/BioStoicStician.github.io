@@ -224,7 +224,7 @@ window.SITE_DATA = {
       tags: ["Virus–Host PPI", "Mass Spectrometry", "Variant Interactomics"]
     },
     {
-      name: "E. coli Essentiality & Systems Portal",
+      name: "Essentialome Genetic Interaction Landscape",
       slug: "ecoliessportal",
       url: "https://babulab-uofr.shinyapps.io/ecoliessportal/",
       status: "Manuscript in Preparation",

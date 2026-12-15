@@ -73,7 +73,7 @@ My overarching goal is to bridge computational innovation and experimental biolo
   Interactive web database accompanying the global yeast mitochondrial connectivity map (mtPPI networks, heteromeric assemblies, and cross-species conservation of human disease–linked orthologs). Repository: https://github.com/BioStoicStician/Yeast_Mitochondrial_Connectivity_Portal | DOI: https://doi.org/10.1038/s41467-026-72525-2
 - **SARS-CoV-2 Human Interactome Portal (`scov2db`)** [Published · Nature Communications (2025) · Shiny for Python]: https://babulab-uofr.shinyapps.io/scov2db/
   Interactive bioinformatics portal for exploring human protein interaction networks of ancestral and variant SARS-CoV-2 across organ-specific cells and bodily fluids. Repository: https://github.com/BioStoicStician/SARS-CoV-2_Human_Interactome_Portal | DOI: https://doi.org/10.1038/s41467-025-60949-1
-- **E. coli Essentiality & Systems Portal (`ecoliessportal`)** [Manuscript in Preparation · R Shiny]: https://babulab-uofr.shinyapps.io/ecoliessportal/
+- **Essentialome Genetic Interaction Landscape (`ecoliessportal`)** [Manuscript in Preparation · R Shiny]: https://babulab-uofr.shinyapps.io/ecoliessportal/
   Interactive data visualization and query platform for exploring Escherichia coli essential gene systems and functional interaction datasets from the Babu Lab (pre-publication resource).
 
 ## Selected Software & Research Workflows (Curated Portfolio)

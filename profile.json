@@ -12,7 +12,7 @@
   ],
   "jobTitle": "PhD Researcher in Computational Systems Biology",
   "url": "https://biostoicstician.github.io/",
-  "lastUpdated": "2026-12-13",
+  "lastUpdated": "2026-12-15",
   "affiliation": {
     "@type": "Organization",
     "name": "Babu Lab, Department of Biochemistry, University of Regina",
@@ -377,7 +377,7 @@
       "technology": "Shiny for Python"
     },
     {
-      "name": "E. coli Essentiality & Systems Portal",
+      "name": "Essentialome Genetic Interaction Landscape",
       "slug": "ecoliessportal",
       "url": "https://babulab-uofr.shinyapps.io/ecoliessportal/",
       "repositoryUrl": null,
