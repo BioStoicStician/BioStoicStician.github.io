@@ -1,8 +1,43 @@
-# Sakib Abrar Hossain
+# Sakib Abrar Hossain — Personal Portfolio
 
-Personal profile page for **Sakib Abrar Hossain** — [biostoicstician.github.io](https://biostoicstician.github.io/).
+Hi there! This is the GitHub repository for my personal portfolio website: **[biostoicstician.github.io](https://biostoicstician.github.io/)**.
+
+## Profiles
 
 - **Google Scholar:** [TB1ACNsAAAAJ](https://scholar.google.com/citations?user=TB1ACNsAAAAJ)
 - **ResearchGate:** [Sakib-Hossain-27](https://www.researchgate.net/profile/Sakib-Hossain-27)
 - **ORCID:** [0000-0002-5000-761X](https://orcid.org/0000-0002-5000-761X)
 - **LinkedIn:** [sakib-abrar-hossain-765773185](https://www.linkedin.com/in/sakib-abrar-hossain-765773185/)
+
+---
+
+## Feel Free to Reuse This Site
+
+You are welcome to fork or reuse this site as a template for your own academic or personal portfolio. It is built with plain HTML, CSS, and JavaScript (no build step or framework dependencies) and deploys directly on **GitHub Pages**.
+
+### How to Set It Up for Yourself
+
+1. **Fork or clone the repository**
+   - Rename your repository to `<your-username>.github.io` if you want it served at `https://<your-username>.github.io/`.
+
+2. **Replace the profile content**
+   - **`js/data.js`** — Update your name, bio, research domains, publications, portals, experience, education, and profile links.
+   - **`data/repositories.json`** — Replace the curated repositories with your own, then run:
+     ```bash
+     python3 tools/sync_repositories.py
+     ```
+     to refresh the inline data, JSON-LD metadata, and `<noscript>` fallback in `index.html`.
+   - **`index.html`** — Update the page `<title>`, meta tags, Schema.org JSON-LD, hero figures, and remove or replace the Google Analytics (`G-...`) and `google-site-verification` tags.
+   - **`llms.txt` & `profile.json`** — Update the AI-agent readable profile files to match your own information.
+   - **`assets/`** — Swap in your own favicon, Open Graph card (`og-card.png`), and portal/study figures.
+
+3. **Preview locally**
+   ```bash
+   python3 -m http.server 8000
+   ```
+   Open `http://localhost:8000` in your browser.
+
+4. **Deploy to GitHub Pages**
+   - Push your changes to the `main` branch.
+   - In your repository on GitHub, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
+   - The included workflow (`.github/workflows/deploy.yml`) will automatically build and publish your site on every push to `main`.
