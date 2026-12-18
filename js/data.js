@@ -163,6 +163,9 @@ window.SITE_DATA = {
       "Weill Cornell Medicine",
       "Icahn School of Medicine at Mount Sinai",
       "University of Illinois Chicago (UIC)",
+      "University of Texas at Austin",
+      "Oregon Health and Science University",
+      "University of Manitoba",
       "University of Nottingham",
       "Carleton University",
       "University of New Brunswick"
@@ -227,7 +230,7 @@ window.SITE_DATA = {
       name: "Essentialome Genetic Interaction Landscape",
       slug: "ecoliessportal",
       url: "https://babulab-uofr.shinyapps.io/ecoliessportal/",
-      status: "Manuscript in Preparation",
+      status: "Submitted · Nature Protocols (2027)",
       published: false,
       role: "Lead Developer · R Shiny",
       description:
@@ -237,6 +240,21 @@ window.SITE_DATA = {
   ],
 
   publications: [
+    {
+      title:
+        "DAmP-based Atlas of Essentialome Genetic Interactions in Escherichia coli Reveals Pathway Dependencies Sustaining Cellular Homeostasis",
+      authors:
+        "Zoe Istace, Ali Hosseinnia, Arinnia Manjaly, Sadhna Phanse, Shubham Dutta, Syeda Omara Firdous, Tatiana Saccon, Thomas Haidl, Thomson Patrick Joseph, Trevena N. Youssef, Quynh Ngoc Dang, Sakib Abrar Hossain, Stan Xiaogang Li, Dzmitry Padhorny, Dawn White, Tom Kazmirchuk, Jiashu Wang, Hiroyuki Aoki, Mohamed Taha Moutaoufik, Ashkan Golshani, Ayush Kumar, Andrew Emili, Dima Kozakov, Alla Gagarinova, Khaled A. Aly, Mohan Babu",
+      venue: "Nature Protocols (Submitted)",
+      year: 2027,
+      category: "systems-biology",
+      categoryLabel: "Systems Biology & Omics",
+      featured: true,
+      url: "",
+      portalUrl: "https://babulab-uofr.shinyapps.io/ecoliessportal/",
+      portalLabel: "Interactive Portal (ecoliessportal)",
+      tags: ["E. coli Essentialome", "Genetic Interactions", "Babu Lab"]
+    },
     {
       title:
         "Global mitochondrial connectivity map reveals the landscape of yeast functional assemblies and conserved protein communities",

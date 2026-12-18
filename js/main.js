@@ -581,7 +581,7 @@
 
     // Hydrate with canonical llms.txt and profile.json so the modal always matches
     // the exact machine-readable files (including software, workflows, DOIs, and contributions).
-    fetch("llms.txt?v=20261215a")
+    fetch("llms.txt?v=20261218a")
       .then((r) => (r.ok ? r.text() : null))
       .then((txt) => {
         if (txt && txt.trim()) {
@@ -591,7 +591,7 @@
       })
       .catch(() => {});
 
-    fetch("profile.json?v=20261215a")
+    fetch("profile.json?v=20261218a")
       .then((r) => (r.ok ? r.text() : null))
       .then((txt) => {
         if (txt && txt.trim()) {
@@ -816,9 +816,11 @@
           <div class="pub-year">${escapeHtml(pub.year)}</div>
           <div>
             <h3 class="pub-title">
-              <a href="${escapeHtml(pub.url)}" target="_blank" rel="noopener noreferrer">
-                ${escapeHtml(pub.title)}
-              </a>
+              ${
+                pub.url
+                  ? `<a href="${escapeHtml(pub.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(pub.title)}</a>`
+                  : escapeHtml(pub.title)
+              }
             </h3>
             <p class="pub-authors">${highlightAuthor(pub.authors)}</p>
             <div class="pub-footer">

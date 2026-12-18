@@ -12,7 +12,7 @@
   ],
   "jobTitle": "PhD Researcher in Computational Systems Biology",
   "url": "https://biostoicstician.github.io/",
-  "lastUpdated": "2026-12-15",
+  "lastUpdated": "2026-12-18",
   "affiliation": {
     "@type": "Organization",
     "name": "Babu Lab, Department of Biochemistry, University of Regina",
@@ -135,6 +135,9 @@
       "Weill Cornell Medicine",
       "Icahn School of Medicine at Mount Sinai",
       "University of Illinois Chicago (UIC)",
+      "University of Texas at Austin",
+      "Oregon Health and Science University",
+      "University of Manitoba",
       "University of Nottingham",
       "Carleton University",
       "University of New Brunswick"
@@ -228,6 +231,17 @@
     }
   ],
   "selectedPublications": [
+    {
+      "title": "DAmP-based Atlas of Essentialome Genetic Interactions in Escherichia coli Reveals Pathway Dependencies Sustaining Cellular Homeostasis",
+      "authors": "Zoe Istace, Ali Hosseinnia, Arinnia Manjaly, Sadhna Phanse, Shubham Dutta, Syeda Omara Firdous, Tatiana Saccon, Thomas Haidl, Thomson Patrick Joseph, Trevena N. Youssef, Quynh Ngoc Dang, Sakib Abrar Hossain, Stan Xiaogang Li, Dzmitry Padhorny, Dawn White, Tom Kazmirchuk, Jiashu Wang, Hiroyuki Aoki, Mohamed Taha Moutaoufik, Ashkan Golshani, Ayush Kumar, Andrew Emili, Dima Kozakov, Alla Gagarinova, Khaled A. Aly, Mohan Babu",
+      "venue": "Nature Protocols",
+      "status": "Submitted",
+      "year": 2027,
+      "doi": null,
+      "doiUrl": null,
+      "portalUrl": "https://babulab-uofr.shinyapps.io/ecoliessportal/",
+      "repositoryUrl": null
+    },
     {
       "title": "Global mitochondrial connectivity map reveals the landscape of yeast functional assemblies and conserved protein communities",
       "authors": "Matthew Jessulat, Sadhna Phanse, Hiroyuki Aoki, Kirsten Broderick, Qingzhou Zhang, Inês Gomes Castro, Noelle Alexa Novales, Sakib Abrar Hossain, Tatiana Saccon, Mohamed Taha Moutaoufik, Thomson Patrick Joseph, Shahreen Amin, Larrisa Hoell, Zoran Minic, Yury Bykov, Noga Preminger, Sahily Gonzalez Crespo, Jamie Snider, Ashkan Golshani, Igor Stagljar, Jose R. Rodriguez-Medina, Catherine F. Clarke, Maya Schuldiner, Mohan Babu",
@@ -382,7 +396,7 @@
       "url": "https://babulab-uofr.shinyapps.io/ecoliessportal/",
       "repositoryUrl": null,
       "doi": null,
-      "status": "Manuscript in Preparation",
+      "status": "Submitted — Nature Protocols (2027)",
       "technology": "R Shiny"
     }
   ],
