@@ -1389,6 +1389,13 @@ html[data-theme="light"] .ambient-orb {
   color: var(--text-muted);
 }
 
+.impact-subhead-note {
+  margin: -6px 0 12px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
 .impact-institutions {
   list-style: none;
   margin: 0;
