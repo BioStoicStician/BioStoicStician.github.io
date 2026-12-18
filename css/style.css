@@ -743,11 +743,12 @@ html[data-theme="light"] .ambient-orb {
 .viz-tabs {
   margin-top: 12px;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 6px;
 }
 
 .viz-tab {
+  grid-column: span 4;
   padding: 7px 6px;
   border-radius: 9px;
   border: 1px solid var(--border);
@@ -759,6 +760,10 @@ html[data-theme="light"] .ambient-orb {
   cursor: pointer;
   transition: all 0.18s ease;
   white-space: nowrap;
+}
+
+.viz-tab[data-group="sim"] {
+  grid-column: span 3;
 }
 
 .viz-tab:hover {
@@ -2661,6 +2666,15 @@ html[data-theme="light"] .gh-l4 {
 
   .viz-tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .viz-tab,
+  .viz-tab[data-group="sim"] {
+    grid-column: span 1;
+  }
+
+  .viz-tab:first-child {
+    grid-column: span 2;
   }
 
   .nav-ai-btn {

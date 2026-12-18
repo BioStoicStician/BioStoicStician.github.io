@@ -1149,6 +1149,14 @@
         caption: "Lab-in-the-Loop AI Cycle",
         sublabel: "Closed-Loop Discovery"
       },
+      ecoliportal: {
+        caption: "E. coli Essentialome GI Atlas",
+        sublabel: "Nat. Protoc. 2027 (Sub.) · ecoliessportal",
+        image: "assets/portal-ecoli-ess.jpg",
+        alt: "DAmP-based atlas of essentialome genetic interactions in Escherichia coli revealing pathway dependencies (Nature Protocols, Submitted 2027)",
+        tag: "23,502 Concordant GIs · 301 Essential Genes · ecoliessportal",
+        url: "https://babulab-uofr.shinyapps.io/ecoliessportal/"
+      },
       yeastportal: {
         caption: "Yeast Mitochondrial Interactome",
         sublabel: "Nat. Commun. 2026 · yeastportaldb",
@@ -1167,8 +1175,8 @@
       }
     };
 
-    const MODE_ORDER = ["yeastportal", "scov2portal", "singlecell", "proteomics", "genomics", "labloop"];
-    let activeMode = "yeastportal";
+    const MODE_ORDER = ["ecoliportal", "yeastportal", "scov2portal", "singlecell", "proteomics", "genomics", "labloop"];
+    let activeMode = "ecoliportal";
     let userLocked = false;
     let width = 0;
     let height = 0;

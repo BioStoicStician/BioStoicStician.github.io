@@ -100,7 +100,7 @@
             "height": 630
           },
           "dateCreated": "2026-12-11T16:00:00Z",
-          "dateModified": "2026-12-18T20:36:00Z"
+          "dateModified": "2026-12-18T20:43:00Z"
         },
         {
           "@type": "Person",
@@ -305,7 +305,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=20261213c" />
+  <link rel="stylesheet" href="css/style.css?v=20261218b" />
   <script>
     // Always load in dark theme.
     document.documentElement.setAttribute("data-theme", "dark");
@@ -436,9 +436,9 @@
             <div class="viz-header">
               <div class="viz-title-wrap">
                 <span class="live-indicator" aria-hidden="true"></span>
-                <span class="viz-label" id="viz-caption">Yeast Mitochondrial Interactome</span>
+                <span class="viz-label" id="viz-caption">E. coli Essentialome GI Atlas</span>
               </div>
-              <span class="viz-meta" id="viz-sublabel">Nat. Commun. 2026 · yeastportaldb</span>
+              <span class="viz-meta" id="viz-sublabel">Nat. Protoc. 2027 (Sub.) · ecoliessportal</span>
             </div>
 
             <div class="viz-stage">
@@ -447,15 +447,15 @@
                 <img
                   id="viz-figure-img"
                   class="viz-figure-img"
-                  src="assets/portal-yeast-mito.jpg"
-                  alt="Yeast mitochondrial AP-MS and CF-MS protein interaction landscape and sub-compartment map (Nature Communications 2026)"
+                  src="assets/portal-ecoli-ess.jpg"
+                  alt="DAmP-based atlas of essentialome genetic interactions in Escherichia coli revealing pathway dependencies (Nature Protocols, Submitted 2027)"
                 />
                 <div class="viz-figure-bar">
-                  <span class="viz-figure-tag" id="viz-figure-tag">13,716 mtPPIs · 556 Complexes · yeastportaldb</span>
+                  <span class="viz-figure-tag" id="viz-figure-tag">23,502 Concordant GIs · 301 Essential Genes · ecoliessportal</span>
                   <a
                     id="viz-figure-link"
                     class="viz-figure-link"
-                    href="https://babulab-uofr.shinyapps.io/yeastportaldb/"
+                    href="https://babulab-uofr.shinyapps.io/ecoliessportal/"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -466,22 +466,25 @@
             </div>
 
             <div class="viz-tabs" role="tablist" aria-label="Select biological visualization">
-              <button class="viz-tab is-active" type="button" role="tab" aria-selected="true" data-mode="yeastportal">
+              <button class="viz-tab is-active" type="button" role="tab" aria-selected="true" data-mode="ecoliportal" data-group="portal">
+                E. coli Portal
+              </button>
+              <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="yeastportal" data-group="portal">
                 Yeast Portal
               </button>
-              <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="scov2portal">
+              <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="scov2portal" data-group="portal">
                 SCoV2 Portal
               </button>
-              <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="singlecell">
+              <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="singlecell" data-group="sim">
                 Single-Cell
               </button>
-              <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="proteomics">
+              <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="proteomics" data-group="sim">
                 Proteomics
               </button>
-              <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="genomics">
+              <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="genomics" data-group="sim">
                 Genomics
               </button>
-              <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="labloop">
+              <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="labloop" data-group="sim">
                 Lab-in-Loop
               </button>
             </div>
@@ -1474,7 +1477,7 @@
   </script>
 <!-- REPO_JSONLD_END -->
 
-  <script src="js/data.js?v=20261218a"></script>
-  <script src="js/main.js?v=20261218a"></script>
+  <script src="js/data.js?v=20261218b"></script>
+  <script src="js/main.js?v=20261218b"></script>
 </body>
 </html>
