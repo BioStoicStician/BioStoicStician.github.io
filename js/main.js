@@ -371,7 +371,7 @@
       ),
       "",
       "## Selected Publications",
-      ...data.publications.map(
+      ...data.publications.filter((pub) => !pub.excludeFromProfileExports).map(
         (pub) =>
           `- **${pub.year}** — ${pub.authors}. *${pub.title}*. **${pub.venue}**.${
             pub.url ? ` DOI: ${pub.url}` : ""
@@ -520,7 +520,7 @@
           role: pt.role,
           description: pt.description
         })),
-        selectedPublications: data.publications.map((pub) => ({
+        selectedPublications: data.publications.filter((pub) => !pub.excludeFromProfileExports).map((pub) => ({
           title: pub.title,
           authors: pub.authors,
           venue: pub.venue,
@@ -822,7 +822,11 @@
                   : escapeHtml(pub.title)
               }
             </h3>
-            <p class="pub-authors">${highlightAuthor(pub.authors)}</p>
+            <p class="pub-authors">${highlightAuthor(pub.authors)}${
+              pub.contributionNote
+                ? `<br /><em>${escapeHtml(pub.contributionNote)}</em>`
+                : ""
+            }</p>
             <div class="pub-footer">
               <span class="pub-venue">${escapeHtml(pub.venue)}</span>
               <span class="pub-badge">${escapeHtml(pub.categoryLabel)}</span>
@@ -843,7 +847,7 @@
 
   function setupPublicationsUI() {
     const controlsEl = document.getElementById("pub-controls");
-    if (controlsEl && data.publications.length <= 3) {
+    if (controlsEl && data.publications.length <= 4) {
       controlsEl.hidden = true;
     }
 
