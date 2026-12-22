@@ -244,7 +244,7 @@ window.SITE_DATA = {
       title:
         "BG-AGT: Natural Language Driven Agentic Orchestration for End to End Bacterial Comparative Genomics",
       authors:
-        "Amlan Audri†, Sakib Abrar Hossain†, Khaled A. Aly, Md. Shaheenur Islam Sumon, Susu M. Zughaier, Mohan Babu, Muhammad E. H. Chowdhury",
+        "Amlan Audri†, Sakib Abrar Hossain†, Khaled A. Aly, Md. Shaheenur Islam Sumon, Maqsud Hossain, Susu M. Zughaier, Mohan Babu, Muhammad E. H. Chowdhury",
       contributionNote:
         "† Amlan Audri and Sakib Abrar Hossain contributed equally to this work.",
       venue: "Bioinformatics, Oxford University Press (Submitted)",
