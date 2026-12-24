@@ -305,7 +305,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=20261224p" />
+  <link rel="stylesheet" href="css/style.css?v=20261224q" />
   <script>
     // Always load in dark theme.
     document.documentElement.setAttribute("data-theme", "dark");
@@ -424,8 +424,26 @@
               <div class="sc-slides" id="sc-slides">
                 <article class="sc-slide is-active is-loaded" role="group" aria-roledescription="slide" aria-label="1 of 11">
                   <div class="sc-stage">
+                    <button class="sc-fig" type="button" data-full="assets/portal-ecoli-ess.jpg" aria-label="Enlarge figure: DAmP-based atlas of essentialome genetic interactions in Escherichia coli">
+                      <img src="assets/showcase/ecoli-ess.webp" width="1160" height="699" alt="DAmP-based atlas of essentialome genetic interactions in Escherichia coli" fetchpriority="high" decoding="async" />
+                    </button>
+                  </div>
+                  <div class="sc-body sc-body-wide">
+                    <div>
+                      <h2 class="sc-title"><em>E. coli</em> Essentialome Genetic Interaction Atlas</h2>
+                      <p class="sc-meta"><em>Nature Protocols</em> (Submitted), Nature Portfolio, 2027</p>
+                    </div>
+                    <ul class="sc-cards">
+                      <li><strong>23,502</strong> Concordant GIs</li>
+                      <li><strong>301</strong> Essential genes</li>
+                    </ul>
+                    <a class="sc-link" href="https://babulab-uofr.shinyapps.io/ecoliessportal/" target="_blank" rel="noopener noreferrer">Launch Portal<span class="sr-only">: E. coli Essentialome Genetic Interaction Atlas</span></a>
+                  </div>
+                </article>
+                <article class="sc-slide" role="group" aria-roledescription="slide" aria-label="2 of 11">
+                  <div class="sc-stage">
                     <button class="sc-fig" type="button" data-full="assets/portal-yeast-mito.jpg" aria-label="Enlarge figure: Yeast mitochondrial protein interaction landscape from AP-MS and CF-MS">
-                      <img src="assets/showcase/yeast-mito.webp" width="1067" height="760" alt="Yeast mitochondrial protein interaction landscape from AP-MS and CF-MS" fetchpriority="high" decoding="async" />
+                      <img src="assets/showcase/yeast-mito.webp" width="1067" height="760" alt="Yeast mitochondrial protein interaction landscape from AP-MS and CF-MS" loading="lazy" decoding="async" />
                     </button>
                   </div>
                   <div class="sc-body sc-body-wide">
@@ -444,7 +462,7 @@
                     </div>
                   </div>
                 </article>
-                <article class="sc-slide" role="group" aria-roledescription="slide" aria-label="2 of 11">
+                <article class="sc-slide" role="group" aria-roledescription="slide" aria-label="3 of 11">
                   <div class="sc-stage">
                     <button class="sc-fig" type="button" data-full="assets/portal-scov2-ppi.jpg" aria-label="Enlarge figure: Ancestral and variant SARS-CoV-2 to human protein interaction network landscape">
                       <img src="assets/showcase/scov2-ppi.webp" width="880" height="760" alt="Ancestral and variant SARS-CoV-2 to human protein interaction network landscape" loading="lazy" decoding="async" />
@@ -464,24 +482,6 @@
                       <a class="sc-link" href="https://doi.org/10.1038/s41467-025-60949-1" target="_blank" rel="noopener noreferrer">View Publication<span class="sr-only">: SARS-CoV-2 Human Interactome Portal</span></a>
                       <a class="sc-link" href="https://babulab-uofr.shinyapps.io/scov2db/" target="_blank" rel="noopener noreferrer">Launch Portal<span class="sr-only">: SARS-CoV-2 Human Interactome Portal</span></a>
                     </div>
-                  </div>
-                </article>
-                <article class="sc-slide" role="group" aria-roledescription="slide" aria-label="3 of 11">
-                  <div class="sc-stage">
-                    <button class="sc-fig" type="button" data-full="assets/portal-ecoli-ess.jpg" aria-label="Enlarge figure: DAmP-based atlas of essentialome genetic interactions in Escherichia coli">
-                      <img src="assets/showcase/ecoli-ess.webp" width="1160" height="699" alt="DAmP-based atlas of essentialome genetic interactions in Escherichia coli" loading="lazy" decoding="async" />
-                    </button>
-                  </div>
-                  <div class="sc-body sc-body-wide">
-                    <div>
-                      <h2 class="sc-title"><em>E. coli</em> Essentialome Genetic Interaction Atlas</h2>
-                      <p class="sc-meta"><em>Nature Protocols</em> (Submitted), Nature Portfolio, 2027</p>
-                    </div>
-                    <ul class="sc-cards">
-                      <li><strong>23,502</strong> Concordant GIs</li>
-                      <li><strong>301</strong> Essential genes</li>
-                    </ul>
-                    <a class="sc-link" href="https://babulab-uofr.shinyapps.io/ecoliessportal/" target="_blank" rel="noopener noreferrer">Launch Portal<span class="sr-only">: E. coli Essentialome Genetic Interaction Atlas</span></a>
                   </div>
                 </article>
                 <article class="sc-slide" data-credit="Figure 2, Audri, Hossain et al., arXiv:2612.38052" role="group" aria-roledescription="slide" aria-label="4 of 11">
@@ -637,9 +637,9 @@
           </div>
 
           <div class="sc-tabs" id="sc-tabs" role="group" aria-label="Choose a slide">
-            <button class="sc-tab" type="button" aria-pressed="true">Yeast Mito</button>
+            <button class="sc-tab" type="button" aria-pressed="true">E. coli</button>
+            <button class="sc-tab" type="button" aria-pressed="false">Yeast Mito</button>
             <button class="sc-tab" type="button" aria-pressed="false">SARS-CoV-2</button>
-            <button class="sc-tab" type="button" aria-pressed="false">E. coli</button>
             <button class="sc-tab" type="button" aria-pressed="false">BG-AGT</button>
             <button class="sc-tab" type="button" aria-pressed="false">Liver MRI</button>
             <button class="sc-tab" type="button" aria-pressed="false">Hist. XAI</button>
@@ -1671,8 +1671,8 @@
   </script>
 <!-- REPO_JSONLD_END -->
 
-  <script src="js/data.js?v=20261224p"></script>
-  <script src="js/main.js?v=20261224p"></script>
-  <script src="js/research-viz.js?v=20261224p" defer></script>
+  <script src="js/data.js?v=20261224q"></script>
+  <script src="js/main.js?v=20261224q"></script>
+  <script src="js/research-viz.js?v=20261224q" defer></script>
 </body>
 </html>
