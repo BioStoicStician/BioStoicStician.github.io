@@ -293,10 +293,7 @@
             data.aboutMe.frontiers.text,
             "",
             `### ${data.aboutMe.acknowledgements.heading}`,
-            data.aboutMe.acknowledgements.text,
-            "",
-            "### Personal Motto",
-            `*${data.aboutMe.motto}*`
+            data.aboutMe.acknowledgements.text
           ]
         : [])
     ];
@@ -376,8 +373,7 @@
                 fundingAcknowledgements: {
                   statement: data.aboutMe.acknowledgements.text,
                   supporters: data.aboutMe.acknowledgements.supporters
-                },
-                personalMotto: data.aboutMe.motto
+                }
               }
             }
           : {}),

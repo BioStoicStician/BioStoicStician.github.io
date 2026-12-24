@@ -171,6 +171,3 @@ My long-term goal is to work at the forefront of autonomous scientific discovery
 
 ### Funding Acknowledgements
 I am deeply grateful to the people of Canada, particularly the people of Saskatchewan, as well as the Canadian Institutes of Health Research (CIHR), Mitacs, and the ARSACS Foundation, whose support and investment in science have made my doctoral research possible. Through my research into neurodegenerative diseases and potential therapeutic opportunities, I aspire to give back to the society that has invested in my scientific journey.
-
-### Personal Motto
-*Science for humanity. Knowledge for all. Innovation for a better future.*

@@ -93,7 +93,6 @@ window.SITE_DATA = {
         { name: "ARSACS Foundation", url: "https://www.arsacs.com/" }
       ]
     },
-    motto: "Science for humanity. Knowledge for all. Innovation for a better future.",
     developingExperimentalSkills: [
       "Experimental Biology",
       "Cell-Based Drug Screening"
