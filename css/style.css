@@ -560,16 +560,8 @@ li:first-child > .intro-icon::after {
   background: #fff;
 }
 
-.sc-stage-gwas {
-  grid-template: minmax(0, 3fr) minmax(0, 5fr) / minmax(0, 1.25fr) minmax(0, 1fr);
-}
-
-.sc-stage-gwas .sc-fig:nth-child(2) {
-  grid-area: 1 / 2 / 3 / 3;
-}
-
 .sc-stage-raman {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.66fr);
 }
 
 .sc-fig {

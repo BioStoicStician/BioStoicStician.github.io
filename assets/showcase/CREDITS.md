@@ -10,5 +10,5 @@ Display copies are resized and converted to WebP; `-full` files are the full-res
 | `breast-gradcam` | Shahriar et al., *Int. J. Comput. Intell. Syst.* 2026, 19, 206, Figure 9, [10.1007/s44196-026-01273-4](https://doi.org/10.1007/s44196-026-01273-4) | CC BY-NC-ND 4.0 (shown whole and unmodified) |
 | `ich-3d` | Khan et al., *Diagnostics* 2023, 13(15), 2537, Figure 10, [10.3390/diagnostics13152537](https://doi.org/10.3390/diagnostics13152537) | CC BY 4.0 |
 | `bactspadprok` | Drawn from the workflow in the [BactSpadProk](https://github.com/BioStoicStician/BactSpadProk) README | MIT |
-| `gwas-*` | [GWAS_eXML](https://github.com/BioStoicStician/GWAS_eXML) | MIT |
-| `raman-*` | [RamanSpec-XAI](https://github.com/BioStoicStician/RamanSpec-XAI) | MIT |
+| `gwas-workflow` | Drawn from the workflow in the [GWAS_eXML](https://github.com/BioStoicStician/GWAS_eXML) README | MIT |
+| `raman-*` | Figures 3 and 5, [RamanSpec-XAI](https://github.com/BioStoicStician/RamanSpec-XAI) | MIT |
