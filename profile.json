@@ -145,7 +145,7 @@
   "researchContributions": [
     {
       "domain": "Mitochondrial Systems Biology & Interactome Portals",
-      "summary": "Contributed to mapping the global yeast mitochondrial connectivity landscape across AP-MS and CF-MS proteomics (13,716 mtPPIs and 556 conserved macromolecular complexes) and built the public Yeast Mitochondrial Connectivity Portal (yeastportaldb) for exploring assemblies and human disease-linked orthologs.",
+      "summary": "Contributed to mapping the global yeast mitochondrial connectivity landscape across AP-MS and CF-MS proteomics (~13,700 mtPPIs and over 550 conserved macromolecular complexes) and built the public Yeast Mitochondrial Connectivity Portal (yeastportaldb) for exploring assemblies and human disease-linked orthologs.",
       "dois": [
         "10.1038/s41467-026-72525-2"
       ],

@@ -56,7 +56,7 @@ My overarching goal is to bridge computational innovation and experimental biolo
 4. **Lab-in-the-Loop & Agentic AI Discovery**: Building lab-in-the-loop workflows and autonomous agentic AI frameworks for genomics and proteomics—iteratively coupling computational prediction with wet-lab experimental feedback alongside biomedical imaging, metabolomics, and biosignal models.
 
 ## Research Contributions & Key DOIs
-- **Mitochondrial Systems Biology & Interactome Portals**: Contributed to the global yeast mitochondrial connectivity map (13,716 mtPPIs, 556 complexes) and developed `yeastportaldb` (DOI: https://doi.org/10.1038/s41467-026-72525-2).
+- **Mitochondrial Systems Biology & Interactome Portals**: Contributed to the global yeast mitochondrial connectivity map (~13,700 mtPPIs, over 550 complexes) and developed `yeastportaldb` (DOI: https://doi.org/10.1038/s41467-026-72525-2).
 - **Virus–Host Proteomics & SARS-CoV-2 Interactomics**: Contributed to ancestral and variant SARS-CoV-2 human interactome mapping across organ-specific cells and bodily fluids and built `scov2db` (DOI: https://doi.org/10.1038/s41467-025-60949-1).
 - **Bacterial Comparative Genomics & Explainable Pangenome GWAS**: Built end-to-end prokaryotic assembly/annotation (`BactSpadProk`), Roary pangenome SHAP-ranked GWAS (`GWAS_eXML`), and longitudinal 1958–2021 *Vibrio cholerae* gene prevalence workflows (`cholera_year_wise_gene_analysis`).
 - **Explainable Raman Spectroscopy & Translational ML APIs**: Built cross-instrument ZhangFit/t-SNE/SHAP Raman workflows (`RamanSpec-XAI`) and the RamanNet Flask backend (`flask_api_RamanNet`, live demo at https://ramannet.netlify.app/).
