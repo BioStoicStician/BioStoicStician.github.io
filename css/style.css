@@ -2596,10 +2596,17 @@ html[data-theme="light"] .gh-l4 {
 
   .sc-cards {
     align-self: stretch;
+    grid-auto-columns: minmax(min-content, 1fr);
+    gap: 6px;
   }
 
   .sc-cards li {
-    padding: 8px 10px;
+    padding: 8px clamp(6px, 2.4vw, 10px);
+    font-size: clamp(0.68rem, 3.4vw, 0.76rem);
+  }
+
+  .sc-cards strong {
+    font-size: clamp(1rem, 5.2vw, 1.2rem);
   }
 
   .sc-title {
