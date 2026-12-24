@@ -245,6 +245,48 @@ html[data-theme="dark"] .icon-moon {
   display: none;
 }
 
+/* Back to top */
+.to-top {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface-solid);
+  color: var(--accent);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s, border-color 0.18s ease;
+}
+
+.to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s, border-color 0.18s ease;
+}
+
+.to-top:hover {
+  border-color: var(--accent);
+}
+
+.to-top svg {
+  width: 20px;
+  height: 20px;
+}
+
+.site-header:focus {
+  outline: none;
+}
+
 /* Spotlight Glass Card Base */
 .spotlight-card {
   position: relative;
@@ -2654,6 +2696,7 @@ html[data-theme="light"] .gh-l4 {
 }
 
 @media print {
+  .to-top,
   .site-header,
   .hero-canvas,
   .hero-ambient,

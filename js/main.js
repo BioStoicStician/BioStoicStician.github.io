@@ -1760,6 +1760,21 @@
     refreshFromGitHub();
   }
 
+  // Back to top: shown once the intro has scrolled away
+  function setupBackToTop() {
+    const button = document.getElementById("to-top");
+    const hero = document.querySelector(".hero");
+    if (!button || !hero || !("IntersectionObserver" in window)) return;
+    const header = document.getElementById("top");
+    new IntersectionObserver((entries) => {
+      button.classList.toggle("is-visible", !entries[entries.length - 1].isIntersecting);
+    }, { rootMargin: `-${header.offsetHeight}px 0px 0px 0px` }).observe(hero);
+    button.addEventListener("click", () => {
+      window.scrollTo({ top: 0 }); // smooth or instant, as set in the CSS
+      header.focus({ preventScroll: true });
+    });
+  }
+
   /* Initialize */
   renderProfile();
   renderResearchImpact();
@@ -1775,6 +1790,7 @@
   setupIntroTypewriter();
   setupHeroNetworkCanvas();
   setupShowcase();
+  setupBackToTop();
   setupGitHubHeatmap();
   setupRepositoryDashboard();
 })();
