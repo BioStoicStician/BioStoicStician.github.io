@@ -1237,7 +1237,7 @@
         const slide = fig.closest(".sc-slide");
         big.src = fig.dataset.full;
         big.alt = small.alt;
-        byId("sc-dialog-text").textContent = `${small.alt}. ${slide.querySelector(".sc-meta").firstElementChild.textContent}`;
+        byId("sc-dialog-text").textContent = `${small.alt}. ${slide.dataset.credit || slide.querySelector(".sc-meta").textContent}`;
         view.classList.remove("is-zoomed");
         dialog.showModal();
         document.body.style.overflow = "hidden";
