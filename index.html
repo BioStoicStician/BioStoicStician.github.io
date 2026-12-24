@@ -305,7 +305,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=20261224b" />
+  <link rel="stylesheet" href="css/style.css?v=20261224c" />
   <script>
     // Always load in dark theme.
     document.documentElement.setAttribute("data-theme", "dark");
@@ -422,7 +422,7 @@
         <aside class="hero-visual-stack" aria-label="Research showcase">
           <div class="showcase" id="showcase" role="region" aria-roledescription="carousel" aria-label="Research portals, publications and software">
               <div class="sc-slides" id="sc-slides">
-                <article class="sc-slide is-active is-loaded" data-category="portals" role="group" aria-roledescription="slide" aria-label="1 of 10">
+                <article class="sc-slide is-active is-loaded" role="group" aria-roledescription="slide" aria-label="1 of 10">
                   <div class="sc-stage">
                     <button class="sc-fig" type="button" data-full="assets/portal-yeast-mito.jpg" aria-label="Enlarge figure: Yeast mitochondrial protein interaction landscape from AP-MS and CF-MS">
                       <img src="assets/showcase/yeast-mito.webp" width="1067" height="760" alt="Yeast mitochondrial protein interaction landscape from AP-MS and CF-MS" fetchpriority="high" decoding="async" />
@@ -440,7 +440,7 @@
                     </p>
                   </div>
                 </article>
-                <article class="sc-slide" data-category="portals" role="group" aria-roledescription="slide" aria-label="2 of 10">
+                <article class="sc-slide" role="group" aria-roledescription="slide" aria-label="2 of 10">
                   <div class="sc-stage">
                     <button class="sc-fig" type="button" data-full="assets/portal-scov2-ppi.jpg" aria-label="Enlarge figure: Ancestral and variant SARS-CoV-2 to human protein interaction network landscape">
                       <img src="assets/showcase/scov2-ppi.webp" width="880" height="760" alt="Ancestral and variant SARS-CoV-2 to human protein interaction network landscape" loading="lazy" decoding="async" />
@@ -458,7 +458,7 @@
                     </p>
                   </div>
                 </article>
-                <article class="sc-slide" data-category="portals" role="group" aria-roledescription="slide" aria-label="3 of 10">
+                <article class="sc-slide" role="group" aria-roledescription="slide" aria-label="3 of 10">
                   <div class="sc-stage">
                     <button class="sc-fig" type="button" data-full="assets/portal-ecoli-ess.jpg" aria-label="Enlarge figure: DAmP-based atlas of essentialome genetic interactions in Escherichia coli">
                       <img src="assets/showcase/ecoli-ess.webp" width="1160" height="699" alt="DAmP-based atlas of essentialome genetic interactions in Escherichia coli" loading="lazy" decoding="async" />
@@ -474,24 +474,25 @@
                     </p>
                   </div>
                 </article>
-                <article class="sc-slide" data-category="publications" role="group" aria-roledescription="slide" aria-label="4 of 10">
-                  <div class="sc-stage sc-stage-dark">
-                    <button class="sc-fig" type="button" data-full="assets/showcase/bg-agt-full.webp" aria-label="Enlarge figure: BG-AGT conversation panel, where the agent reports antimicrobial resistance genes found in five uploaded assemblies">
-                      <img src="assets/showcase/bg-agt.webp" width="1160" height="575" alt="BG-AGT conversation panel, where the agent reports antimicrobial resistance genes found in five uploaded assemblies" loading="lazy" decoding="async" />
+                <article class="sc-slide" role="group" aria-roledescription="slide" aria-label="4 of 10">
+                  <div class="sc-stage">
+                    <button class="sc-fig" type="button" data-full="assets/showcase/bg-agt-full.webp" aria-label="Enlarge figure: BG-AGT system behavior: request lifecycle, per-tool execution cycle and data flow from sequencing files to phylogeny">
+                      <img src="assets/showcase/bg-agt.webp" width="1075" height="760" alt="BG-AGT system behavior: request lifecycle, per-tool execution cycle and data flow from sequencing files to phylogeny" loading="lazy" decoding="async" />
                     </button>
                   </div>
                   <div class="sc-body">
-                    <p class="sc-caption">The agent reporting resistance genes in five genomes. Fig. S11, CC BY 4.0</p>
+                    <p class="sc-caption">Request lifecycle, tool execution and data flow. Fig. 2 of the preprint</p>
                     <h2 class="sc-title">BG-AGT: Agentic Bacterial Comparative Genomics</h2>
                     <p class="sc-meta"><em>Bioinformatics</em>, 2027 <span class="sc-status is-submitted">Submitted</span></p>
                     <p class="sc-role">Equal-contribution first author</p>
                     <p class="sc-links">
-                    <a href="https://bg-agt.github.io/" target="_blank" rel="noopener noreferrer" class="is-primary">View Project<span class="sr-only">: BG-AGT: Agentic Bacterial Comparative Genomics</span></a>
+                    <a href="https://arxiv.org/abs/2612.38052v1" target="_blank" rel="noopener noreferrer" class="is-primary">View Preprint<span class="sr-only">: BG-AGT: Agentic Bacterial Comparative Genomics</span></a>
+                    <a href="https://bg-agt.github.io/" target="_blank" rel="noopener noreferrer">View Project<span class="sr-only">: BG-AGT: Agentic Bacterial Comparative Genomics</span></a>
                     <a href="https://doi.org/10.5281/zenodo.25518154" target="_blank" rel="noopener noreferrer">Supplementary Data<span class="sr-only">: BG-AGT: Agentic Bacterial Comparative Genomics</span></a>
                     </p>
                   </div>
                 </article>
-                <article class="sc-slide" data-category="publications" role="group" aria-roledescription="slide" aria-label="5 of 10">
+                <article class="sc-slide" role="group" aria-roledescription="slide" aria-label="5 of 10">
                   <div class="sc-stage">
                     <button class="sc-fig" type="button" data-full="assets/showcase/liver-mri-full.webp" aria-label="Enlarge figure: Predicted liver masks from nine networks beside the ground truth for three MRI slices">
                       <img src="assets/showcase/liver-mri.webp" width="1160" height="347" alt="Predicted liver masks from nine networks beside the ground truth for three MRI slices" loading="lazy" decoding="async" />
@@ -508,7 +509,7 @@
                     </p>
                   </div>
                 </article>
-                <article class="sc-slide" data-category="publications" role="group" aria-roledescription="slide" aria-label="6 of 10">
+                <article class="sc-slide" role="group" aria-roledescription="slide" aria-label="6 of 10">
                   <div class="sc-stage">
                     <button class="sc-fig" type="button" data-full="assets/showcase/breast-gradcam-full.png" aria-label="Enlarge figure: Breast cancer histopathology images above their Grad-CAM activation maps">
                       <img src="assets/showcase/breast-gradcam.webp" width="1160" height="576" alt="Breast cancer histopathology images above their Grad-CAM activation maps" loading="lazy" decoding="async" />
@@ -524,7 +525,7 @@
                     </p>
                   </div>
                 </article>
-                <article class="sc-slide" data-category="publications" role="group" aria-roledescription="slide" aria-label="7 of 10">
+                <article class="sc-slide" role="group" aria-roledescription="slide" aria-label="7 of 10">
                   <div class="sc-stage">
                     <button class="sc-fig" type="button" data-full="assets/showcase/ich-3d-full.webp" aria-label="Enlarge figure: Three-dimensional brain reconstructions with hemorrhage overlays from the ground truth and three models">
                       <img src="assets/showcase/ich-3d.webp" width="844" height="760" alt="Three-dimensional brain reconstructions with hemorrhage overlays from the ground truth and three models" loading="lazy" decoding="async" />
@@ -541,7 +542,7 @@
                     </p>
                   </div>
                 </article>
-                <article class="sc-slide" data-category="publications" role="group" aria-roledescription="slide" aria-label="8 of 10">
+                <article class="sc-slide" role="group" aria-roledescription="slide" aria-label="8 of 10">
                   <div class="sc-stage">
                     <button class="sc-fig" type="button" data-full="assets/showcase/nabnet-signals-full.webp" aria-label="Enlarge figure: Eight seconds of ECG, PPG and arterial blood pressure recorded together, from the open MIMIC-III Waveform Database">
                       <img src="assets/showcase/nabnet-signals.webp" width="1160" height="654" alt="Eight seconds of ECG, PPG and arterial blood pressure recorded together, from the open MIMIC-III Waveform Database" loading="lazy" decoding="async" />
@@ -557,7 +558,7 @@
                     </p>
                   </div>
                 </article>
-                <article class="sc-slide" data-category="software" role="group" aria-roledescription="slide" aria-label="9 of 10">
+                <article class="sc-slide" role="group" aria-roledescription="slide" aria-label="9 of 10">
                   <div class="sc-stage sc-stage-gwas">
                     <button class="sc-fig" type="button" data-full="assets/showcase/gwas-benchmark-full.webp" aria-label="Enlarge figure: Accuracy, precision, recall and F1 of six models predicting the phenotype">
                       <img src="assets/showcase/gwas-benchmark.webp" width="700" height="185" alt="Accuracy, precision, recall and F1 of six models predicting the phenotype" loading="lazy" decoding="async" />
@@ -579,7 +580,7 @@
                     </p>
                   </div>
                 </article>
-                <article class="sc-slide" data-category="software" role="group" aria-roledescription="slide" aria-label="10 of 10">
+                <article class="sc-slide" role="group" aria-roledescription="slide" aria-label="10 of 10">
                   <div class="sc-stage sc-stage-raman">
                     <button class="sc-fig" type="button" data-full="assets/showcase/raman-spectra-full.webp" aria-label="Enlarge figure: Raw and baseline-corrected Raman spectra from four spectrometers">
                       <img src="assets/showcase/raman-spectra.webp" width="558" height="560" alt="Raw and baseline-corrected Raman spectra from four spectrometers" loading="lazy" decoding="async" />
@@ -612,10 +613,17 @@
               </div>
           </div>
 
-          <div class="sc-tabs" id="sc-tabs" role="group" aria-label="Showcase categories">
-            <button type="button" data-category="portals" aria-pressed="true">Research Portals</button>
-            <button type="button" data-category="publications" aria-pressed="false">Selected Publications</button>
-            <button type="button" data-category="software" aria-pressed="false">Software &amp; Workflows</button>
+          <div class="sc-tabs" id="sc-tabs" role="group" aria-label="Choose a slide">
+            <button class="sc-tab" type="button" aria-pressed="true">Yeast Mito</button>
+            <button class="sc-tab" type="button" aria-pressed="false">SARS-CoV-2</button>
+            <button class="sc-tab" type="button" aria-pressed="false">E. coli</button>
+            <button class="sc-tab" type="button" aria-pressed="false">BG-AGT</button>
+            <button class="sc-tab" type="button" aria-pressed="false">Liver MRI</button>
+            <button class="sc-tab" type="button" aria-pressed="false">Breast XAI</button>
+            <button class="sc-tab" type="button" aria-pressed="false">Brain CT</button>
+            <button class="sc-tab" type="button" aria-pressed="false">NABNet</button>
+            <button class="sc-tab" type="button" aria-pressed="false">GWAS_eXML</button>
+            <button class="sc-tab" type="button" aria-pressed="false">Raman XAI</button>
           </div>
         </aside>
       </div>
@@ -1639,8 +1647,8 @@
   </script>
 <!-- REPO_JSONLD_END -->
 
-  <script src="js/data.js?v=20261222c"></script>
-  <script src="js/main.js?v=20261224b"></script>
-  <script src="js/research-viz.js?v=20261224b" defer></script>
+  <script src="js/data.js?v=20261224c"></script>
+  <script src="js/main.js?v=20261224c"></script>
+  <script src="js/research-viz.js?v=20261224c" defer></script>
 </body>
 </html>

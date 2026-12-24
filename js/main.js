@@ -712,6 +712,12 @@
                   ? `<a class="pub-portal-link" href="${escapeHtml(pub.portalUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(pub.portalLabel || "Web Portal")} ↗</a>`
                   : ""
               }
+              ${(pub.links || [])
+                .map(
+                  (link) =>
+                    `<a class="pub-portal-link" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)} ↗</a>`
+                )
+                .join("")}
               ${(pub.tags || [])
                 .map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`)
                 .join("")}
@@ -1137,7 +1143,7 @@
   }
 
   /* ------------------------------------------------------------------
-     5. Research showcase: ten slides, three categories
+     5. Research showcase: ten slides, one button each
      ------------------------------------------------------------------ */
   function setupShowcase() {
     const root = document.getElementById("showcase");
@@ -1175,7 +1181,7 @@
       slides.forEach((slide, i) => slide.classList.toggle("is-active", i === current));
       byId("sc-slides").setAttribute("aria-live", announce ? "polite" : "off");
       byId("sc-count").textContent = `${current + 1} / ${slides.length}`;
-      tabs.forEach((tab) => tab.setAttribute("aria-pressed", String(tab.dataset.category === slides[current].dataset.category)));
+      tabs.forEach((tab, i) => tab.setAttribute("aria-pressed", String(i === current)));
       clock.currentTime = 0;
       sync();
     }
@@ -1186,9 +1192,7 @@
       stopped = !stopped;
       sync();
     });
-    tabs.forEach((tab) =>
-      tab.addEventListener("click", () => show(slides.findIndex((s) => s.dataset.category === tab.dataset.category), true))
-    );
+    tabs.forEach((tab, i) => tab.addEventListener("click", () => show(i, true)));
     root.addEventListener("keydown", (e) => {
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
       e.preventDefault();

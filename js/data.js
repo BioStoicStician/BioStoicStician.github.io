@@ -252,9 +252,13 @@ window.SITE_DATA = {
       category: "systems-biology",
       categoryLabel: "Systems Biology & Omics",
       featured: true,
-      url: "https://doi.org/10.5281/zenodo.25518154",
+      url: "https://arxiv.org/abs/2612.38052v1",
       portalUrl: "https://bg-agt.github.io/",
       portalLabel: "Project Website (BG-AGT)",
+      links: [
+        { label: "Preprint (arXiv:2612.38052)", url: "https://arxiv.org/abs/2612.38052v1" },
+        { label: "Supplementary Data (Zenodo)", url: "https://doi.org/10.5281/zenodo.25518154" }
+      ],
       excludeFromProfileExports: true,
       tags: ["Agentic AI", "Bacterial Genomics", "Comparative Genomics"]
     },
