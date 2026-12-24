@@ -21,14 +21,15 @@ You are welcome to fork or reuse this site as a template for your own academic o
    - Rename your repository to `<your-username>.github.io` if you want it served at `https://<your-username>.github.io/`.
 
 2. **Replace the profile content**
-   - **`js/data.js`** — Update your name, bio, research domains, publications, portals, experience, education, and profile links.
+   - **`js/data.js`** — Update your name, bio, publications, portals, experience, education, and profile links.
    - **`data/repositories.json`** — Replace the curated repositories with your own, then run:
      ```bash
      python3 tools/sync_repositories.py
      ```
      to refresh the inline data, JSON-LD metadata, and `<noscript>` fallback in `index.html`.
-   - **`index.html`** — Update the page `<title>`, meta tags, Schema.org JSON-LD, hero figures, and remove or replace the Google Analytics (`G-...`) and `google-site-verification` tags.
+   - **`index.html`** — Update the page `<title>`, meta tags, Schema.org JSON-LD, introduction, Research & Interests text, hero figures, and remove or replace the Google Analytics (`G-...`) and `google-site-verification` tags.
    - **`llms.txt` & `profile.json`** — Update the AI-agent readable profile files to match your own information.
+   - **`js/research-viz.js`** — The six Research & Interests illustrations. Image and structure credits are in `assets/research/CREDITS.md`.
    - **`assets/`** — Swap in your own favicon, Open Graph card (`og-card.png`), and portal/study figures.
 
 3. **Preview locally**

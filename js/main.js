@@ -23,64 +23,6 @@
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.8 18.4A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.6L14 9.5V3"/><path d="M8.5 14h7"/></svg>'
   };
 
-  /* Bespoke animated scientific SVG glyphs for the 4 Research Domain cards */
-  const AREA_GLYPHS = [
-    // 01: Neurodegenerative & Mitochondrial Proteomics Interactome
-    `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <circle cx="24" cy="24" r="18" stroke="var(--accent)" stroke-opacity="0.28" stroke-width="1.2" class="svg-dash"/>
-      <g class="svg-spin-slow">
-        <line x1="24" y1="24" x2="36" y2="14" stroke="var(--accent)" stroke-width="1.3" stroke-opacity="0.7"/>
-        <line x1="24" y1="24" x2="11" y2="17" stroke="var(--accent-2)" stroke-width="1.3" stroke-opacity="0.7"/>
-        <line x1="24" y1="24" x2="35" y2="35" stroke="var(--accent-3)" stroke-width="1.3" stroke-opacity="0.7"/>
-        <line x1="24" y1="24" x2="13" y2="34" stroke="var(--accent)" stroke-width="1.3" stroke-opacity="0.7"/>
-        <circle cx="36" cy="14" r="3" fill="var(--accent)"/>
-        <circle cx="11" cy="17" r="2.7" fill="var(--accent-2)"/>
-        <circle cx="35" cy="35" r="2.8" fill="var(--accent-3)"/>
-        <circle cx="13" cy="34" r="2.5" fill="var(--accent)"/>
-      </g>
-      <circle cx="24" cy="24" r="5" fill="var(--accent)" class="svg-pulse"/>
-    </svg>`,
-    // 02: Structural Bioinformatics & Single-Cell / Spatial Multi-Omics
-    `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <g class="svg-float">
-        <circle cx="15" cy="17" r="3.2" fill="var(--accent)" class="svg-pulse"/>
-        <circle cx="21" cy="14" r="2.2" fill="var(--accent)" fill-opacity="0.8"/>
-        <circle cx="13" cy="23" r="2.1" fill="var(--accent)" fill-opacity="0.75"/>
-        <circle cx="33" cy="16" r="3" fill="var(--accent-2)" class="svg-pulse-delay"/>
-        <circle cx="37" cy="22" r="2.2" fill="var(--accent-2)" fill-opacity="0.8"/>
-        <circle cx="29" cy="21" r="1.9" fill="var(--accent-2)" fill-opacity="0.75"/>
-        <circle cx="23" cy="33" r="3.2" fill="var(--accent-3)" class="svg-pulse"/>
-        <circle cx="29" cy="35" r="2.2" fill="var(--accent-3)" fill-opacity="0.8"/>
-        <circle cx="18" cy="36" r="2" fill="var(--accent-3)" fill-opacity="0.75"/>
-      </g>
-      <path d="M15 17 Q24 22 33 16" stroke="var(--text-muted)" stroke-opacity="0.45" stroke-width="1.1" class="svg-dash"/>
-      <path d="M15 17 Q18 26 23 33" stroke="var(--text-muted)" stroke-opacity="0.45" stroke-width="1.1" class="svg-dash"/>
-    </svg>`,
-    // 03: AI & Knowledge Graph Therapeutics (Molecular Ring + KG)
-    `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <polygon points="24,10 35,16.5 35,29.5 24,36 13,29.5 13,16.5" stroke="var(--accent-2)" stroke-width="1.5" fill="var(--accent-2-soft)" class="svg-float"/>
-      <polygon points="24,15 30.8,19 30.8,27 24,31 17.2,27 17.2,19" stroke="var(--accent)" stroke-width="1.1" stroke-opacity="0.8" class="svg-dash"/>
-      <circle cx="24" cy="10" r="2.6" fill="var(--accent)" class="svg-pulse"/>
-      <circle cx="35" cy="29.5" r="2.6" fill="var(--accent-3)" class="svg-pulse-delay"/>
-      <circle cx="13" cy="29.5" r="2.6" fill="var(--accent-2)" class="svg-pulse"/>
-      <circle cx="24" cy="23" r="2.4" fill="var(--accent)"/>
-    </svg>`,
-    // 04: Agentic AI & Lab-in-the-Loop Discovery (Closed-Loop Orbit)
-    `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <g class="svg-spin-slow">
-        <path d="M24 7 A17 17 0 0 1 41 24" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
-        <path d="M24 41 A17 17 0 0 1 7 24" stroke="var(--accent-2)" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="41" cy="24" r="2.8" fill="var(--accent)"/>
-        <circle cx="7" cy="24" r="2.8" fill="var(--accent-2)"/>
-      </g>
-      <g class="svg-spin-reverse">
-        <circle cx="24" cy="24" r="10" stroke="var(--accent-3)" stroke-width="1.3" stroke-opacity="0.75" class="svg-dash"/>
-        <circle cx="24" cy="14" r="2.3" fill="var(--accent-3)"/>
-      </g>
-      <circle cx="24" cy="24" r="3.6" fill="var(--accent)" class="svg-pulse"/>
-    </svg>`
-  ];
-
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
@@ -99,32 +41,12 @@
   }
 
   /* ------------------------------------------------------------------
-     1. Populate Profile, Marquee, About, Research Domain, Portals, etc.
+     1. Populate Profile, Portals, Experience, etc.
      ------------------------------------------------------------------ */
   function renderProfile() {
-    const p = data.profile;
-    const statusEl = document.getElementById("hero-status");
-    const nameEl = document.getElementById("hero-name");
-    const taglineEl = document.getElementById("hero-tagline");
     const footerYearEl = document.getElementById("footer-year");
 
-    if (statusEl) statusEl.textContent = p.statusBadge;
-    if (nameEl) nameEl.textContent = p.name;
-    if (taglineEl) taglineEl.textContent = p.tagline;
     if (footerYearEl) footerYearEl.textContent = String(new Date().getFullYear());
-
-    const heroLinksEl = document.getElementById("hero-links");
-    if (heroLinksEl) {
-      heroLinksEl.innerHTML = data.links
-        .map(
-          (item) => `
-          <a class="profile-pill" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
-            ${ICONS[item.icon] || ""}
-            <span>${escapeHtml(item.label)}</span>
-          </a>`
-        )
-        .join("");
-    }
 
     const contactLinksEl = document.getElementById("contact-links");
     if (contactLinksEl) {
@@ -141,30 +63,6 @@
             <span aria-hidden="true">↗</span>
           </a>`
         )
-        .join("");
-    }
-  }
-
-  function renderMarquee() {
-    const track = document.getElementById("marquee-track");
-    if (!track || !Array.isArray(data.keywords)) return;
-    const items = data.keywords
-      .map((kw) => `<span class="marquee-item">${escapeHtml(kw)}</span>`)
-      .join("");
-    // Duplicate track for seamless infinite marquee loop
-    track.innerHTML = items + items;
-  }
-
-  function renderAbout() {
-    const aboutEl = document.getElementById("about-prose");
-    if (aboutEl) {
-      aboutEl.innerHTML = data.about.map((para) => `<p>${para}</p>`).join("");
-    }
-
-    const kwEl = document.getElementById("keyword-cloud");
-    if (kwEl) {
-      kwEl.innerHTML = data.keywords
-        .map((kw) => `<li class="keyword-chip">${escapeHtml(kw)}</li>`)
         .join("");
     }
   }
@@ -243,27 +141,6 @@
     if (footEl && impact.methodologicalNote) {
       footEl.textContent = impact.methodologicalNote;
     }
-  }
-
-  function renderPillars() {
-    const grid = document.getElementById("pillars-grid");
-    if (!grid) return;
-
-    grid.innerHTML = data.researchPillars
-      .map(
-        (pillar, idx) => `
-        <article class="pillar-card spotlight-card" data-reveal style="--reveal-delay: ${idx * 75}ms">
-          <div class="pillar-top">
-            <div class="bio-glyph">${AREA_GLYPHS[idx % AREA_GLYPHS.length]}</div>
-          </div>
-          <h3 class="pillar-title">${escapeHtml(pillar.title)}</h3>
-          <p class="pillar-desc">${escapeHtml(pillar.description)}</p>
-          <div class="tag-row">
-            ${pillar.tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
-          </div>
-        </article>`
-      )
-      .join("");
   }
 
   function stripTags(html) {
@@ -979,6 +856,136 @@
   }
 
   /* ------------------------------------------------------------------
+     Introduction: one-time typewriter reveal
+     The text stays laid out in full the whole time. Each text node is split
+     into a visible part and a transparent remainder, so nothing reflows.
+     ------------------------------------------------------------------ */
+  function setupIntroTypewriter() {
+    const root = document.documentElement;
+    const box = document.getElementById("intro-text");
+    const icons = document.getElementById("intro-icons");
+    if (!box || !icons || REDUCED_MOTION) {
+      root.classList.remove("intro-pending");
+      return;
+    }
+
+    const TOTAL_MS = 11000;
+    const paras = Array.from(box.querySelectorAll("p"));
+    const parts = [];
+    const steps = []; // one entry per character: { part, count, pause }
+    paras.forEach((para, pi) => {
+      const walker = document.createTreeWalker(para, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach((node) => {
+        const part = { node, full: node.data, rest: document.createElement("span"), link: node.parentElement.closest("a") };
+        part.rest.className = "intro-rest";
+        parts.push(part);
+        for (let i = 1; i <= part.full.length; i++) {
+          const ch = part.full[i - 1];
+          steps.push({ part, count: i, pause: ch === "." ? 300 : ch === "," ? 130 : 0 });
+        }
+      });
+      if (pi < paras.length - 1) steps[steps.length - 1].pause = 520;
+    });
+
+    const pauses = steps.reduce((sum, s) => sum + s.pause, 0);
+    const perChar = (TOTAL_MS - pauses) / steps.length;
+    let clock = 0;
+    steps.forEach((s) => {
+      clock += perChar;
+      s.at = clock;
+      clock += s.pause;
+    });
+
+    parts.forEach((p) => {
+      p.node.data = "";
+      p.rest.textContent = p.full;
+      p.node.after(p.rest);
+      if (p.link) p.link.classList.add("is-untyped");
+    });
+    const cursor = document.createElement("span");
+    cursor.className = "intro-cursor";
+    cursor.setAttribute("aria-hidden", "true");
+    box.appendChild(cursor);
+    box.classList.add("is-typing");
+    icons.classList.add("is-waiting");
+    root.classList.remove("intro-pending");
+
+    let shown = 0;
+    let elapsed = 0;
+    let last = null;
+    let done = false;
+    const range = document.createRange();
+
+    function placeCursor() {
+      const s = steps[Math.max(0, shown - 1)];
+      const end = shown ? s.count : 0;
+      if (end) {
+        range.setStart(s.part.node, end - 1);
+        range.setEnd(s.part.node, end);
+      } else {
+        range.setStart(s.part.rest.firstChild, 0);
+        range.setEnd(s.part.rest.firstChild, 1);
+      }
+      const rects = range.getClientRects();
+      const r = rects[rects.length - 1];
+      if (!r) return;
+      const b = box.getBoundingClientRect();
+      cursor.style.height = `${r.height}px`;
+      cursor.style.transform = `translate(${(end ? r.right : r.left) - b.left + 1}px, ${r.top - b.top}px)`;
+    }
+
+    function finish() {
+      if (done) return;
+      done = true;
+      parts.forEach((p) => {
+        p.node.data = p.full;
+        p.rest.remove();
+        if (p.link) p.link.classList.remove("is-untyped");
+      });
+      cursor.remove();
+      box.classList.remove("is-typing");
+      icons.classList.remove("is-waiting");
+    }
+
+    function frame(ts) {
+      if (done) return;
+      // A gap of a second or more means the tab was in the background: resume where it left off.
+      if (last !== null) elapsed += ts - last < 1000 ? ts - last : 16;
+      last = ts;
+      const from = shown;
+      while (shown < steps.length && steps[shown].at <= elapsed) shown++;
+      if (shown !== from) {
+        const touched = new Set(steps.slice(from, shown).map((s) => s.part));
+        touched.forEach((p) => {
+          const lastStep = steps.slice(from, shown).filter((s) => s.part === p).pop();
+          p.node.data = p.full.slice(0, lastStep.count);
+          p.rest.textContent = p.full.slice(lastStep.count);
+          if (p.link) p.link.classList.remove("is-untyped");
+        });
+        cursor.classList.toggle("is-paused", steps[shown - 1].pause > 0);
+      }
+      placeCursor();
+      if (shown === steps.length) {
+        finish();
+        return;
+      }
+      window.requestAnimationFrame(frame);
+    }
+
+    box.addEventListener("click", finish);
+    box.addEventListener("focusin", finish);
+    icons.addEventListener("focusin", finish);
+    window.addEventListener("beforeprint", finish);
+
+    // Start once the web fonts are in, so the font swap cannot move text mid-animation.
+    const start = () => window.requestAnimationFrame(frame);
+    const fonts = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
+    Promise.race([fonts, new Promise((resolve) => setTimeout(resolve, 1200))]).then(start);
+  }
+
+  /* ------------------------------------------------------------------
      4. Ambient Hero PPI Network Canvas with Flowing Signal Pulses
      ------------------------------------------------------------------ */
   function setupHeroNetworkCanvas() {
@@ -994,13 +1001,13 @@
     let rafId = null;
 
     function createNodes() {
-      const count = Math.min(54, Math.max(26, Math.floor((width * height) / 20000)));
+      const count = Math.min(40, Math.max(18, Math.floor((width * height) / 26000)));
       const palette = ["#2dd4bf", "#38bdf8", "#a78bfa"];
       nodes = Array.from({ length: count }, (_, i) => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.34,
-        vy: (Math.random() - 0.5) * 0.34,
+        vx: (Math.random() - 0.5) * 0.14,
+        vy: (Math.random() - 0.5) * 0.14,
         r: i % 7 === 0 ? 3.4 : 2.0,
         hub: i % 7 === 0,
         color: palette[i % palette.length],
@@ -1032,7 +1039,18 @@
       });
     }
 
+    let onScreen = true;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        onScreen = entries[entries.length - 1].isIntersecting;
+      }).observe(canvas);
+    }
+
     function drawFrame(ts) {
+      if (!onScreen && !REDUCED_MOTION) {
+        rafId = window.requestAnimationFrame(drawFrame);
+        return;
+      }
       const t = (ts || 0) * 0.001;
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
       const edgeRgb = isDark ? [45, 212, 191] : [13, 148, 136];
@@ -1053,8 +1071,8 @@
           const pdy = pointer.y - a.y;
           const pdist = Math.hypot(pdx, pdy);
           if (pdist > 25 && pdist < 160) {
-            a.x += (pdx / pdist) * 0.14;
-            a.y += (pdy / pdist) * 0.14;
+            a.x += (pdx / pdist) * 0.05;
+            a.y += (pdy / pdist) * 0.05;
           }
         }
 
@@ -1074,7 +1092,7 @@
 
             // Traveling signal packet along hub connections
             if (!REDUCED_MOTION && (a.hub || b.hub) && dist > 55) {
-              const p = (t * 0.45 + (i + j) * 0.17) % 1;
+              const p = (t * 0.16 + (i + j) * 0.17) % 1;
               const px = a.x + dx * p;
               const py = a.y + dy * p;
               ctx.fillStyle = isDark
@@ -1090,7 +1108,7 @@
 
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
-        const pulse = n.hub ? 1 + Math.sin(t * 2.4 + n.phase) * 0.25 : 1;
+        const pulse = n.hub ? 1 + Math.sin(t * 1.1 + n.phase) * 0.12 : 1;
         ctx.globalAlpha = isDark ? (n.hub ? 0.8 : 0.45) : n.hub ? 0.6 : 0.32;
         ctx.fillStyle = n.color;
         ctx.beginPath();
@@ -2190,10 +2208,7 @@
 
   /* Initialize */
   renderProfile();
-  renderMarquee();
-  renderAbout();
   renderResearchImpact();
-  renderPillars();
   renderPortals();
   renderExperience();
   renderEducation();
@@ -2203,6 +2218,7 @@
   setupScrollProgress();
   setupRevealObserver();
   setupNavigationAndTheme();
+  setupIntroTypewriter();
   setupHeroNetworkCanvas();
   setupBioVisualizer();
   setupGitHubHeatmap();
