@@ -638,6 +638,13 @@ li:first-child > .intro-icon::after {
   transition: background-color 0.16s ease;
 }
 
+.sc-actions {
+  display: grid;
+  flex-shrink: 0;
+  gap: 8px;
+  text-align: center;
+}
+
 .sc-link:hover {
   background: #1d4ed8;
   color: #fff;
@@ -2472,8 +2479,13 @@ html[data-theme="light"] .gh-l4 {
     font-size: 1.16rem;
   }
 
-  .sc-link {
+  .sc-body > .sc-link,
+  .sc-actions {
     margin-top: auto;
+  }
+
+  .sc-actions {
+    grid-auto-flow: column;
   }
 
   .sc-tabs {
