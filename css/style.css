@@ -764,7 +764,7 @@ li:first-child > .intro-icon::after {
   gap: 6px;
 }
 
-/* Eleven buttons: rows of four, four and three */
+/* Eleven buttons: three wider portal buttons, then two rows of four */
 .sc-tab {
   grid-column: span 3;
   padding: 7px 4px;
@@ -780,7 +780,7 @@ li:first-child > .intro-icon::after {
   transition: border-color 0.18s ease, color 0.18s ease;
 }
 
-.sc-tab:nth-child(n + 9) {
+.sc-tab:nth-child(-n + 3) {
   grid-column: span 4;
 }
 
@@ -2546,17 +2546,17 @@ html[data-theme="light"] .gh-l4 {
     flex-wrap: wrap;
   }
 
+  /* Three portal buttons in one row, the rest in pairs */
   .sc-tabs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
-  .sc-tab:nth-child(n) {
-    grid-column: auto;
+  .sc-tab {
     padding-block: 9px;
   }
 
-  .sc-tab:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
+  .sc-tab:nth-child(-n + 3) {
+    grid-column: span 2;
   }
 
   .github-stats,
