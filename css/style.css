@@ -1348,6 +1348,9 @@ li:first-child > .intro-icon::after {
 
 .ri-desc {
   margin: 0;
+  text-align: justify;
+  hyphens: manual;
+  -webkit-hyphens: manual;
   font-size: 0.95rem;
   line-height: 1.65;
   color: var(--text-secondary);
