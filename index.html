@@ -302,10 +302,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=20261224a" />
+  <link rel="stylesheet" href="css/style.css?v=20261224b" />
   <script>
     // Always load in dark theme.
     document.documentElement.setAttribute("data-theme", "dark");
@@ -315,7 +315,7 @@
       setTimeout(function () { document.documentElement.classList.remove("intro-pending"); }, 5000);
     }
   </script>
-  <noscript><style>[data-reveal] { opacity: 1; transform: none; } .ri-viz:not([data-viz="structure"]) { display: none; }</style></noscript>
+  <noscript><style>[data-reveal] { opacity: 1; transform: none; } .ri-viz:not([data-viz="structure"]), .sc-controls, .sc-tabs { display: none; } .sc-slides { display: flex; overflow-x: auto; } .sc-slide { flex: 0 0 100%; opacity: 1; visibility: visible; } .sc-stage img { display: block; }</style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -419,64 +419,203 @@
           </ul>
         </div>
 
-        <aside class="hero-visual-stack" aria-label="Interactive multi-omics visualizer">
-          <!-- Interactive Multi-Modality Scientific Visualizer -->
-          <div class="viz-card spotlight-card">
-            <div class="viz-header">
-              <div class="viz-title-wrap">
-                <span class="live-indicator" aria-hidden="true"></span>
-                <span class="viz-label" id="viz-caption">E. coli Essentialome GI Atlas</span>
+        <aside class="hero-visual-stack" aria-label="Research showcase">
+          <div class="showcase" id="showcase" role="region" aria-roledescription="carousel" aria-label="Research portals, publications and software">
+              <div class="sc-slides" id="sc-slides">
+                <article class="sc-slide is-active is-loaded" data-category="portals" role="group" aria-roledescription="slide" aria-label="1 of 10">
+                  <div class="sc-stage">
+                    <button class="sc-fig" type="button" data-full="assets/portal-yeast-mito.jpg" aria-label="Enlarge figure: Yeast mitochondrial protein interaction landscape from AP-MS and CF-MS">
+                      <img src="assets/showcase/yeast-mito.webp" width="1067" height="760" alt="Yeast mitochondrial protein interaction landscape from AP-MS and CF-MS" fetchpriority="high" decoding="async" />
+                    </button>
+                  </div>
+                  <div class="sc-body">
+                    <p class="sc-caption">13,716 mitochondrial protein interactions and 556 complexes</p>
+                    <h2 class="sc-title">Yeast Mitochondrial Connectivity Portal</h2>
+                    <p class="sc-meta"><em>Nature Communications</em>, 2026 <span class="sc-status">Published</span></p>
+                    <p class="sc-role">Lead developer of the R Shiny portal, co-author</p>
+                    <p class="sc-links">
+                    <a href="https://babulab-uofr.shinyapps.io/yeastportaldb/" target="_blank" rel="noopener noreferrer" class="is-primary">Launch Portal<span class="sr-only">: Yeast Mitochondrial Connectivity Portal</span></a>
+                    <a href="https://doi.org/10.1038/s41467-026-72525-2" target="_blank" rel="noopener noreferrer">View Paper<span class="sr-only">: Yeast Mitochondrial Connectivity Portal</span></a>
+                    <a href="https://github.com/BioStoicStician/Yeast_Mitochondrial_Connectivity_Portal" target="_blank" rel="noopener noreferrer">GitHub Repository<span class="sr-only">: Yeast Mitochondrial Connectivity Portal</span></a>
+                    </p>
+                  </div>
+                </article>
+                <article class="sc-slide" data-category="portals" role="group" aria-roledescription="slide" aria-label="2 of 10">
+                  <div class="sc-stage">
+                    <button class="sc-fig" type="button" data-full="assets/portal-scov2-ppi.jpg" aria-label="Enlarge figure: Ancestral and variant SARS-CoV-2 to human protein interaction network landscape">
+                      <img src="assets/showcase/scov2-ppi.webp" width="880" height="760" alt="Ancestral and variant SARS-CoV-2 to human protein interaction network landscape" loading="lazy" decoding="async" />
+                    </button>
+                  </div>
+                  <div class="sc-body">
+                    <p class="sc-caption">6,097 virus–host protein interactions, ancestral and variant strains</p>
+                    <h2 class="sc-title">SARS-CoV-2 Human Interactome Portal</h2>
+                    <p class="sc-meta"><em>Nature Communications</em>, 2025 <span class="sc-status">Published</span></p>
+                    <p class="sc-role">Lead developer of the R Shiny portal, co-author</p>
+                    <p class="sc-links">
+                    <a href="https://babulab-uofr.shinyapps.io/scov2db/" target="_blank" rel="noopener noreferrer" class="is-primary">Launch Portal<span class="sr-only">: SARS-CoV-2 Human Interactome Portal</span></a>
+                    <a href="https://doi.org/10.1038/s41467-025-60949-1" target="_blank" rel="noopener noreferrer">View Paper<span class="sr-only">: SARS-CoV-2 Human Interactome Portal</span></a>
+                    <a href="https://github.com/BioStoicStician/SARS-CoV-2_Human_Interactome_Portal" target="_blank" rel="noopener noreferrer">GitHub Repository<span class="sr-only">: SARS-CoV-2 Human Interactome Portal</span></a>
+                    </p>
+                  </div>
+                </article>
+                <article class="sc-slide" data-category="portals" role="group" aria-roledescription="slide" aria-label="3 of 10">
+                  <div class="sc-stage">
+                    <button class="sc-fig" type="button" data-full="assets/portal-ecoli-ess.jpg" aria-label="Enlarge figure: DAmP-based atlas of essentialome genetic interactions in Escherichia coli">
+                      <img src="assets/showcase/ecoli-ess.webp" width="1160" height="699" alt="DAmP-based atlas of essentialome genetic interactions in Escherichia coli" loading="lazy" decoding="async" />
+                    </button>
+                  </div>
+                  <div class="sc-body">
+                    <p class="sc-caption">23,502 concordant genetic interactions across 301 essential genes</p>
+                    <h2 class="sc-title"><em>E. coli</em> Essentialome Genetic Interaction Atlas</h2>
+                    <p class="sc-meta"><em>Nature Protocols</em>, 2027 <span class="sc-status is-submitted">Submitted</span></p>
+                    <p class="sc-role">Lead developer of the R Shiny portal, co-author</p>
+                    <p class="sc-links">
+                    <a href="https://babulab-uofr.shinyapps.io/ecoliessportal/" target="_blank" rel="noopener noreferrer" class="is-primary">Launch Portal<span class="sr-only">: E. coli Essentialome Genetic Interaction Atlas</span></a>
+                    </p>
+                  </div>
+                </article>
+                <article class="sc-slide" data-category="publications" role="group" aria-roledescription="slide" aria-label="4 of 10">
+                  <div class="sc-stage sc-stage-dark">
+                    <button class="sc-fig" type="button" data-full="assets/showcase/bg-agt-full.webp" aria-label="Enlarge figure: BG-AGT conversation panel, where the agent reports antimicrobial resistance genes found in five uploaded assemblies">
+                      <img src="assets/showcase/bg-agt.webp" width="1160" height="575" alt="BG-AGT conversation panel, where the agent reports antimicrobial resistance genes found in five uploaded assemblies" loading="lazy" decoding="async" />
+                    </button>
+                  </div>
+                  <div class="sc-body">
+                    <p class="sc-caption">The agent reporting resistance genes in five genomes. Fig. S11, CC BY 4.0</p>
+                    <h2 class="sc-title">BG-AGT: Agentic Bacterial Comparative Genomics</h2>
+                    <p class="sc-meta"><em>Bioinformatics</em>, 2027 <span class="sc-status is-submitted">Submitted</span></p>
+                    <p class="sc-role">Equal-contribution first author</p>
+                    <p class="sc-links">
+                    <a href="https://bg-agt.github.io/" target="_blank" rel="noopener noreferrer" class="is-primary">View Project<span class="sr-only">: BG-AGT: Agentic Bacterial Comparative Genomics</span></a>
+                    <a href="https://doi.org/10.5281/zenodo.25518154" target="_blank" rel="noopener noreferrer">Supplementary Data<span class="sr-only">: BG-AGT: Agentic Bacterial Comparative Genomics</span></a>
+                    </p>
+                  </div>
+                </article>
+                <article class="sc-slide" data-category="publications" role="group" aria-roledescription="slide" aria-label="5 of 10">
+                  <div class="sc-stage">
+                    <button class="sc-fig" type="button" data-full="assets/showcase/liver-mri-full.webp" aria-label="Enlarge figure: Predicted liver masks from nine networks beside the ground truth for three MRI slices">
+                      <img src="assets/showcase/liver-mri.webp" width="1160" height="347" alt="Predicted liver masks from nine networks beside the ground truth for three MRI slices" loading="lazy" decoding="async" />
+                    </button>
+                  </div>
+                  <div class="sc-body">
+                    <p class="sc-caption">Predicted liver masks from nine networks. Fig. 9, CC BY 4.0</p>
+                    <h2 class="sc-title">Deep Learning Framework for Liver Segmentation from T1-Weighted MRI</h2>
+                    <p class="sc-meta"><em>Sensors</em>, 2023 <span class="sc-status">Published</span></p>
+                    <p class="sc-role">First author</p>
+                    <p class="sc-links">
+                    <a href="https://doi.org/10.3390/s23218890" target="_blank" rel="noopener noreferrer" class="is-primary">View Paper<span class="sr-only">: Deep Learning Framework for Liver Segmentation from T1-Weighted MRI</span></a>
+                    <a href="https://github.com/BioStoicStician/ModSeg2D" target="_blank" rel="noopener noreferrer">GitHub Repository<span class="sr-only">: Deep Learning Framework for Liver Segmentation from T1-Weighted MRI</span></a>
+                    </p>
+                  </div>
+                </article>
+                <article class="sc-slide" data-category="publications" role="group" aria-roledescription="slide" aria-label="6 of 10">
+                  <div class="sc-stage">
+                    <button class="sc-fig" type="button" data-full="assets/showcase/breast-gradcam-full.png" aria-label="Enlarge figure: Breast cancer histopathology images above their Grad-CAM activation maps">
+                      <img src="assets/showcase/breast-gradcam.webp" width="1160" height="576" alt="Breast cancer histopathology images above their Grad-CAM activation maps" loading="lazy" decoding="async" />
+                    </button>
+                  </div>
+                  <div class="sc-body">
+                    <p class="sc-caption">Tissue images and Grad-CAM activation maps. Fig. 9, CC BY-NC-ND 4.0</p>
+                    <h2 class="sc-title">Generalize Beyond the Lens: Magnification Adaptation in Breast Cancer Histopathology</h2>
+                    <p class="sc-meta"><em>Int. J. Computational Intelligence Systems</em>, 2026 <span class="sc-status">Published</span></p>
+                    <p class="sc-role">Co-author</p>
+                    <p class="sc-links">
+                    <a href="https://doi.org/10.1007/s44196-026-01273-4" target="_blank" rel="noopener noreferrer" class="is-primary">View Paper<span class="sr-only">: Generalize Beyond the Lens: Magnification Adaptation in Breast Cancer Histopathology</span></a>
+                    </p>
+                  </div>
+                </article>
+                <article class="sc-slide" data-category="publications" role="group" aria-roledescription="slide" aria-label="7 of 10">
+                  <div class="sc-stage">
+                    <button class="sc-fig" type="button" data-full="assets/showcase/ich-3d-full.webp" aria-label="Enlarge figure: Three-dimensional brain reconstructions with hemorrhage overlays from the ground truth and three models">
+                      <img src="assets/showcase/ich-3d.webp" width="844" height="760" alt="Three-dimensional brain reconstructions with hemorrhage overlays from the ground truth and three models" loading="lazy" decoding="async" />
+                    </button>
+                  </div>
+                  <div class="sc-body">
+                    <p class="sc-caption">Hemorrhage in 3D: ground truth and three models. Fig. 10, CC BY 4.0</p>
+                    <h2 class="sc-title">Automatic Segmentation and 3D Visualization of Intracranial Hemorrhage from CT</h2>
+                    <p class="sc-meta"><em>Diagnostics</em>, 2023 <span class="sc-status">Published</span></p>
+                    <p class="sc-role">Co-author</p>
+                    <p class="sc-links">
+                    <a href="https://doi.org/10.3390/diagnostics13152537" target="_blank" rel="noopener noreferrer" class="is-primary">View Paper<span class="sr-only">: Automatic Segmentation and 3D Visualization of Intracranial Hemorrhage from CT</span></a>
+                    <a href="https://github.com/BioStoicStician/CT-Hemo-Mask2YOLO" target="_blank" rel="noopener noreferrer">GitHub Repository<span class="sr-only">: Automatic Segmentation and 3D Visualization of Intracranial Hemorrhage from CT</span></a>
+                    </p>
+                  </div>
+                </article>
+                <article class="sc-slide" data-category="publications" role="group" aria-roledescription="slide" aria-label="8 of 10">
+                  <div class="sc-stage">
+                    <button class="sc-fig" type="button" data-full="assets/showcase/nabnet-signals-full.webp" aria-label="Enlarge figure: Eight seconds of ECG, PPG and arterial blood pressure recorded together, from the open MIMIC-III Waveform Database">
+                      <img src="assets/showcase/nabnet-signals.webp" width="1160" height="654" alt="Eight seconds of ECG, PPG and arterial blood pressure recorded together, from the open MIMIC-III Waveform Database" loading="lazy" decoding="async" />
+                    </button>
+                  </div>
+                  <div class="sc-body">
+                    <p class="sc-caption">Example input and target signals from the open MIMIC-III database, not a figure from the paper</p>
+                    <h2 class="sc-title">NABNet: Arterial Blood Pressure Waveforms from ECG and PPG</h2>
+                    <p class="sc-meta"><em>Biomedical Signal Processing and Control</em>, 2023 <span class="sc-status">Published</span></p>
+                    <p class="sc-role">Co-author</p>
+                    <p class="sc-links">
+                    <a href="https://doi.org/10.1016/j.bspc.2022.104247" target="_blank" rel="noopener noreferrer" class="is-primary">View Paper<span class="sr-only">: NABNet: Arterial Blood Pressure Waveforms from ECG and PPG</span></a>
+                    </p>
+                  </div>
+                </article>
+                <article class="sc-slide" data-category="software" role="group" aria-roledescription="slide" aria-label="9 of 10">
+                  <div class="sc-stage sc-stage-gwas">
+                    <button class="sc-fig" type="button" data-full="assets/showcase/gwas-benchmark-full.webp" aria-label="Enlarge figure: Accuracy, precision, recall and F1 of six models predicting the phenotype">
+                      <img src="assets/showcase/gwas-benchmark.webp" width="700" height="185" alt="Accuracy, precision, recall and F1 of six models predicting the phenotype" loading="lazy" decoding="async" />
+                    </button>
+                    <button class="sc-fig" type="button" data-full="assets/showcase/gwas-genes-full.webp" aria-label="Enlarge figure: XGBoost relative importance of accessory genes">
+                      <img src="assets/showcase/gwas-genes.webp" width="560" height="458" alt="XGBoost relative importance of accessory genes" loading="lazy" decoding="async" />
+                    </button>
+                    <button class="sc-fig" type="button" data-full="assets/showcase/gwas-shap-full.webp" aria-label="Enlarge figure: Mean SHAP contribution of seven gene clusters across three strain groups">
+                      <img src="assets/showcase/gwas-shap.webp" width="700" height="315" alt="Mean SHAP contribution of seven gene clusters across three strain groups" loading="lazy" decoding="async" />
+                    </button>
+                  </div>
+                  <div class="sc-body">
+                    <p class="sc-caption">Phenotype prediction, SHAP contributions and accessory-gene ranking for 51 isolates</p>
+                    <h2 class="sc-title">GWAS_eXML: Explainable Machine Learning for Bacterial Pangenomes</h2>
+                    <p class="sc-meta">Open-source pipeline <span class="sc-status">MIT licence</span></p>
+                    <p class="sc-role">Developer</p>
+                    <p class="sc-links">
+                    <a href="https://github.com/BioStoicStician/GWAS_eXML" target="_blank" rel="noopener noreferrer" class="is-primary">GitHub Repository<span class="sr-only">: GWAS_eXML: Explainable Machine Learning for Bacterial Pangenomes</span></a>
+                    </p>
+                  </div>
+                </article>
+                <article class="sc-slide" data-category="software" role="group" aria-roledescription="slide" aria-label="10 of 10">
+                  <div class="sc-stage sc-stage-raman">
+                    <button class="sc-fig" type="button" data-full="assets/showcase/raman-spectra-full.webp" aria-label="Enlarge figure: Raw and baseline-corrected Raman spectra from four spectrometers">
+                      <img src="assets/showcase/raman-spectra.webp" width="558" height="560" alt="Raw and baseline-corrected Raman spectra from four spectrometers" loading="lazy" decoding="async" />
+                    </button>
+                    <button class="sc-fig" type="button" data-full="assets/showcase/raman-tsne-full.webp" aria-label="Enlarge figure: t-SNE of raw spectra, baseline-corrected spectra and RamanNet embeddings for three spectrometers">
+                      <img src="assets/showcase/raman-tsne.webp" width="560" height="448" alt="t-SNE of raw spectra, baseline-corrected spectra and RamanNet embeddings for three spectrometers" loading="lazy" decoding="async" />
+                    </button>
+                    <button class="sc-fig" type="button" data-full="assets/showcase/raman-shap-full.webp" aria-label="Enlarge figure: Spectral segments with the highest SHAP contribution for five analytes">
+                      <img src="assets/showcase/raman-shap.webp" width="560" height="559" alt="Spectral segments with the highest SHAP contribution for five analytes" loading="lazy" decoding="async" />
+                    </button>
+                  </div>
+                  <div class="sc-body">
+                    <p class="sc-caption">Baseline correction, t-SNE embeddings and top SHAP segments across spectrometers</p>
+                    <h2 class="sc-title">RamanSpec-XAI: Explainable Raman Spectroscopy</h2>
+                    <p class="sc-meta">Open-source workflow <span class="sc-status">MIT licence</span></p>
+                    <p class="sc-role">Developer</p>
+                    <p class="sc-links">
+                    <a href="https://github.com/BioStoicStician/RamanSpec-XAI" target="_blank" rel="noopener noreferrer" class="is-primary">GitHub Repository<span class="sr-only">: RamanSpec-XAI: Explainable Raman Spectroscopy</span></a>
+                    </p>
+                  </div>
+                </article>
               </div>
-              <span class="viz-meta" id="viz-sublabel">Nat. Protoc. 2027 (Sub.) · ecoliessportal</span>
-            </div>
 
-            <div class="viz-stage">
-              <canvas id="bio-visualizer" class="viz-canvas" aria-label="Interactive computational biology simulation" hidden></canvas>
-              <div class="viz-figure-view" id="viz-figure-view">
-                <img
-                  id="viz-figure-img"
-                  class="viz-figure-img"
-                  src="assets/portal-ecoli-ess.jpg"
-                  alt="DAmP-based atlas of essentialome genetic interactions in Escherichia coli revealing pathway dependencies (Nature Protocols, Submitted 2027)"
-                />
-                <div class="viz-figure-bar">
-                  <span class="viz-figure-tag" id="viz-figure-tag">23,502 Concordant GIs · 301 Essential Genes · ecoliessportal</span>
-                  <a
-                    id="viz-figure-link"
-                    class="viz-figure-link"
-                    href="https://babulab-uofr.shinyapps.io/ecoliessportal/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Open Portal ↗
-                  </a>
-                </div>
+              <div class="sc-controls" id="sc-controls">
+                <button class="sc-btn" type="button" id="sc-prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+                <span class="sc-count" id="sc-count">1 / 10</span>
+                <button class="sc-btn" type="button" id="sc-next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+                <span class="sc-progress" aria-hidden="true"><span id="sc-bar"></span></span>
+                <button class="sc-btn" type="button" id="sc-pause" aria-label="Pause rotation" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="sc-i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="sc-i-play" d="M8 5v14l11-7z"/></svg></button>
               </div>
-            </div>
+          </div>
 
-            <div class="viz-tabs" role="tablist" aria-label="Select biological visualization">
-              <button class="viz-tab is-active" type="button" role="tab" aria-selected="true" data-mode="ecoliportal" data-group="portal">
-                E. coli Portal
-              </button>
-              <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="yeastportal" data-group="portal">
-                Yeast Portal
-              </button>
-              <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="scov2portal" data-group="portal">
-                SCoV2 Portal
-              </button>
-              <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="singlecell" data-group="sim">
-                Single-Cell
-              </button>
-              <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="proteomics" data-group="sim">
-                Proteomics
-              </button>
-              <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="genomics" data-group="sim">
-                Genomics
-              </button>
-              <button class="viz-tab" type="button" role="tab" aria-selected="false" data-mode="labloop" data-group="sim">
-                Lab-in-Loop
-              </button>
-            </div>
+          <div class="sc-tabs" id="sc-tabs" role="group" aria-label="Showcase categories">
+            <button type="button" data-category="portals" aria-pressed="true">Research Portals</button>
+            <button type="button" data-category="publications" aria-pressed="false">Selected Publications</button>
+            <button type="button" data-category="software" aria-pressed="false">Software &amp; Workflows</button>
           </div>
         </aside>
       </div>
@@ -492,7 +631,7 @@
 
         <div class="ri-grid">
           <article class="ri-area">
-            <div class="ri-viz" data-viz="systems" role="img" tabindex="0" aria-label="Conceptual animation: a protein interaction network organizes into molecular communities, then becomes single-cell clusters coloured by gene expression."></div>
+            <div class="ri-viz" data-viz="systems" role="img" tabindex="0" aria-label="Conceptual animation: a DNA double helix unfolds into a protein interaction network, which organizes into molecular communities, then becomes single-cell clusters coloured by gene expression."></div>
             <h3 class="ri-title">Computational Systems Biology &amp; Bioinformatics</h3>
             <p class="ri-desc">Integrating proteomics, phosphoproteomics, interactomics, functional and comparative genomics, and single-cell and spatial omics to characterize biological networks and cellular processes.</p>
           </article>
@@ -518,7 +657,7 @@
             <p class="ri-desc">Developing computational methods for medical image segmentation, disease classification, physiological signal processing and computer-aided diagnosis across diverse imaging and biosignal modalities.</p>
           </article>
           <article class="ri-area">
-            <div class="ri-viz" data-viz="agents" role="img" tabindex="0" aria-label="Conceptual animation: connected AI agents exchange messages, query a database, run an analysis workflow and direct a laboratory robot arm."></div>
+            <div class="ri-viz" data-viz="agents" role="img" tabindex="0" aria-label="Conceptual animation: connected AI agents exchange messages, query a database, run an analysis workflow and direct a laboratory robot arm in a lab-in-the-loop cycle."></div>
             <h3 class="ri-title">Agentic AI &amp; Scientific Automation</h3>
             <p class="ri-desc">Developing autonomous research agents and multi-agent systems for scientific reasoning, hypothesis generation, bioinformatics workflow orchestration and automated data analysis, with broader interests in laboratory robotics and autonomous experimentation.</p>
           </article>
@@ -1007,6 +1146,17 @@
     </div>
   </footer>
 
+  <!-- Showcase: enlarged figure -->
+  <dialog class="sc-dialog" id="sc-dialog" aria-label="Enlarged figure">
+    <div class="sc-dialog-bar">
+      <p id="sc-dialog-text"></p>
+      <button class="icon-btn" type="button" id="sc-dialog-close" aria-label="Close enlarged figure">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+      </button>
+    </div>
+    <div class="sc-dialog-view" id="sc-dialog-view"><img id="sc-dialog-img" alt="" /></div>
+  </dialog>
+
   <!-- For AI Agents: Machine-Readable Modal -->
   <div
     class="ai-modal-backdrop"
@@ -1490,7 +1640,7 @@
 <!-- REPO_JSONLD_END -->
 
   <script src="js/data.js?v=20261222c"></script>
-  <script src="js/main.js?v=20261224a"></script>
-  <script src="js/research-viz.js?v=20261224a" defer></script>
+  <script src="js/main.js?v=20261224b"></script>
+  <script src="js/research-viz.js?v=20261224b" defer></script>
 </body>
 </html>

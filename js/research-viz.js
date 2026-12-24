@@ -1,6 +1,6 @@
 /**
  * Research & Interests illustrations.
- * Six independent, conceptual animations. Nothing here touches the hero showcase.
+ * Six independent, conceptual animations. They run independently of the hero showcase.
  *
  * Every canvas is drawn in a shared 400 x 300 design space, so line widths, node
  * sizes and type match across areas. An illustration is set up when it nears the
@@ -115,7 +115,7 @@
   const near = (ptr, x, y, r) => ptr.on && Math.hypot(ptr.x - x, ptr.y - y) < r;
 
   /* ==================================================================
-     1. Interactome -> communities -> single cells -> expression
+     1. Genome -> interactome -> communities -> single cells -> expression
      ================================================================== */
   function systems() {
     const rand = seeded(20);
@@ -193,23 +193,36 @@
         cells.push({ i, k: n.k, x, y, e: clamp(e + gauss() * 0.09), r: q ? 2.2 : 2.7, d: rand() });
       }
     });
-    const CYCLE = 26;
-    const stages = ["Interaction network", "Molecular communities", "Single-cell clusters", "Gene expression"];
+    // The loop opens on a double helix whose 30 base pairs become the 60 network nodes
+    const HELIX = 6.5;
+    const CYCLE = 26 + HELIX;
+    const stages = ["Genome sequence", "Interaction network", "Molecular communities", "Single-cell clusters", "Gene expression"];
+    const cellTypes = ["Neurons", "Astrocytes", "Microglia", "Oligodendrocytes", "Endothelial"];
+    const byX = nodes.map((_, i) => i).sort((a, b) => nodes[a].net[0] - nodes[b].net[0]);
+    const slot = []; // node index -> [base pair, strand]
+    byX.forEach((n, i) => { slot[n] = [i >> 1, i & 1]; });
+    const helixAt = (n, t) => {
+      const [pair, strand] = slot[n];
+      const ph = pair * 0.37 - t * 0.9 + strand * Math.PI;
+      return [26 + pair * 12, 144 + Math.sin(ph) * 58, Math.cos(ph)];
+    };
 
     return {
-      still: 9.5,
+      still: 9.5 + 6.5,
       draw(c, t, h, ptr) {
         const cols = [pal.teal, pal.sky, pal.violet, pal.amber, pal.soft];
-        const u = t % CYCLE;
-        // back: 0..1 returns from cells to the network at the end of the loop
+        const u = (t % CYCLE) - HELIX;
+        const helix = Math.max(1 - ease((u + 2.2) / 2.2), ease((u - 24.6) / 1.4));
+        // back: 0..1 returns from cells to the start of the loop
         const back = ease((u - 23.2) / 2.8);
         const toCom = ease((u - 5) / 3) * (1 - back);
         const colour = ease((u - 6) / 2) * (1 - back);
         const toCell = ease((u - 11.5) / 3) * (1 - back);
         const expr = ease((u - 17.5) / 2) * (1 - ease((u - 22.4) / 1.4));
-        const pos = nodes.map((n) => [
-          lerp(n.net[0], n.com[0], toCom) + Math.cos(t * 0.5 + n.ph) * 1.6,
-          lerp(n.net[1], n.com[1], toCom) + Math.sin(t * 0.45 + n.ph) * 1.6
+        const hx = nodes.map((_, i) => helixAt(i, t));
+        const pos = nodes.map((n, i) => [
+          lerp(lerp(n.net[0], n.com[0], toCom) + Math.cos(t * 0.5 + n.ph) * 1.6, hx[i][0], helix),
+          lerp(lerp(n.net[1], n.com[1], toCom) + Math.sin(t * 0.45 + n.ph) * 1.6, hx[i][1], helix)
         ]);
 
         const hullA = toCom * (1 - toCell);
@@ -222,7 +235,7 @@
         }
 
         let hot = -1;
-        if (ptr.on && toCell < 0.4) {
+        if (ptr.on && toCell < 0.4 && helix < 0.1) {
           let best = 26;
           pos.forEach((p, i) => {
             const d = Math.hypot(p[0] - ptr.x, p[1] - ptr.y);
@@ -232,21 +245,45 @@
         const nb = new Set([hot]);
         edges.forEach(([a, b]) => { if (a === hot) nb.add(b); if (b === hot) nb.add(a); });
 
+        if (helix > 0.01) {
+          const scan = 26 + ((t * 0.16) % 1) * 348;
+          c.globalAlpha = helix * 0.16;
+          c.fillStyle = pal.teal;
+          c.fillRect(scan - 15, 72, 30, 144);
+          c.globalAlpha = 1;
+          for (let q = 0; q < PROT; q += 2) {
+            const a = pos[byX[q]];
+            const b = pos[byX[q + 1]];
+            const mx = (a[0] + b[0]) / 2;
+            const my = (a[1] + b[1]) / 2;
+            const lit = Math.abs(mx - scan) < 15;
+            const pair = (q >> 1) % 2 ? [pal.violet, pal.amber] : [pal.teal, pal.sky];
+            line(c, a[0], a[1], mx, my, pair[0], helix * (lit ? 1 : 0.5), lit ? 2 : LINE);
+            line(c, mx, my, b[0], b[1], pair[1], helix * (lit ? 1 : 0.5), lit ? 2 : LINE);
+          }
+          [0, 1].forEach((s) => {
+            c.beginPath();
+            for (let q = s; q < PROT; q += 2) c[q > 1 ? "lineTo" : "moveTo"](...pos[byX[q]].slice(0, 2));
+            stroke(c, s ? pal.sky : pal.teal, helix ** 4 * 0.9, 1.8);
+          });
+          label(c, "Motif scan", clamp(scan, 40, 360), 60, helix * h);
+        }
+
         const netA = 1 - toCell;
         if (netA > 0.01) {
           edges.forEach(([a, b, same], i) => {
             const lit = a === hot || b === hot;
             const base = same ? 0.34 : lerp(0.34, 0.14, toCom);
             const col = lit ? pal.text : same ? mix(toHex(pal.muted), toHex(cols[nodes[a].k]), colour) : pal.muted;
-            line(c, pos[a][0], pos[a][1], pos[b][0], pos[b][1], col, (lit ? 0.85 : base) * netA, lit ? LINE : 1);
+            line(c, pos[a][0], pos[a][1], pos[b][0], pos[b][1], col, (lit ? 0.85 : base) * netA * (1 - helix), lit ? LINE : 1);
             if (i % 9 === 0 && !REDUCED) {
               const p = (t * 0.22 + i * 0.137) % 1;
-              dot(c, lerp(pos[a][0], pos[b][0], p), lerp(pos[a][1], pos[b][1], p), 1.4, pal.text, 0.7 * netA * Math.sin(p * Math.PI));
+              dot(c, lerp(pos[a][0], pos[b][0], p), lerp(pos[a][1], pos[b][1], p), 1.4, pal.text, 0.7 * netA * (1 - helix) * Math.sin(p * Math.PI));
             }
           });
           nodes.forEach((n, i) => {
             const dim = hot >= 0 && !nb.has(i) ? 0.35 : 1;
-            dot(c, pos[i][0], pos[i][1], 2.6 + Math.min(4, n.deg * 0.38), mix(toHex(pal.teal), toHex(cols[n.k]), colour), 0.95 * netA * dim);
+            dot(c, pos[i][0], pos[i][1], lerp(2.6 + Math.min(4, n.deg * 0.38), 3.1 + hx[i][2] * 1.2, helix), mix(toHex(pal.teal), toHex(cols[n.k]), colour), 0.95 * netA * dim);
           });
         }
         if (toCell > 0.01) {
@@ -258,6 +295,18 @@
             const col = expr > 0.98 ? e : expr < 0.02 ? cols[q.k] : mix(toHex(cols[q.k]), rgbHex(e), expr);
             dot(c, x, y, q.r, col, toCell * lerp(0.85, 0.45 + 0.5 * q.e, expr));
           });
+          // Pseudotime path through the clusters
+          const path = [umap[0], umap[1], umap[2], umap[3]];
+          const pt = toCell * (1 - expr);
+          c.beginPath();
+          c.moveTo(...path[0]);
+          c.bezierCurveTo(...path[1], ...path[2], ...path[3]);
+          c.setLineDash([4, 5]);
+          c.lineDashOffset = -t * 6;
+          stroke(c, pal.soft, 0.4 * pt, 1.2);
+          c.setLineDash([]);
+          dot(c, ...bez(path, (t * 0.12) % 1), 3, pal.text, 0.9 * pt);
+          umap.forEach((q, k) => label(c, cellTypes[k], q[0], q[1] - 30, h * pt));
           const ax = toCell * 0.7;
           line(c, 20, 262, 20, 236, pal.muted, ax, 1);
           line(c, 20, 262, 46, 262, pal.muted, ax, 1);
@@ -275,7 +324,7 @@
         }
         if (hot >= 0) label(c, `${nb.size - 1} interaction partners`, clamp(pos[hot][0], 66, 334), pos[hot][1] - 15, h);
         else if (hullA > 0.5) names.forEach((n, k) => { if (near(ptr, ...centers[k], 46)) label(c, n, centers[k][0], centers[k][1], h); });
-        const s = back > 0.5 || u < 6 ? 0 : u < 12.5 ? 1 : u < 18 ? 2 : 3;
+        const s = helix > 0.5 ? 0 : back > 0.5 || u < 6 ? 1 : u < 12.5 ? 2 : u < 18 ? 3 : 4;
         label(c, stages[s], 200, 288, h, "center", pal.soft);
       }
     };
@@ -813,6 +862,19 @@
         const isHot = (l) => hot >= 0 && l.some((p) => p[0] === A[hot].x && p[1] === A[hot].y);
         links.forEach((l) => line(c, ...l[0], ...l[1], isHot(l) ? pal.teal : pal.muted, isHot(l) ? 0.9 : 0.38, isHot(l) ? LINE : 1.1));
 
+        // Lab-in-the-loop cycle: literature, analysis, experiment, hypothesis
+        const orbit = [200, 125, 88, 66.5];
+        c.beginPath();
+        c.ellipse(...orbit, 0, 0, TAU);
+        c.setLineDash([6, 7]);
+        c.lineDashOffset = -t * 9;
+        stroke(c, pal.teal, 0.55, 1.2);
+        c.setLineDash([]);
+        for (let k = 0; k < 3; k++) {
+          const a = t * 0.32 + (k * TAU) / 3;
+          dot(c, orbit[0] + Math.cos(a) * orbit[2], orbit[1] + Math.sin(a) * orbit[3], 2.6, [pal.teal, pal.sky, pal.violet][k]);
+        }
+
         // Messages
         const act = A.map(() => 0);
         route.forEach(([a, b, s, e]) => {
@@ -926,6 +988,7 @@
         line(c, wr[0], wr[1] + 9, wr[0], wr[1] + 15, pal.teal, 1, 1.6);
 
         A.forEach((a, i) => label(c, a.n, a.x, i === 0 ? a.y + 25 : a.y < 122 ? a.y - 20 : a.y + 20, hot >= 0 && hot !== i ? h * 0.45 : h));
+        label(c, "Lab-in-the-loop", 200, 207, h, "center", pal.teal);
         label(c, "Databases", 48, 136, h, "center", pal.soft);
         label(c, "Workflow", 350, 72, h, "center", pal.soft);
         label(c, "Robotic experiment", 322, 286, h, "center", pal.soft);
