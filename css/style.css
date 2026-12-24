@@ -815,6 +815,7 @@ li:first-child > .intro-icon::after {
 
 .sc-tab:nth-child(-n + 3) {
   grid-column: span 4;
+  white-space: normal;
 }
 
 .sc-tab:hover {
@@ -2598,6 +2599,8 @@ html[data-theme="light"] .gh-l4 {
 
   .sc-tab:nth-child(-n + 3) {
     grid-column: span 2;
+    padding-inline: 2px;
+    font-size: clamp(0.6rem, 2.9vw, 0.68rem);
   }
 
   .github-stats,
