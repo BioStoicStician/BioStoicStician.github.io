@@ -560,6 +560,10 @@ li:first-child > .intro-icon::after {
   background: #fff;
 }
 
+.sc-stage-rows {
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
 .sc-stage-raman {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.66fr);
 }
@@ -756,11 +760,13 @@ li:first-child > .intro-icon::after {
 
 .sc-tabs {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 6px;
 }
 
+/* Eleven buttons: rows of four, four and three */
 .sc-tab {
+  grid-column: span 3;
   padding: 7px 4px;
   border: 1px solid var(--border);
   border-radius: 9px;
@@ -772,6 +778,10 @@ li:first-child > .intro-icon::after {
   white-space: nowrap;
   cursor: pointer;
   transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.sc-tab:nth-child(n + 9) {
+  grid-column: span 4;
 }
 
 .sc-tab:hover {
@@ -2540,8 +2550,13 @@ html[data-theme="light"] .gh-l4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .sc-tab {
+  .sc-tab:nth-child(n) {
+    grid-column: auto;
     padding-block: 9px;
+  }
+
+  .sc-tab:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .github-stats,

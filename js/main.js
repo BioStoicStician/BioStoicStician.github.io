@@ -1143,7 +1143,7 @@
   }
 
   /* ------------------------------------------------------------------
-     5. Research showcase: ten slides, one button each
+     5. Research showcase: one button per slide
      ------------------------------------------------------------------ */
   function setupShowcase() {
     const root = document.getElementById("showcase");
