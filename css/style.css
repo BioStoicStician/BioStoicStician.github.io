@@ -677,7 +677,11 @@ li:first-child > .intro-icon::after {
   color: var(--text-secondary);
 }
 
-.sc-used p {
+.sc-used .sc-note {
+  margin: 0 0 8px;
+}
+
+.sc-used p:not(.sc-note) {
   margin: 0;
   font-weight: 600;
   color: var(--accent);
