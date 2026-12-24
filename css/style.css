@@ -353,9 +353,10 @@ html[data-theme="light"] .ambient-orb {
   font-size: 1.3rem;
   line-height: 1.62;
   color: var(--text-secondary);
-  text-align: left;
-  hyphens: none;
-  -webkit-hyphens: none;
+  text-align: justify;
+  /* Break only at the soft hyphens in the markup */
+  hyphens: manual;
+  -webkit-hyphens: manual;
 }
 
 .intro-text p {
