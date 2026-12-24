@@ -617,6 +617,14 @@ li:first-child > .intro-icon::after {
   color: var(--text-secondary);
 }
 
+.sc-stats {
+  margin: 8px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.55;
+  color: var(--accent);
+}
+
 .sc-link {
   flex-shrink: 0;
   padding: 8px 14px;
