@@ -2477,7 +2477,8 @@ html[data-theme="light"] .gh-l4 {
   }
 
   .sc-actions {
-    grid-auto-flow: column;
+    display: flex;
+    flex-wrap: wrap;
   }
 
   .sc-tabs {
