@@ -951,7 +951,6 @@
   function setupGitHubHeatmap() {
     const gridEl = document.getElementById("gh-grid");
     const monthsEl = document.getElementById("gh-months");
-    const recentEl = document.getElementById("gh-recent");
     const shell = gridEl?.closest(".gh-heatmap-shell");
     const tooltipEl = document.getElementById("gh-tooltip");
     const totalEl = document.getElementById("gh-total-count");
@@ -959,7 +958,7 @@
     const activeDaysEl = document.getElementById("gh-active-days");
     const streakEl = document.getElementById("gh-longest-streak");
     const noteEl = document.getElementById("gh-sync-note");
-    if (!shell || !monthsEl || !recentEl) return;
+    if (!shell || !monthsEl) return;
 
     const USERNAME = "BioStoicStician";
     const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -969,48 +968,22 @@
       return `${MONTHS[(m || 1) - 1]} ${d}, ${y}`;
     }
 
-    function normalizeWeeksFromFlat(contributions) {
-      if (!Array.isArray(contributions) || !contributions.length) return [];
-      const sorted = contributions.slice().sort((a, b) => a.date.localeCompare(b.date));
-      const weeks = [];
-      let week = [];
-      // Pad first week to Sunday (0)
-      const firstDow = new Date(`${sorted[0].date}T00:00:00Z`).getUTCDay();
-      for (let i = 0; i < firstDow; i++) {
-        week.push(null);
-      }
-      sorted.forEach((item) => {
-        week.push({ date: item.date, count: item.count, level: item.level });
-        if (week.length === 7) {
-          weeks.push(week);
-          week = [];
-        }
-      });
-      if (week.length) {
-        while (week.length < 7) week.push(null);
-        weeks.push(week);
-      }
-      return weeks.slice(-53);
-    }
-
-    function computeStats(weeks) {
+    function computeStats(days) {
       let total = 0;
       let activeDays = 0;
       let longestStreak = 0;
       let currentStreak = 0;
-      weeks.forEach((w) => {
-        w.forEach((day) => {
-          if (!day) return;
-          total += Number(day.count) || 0;
-          if (day.count > 0) {
-            activeDays += 1;
-            currentStreak += 1;
-            if (currentStreak > longestStreak) longestStreak = currentStreak;
-          } else {
-            currentStreak = 0;
-          }
-        });
-      });
+      for (const day of days) {
+        const count = Number(day?.count) || 0;
+        total += count;
+        if (count > 0) {
+          activeDays++;
+          currentStreak++;
+          longestStreak = Math.max(longestStreak, currentStreak);
+        } else {
+          currentStreak = 0;
+        }
+      }
       return { total, activeDays, longestStreak };
     }
 
@@ -1031,100 +1004,45 @@
       return cell;
     }
 
-    function renderRecentMonths(days) {
-      // GitHub supplies calendar dates, so keep all month arithmetic in UTC.
-      const now = new Date();
-      const today = now.toISOString().slice(0, 10);
-      const byDate = new Map(days.map((day) => [day.date, day]));
-      const panels = [0, 1].map((offset) => {
-        const year = now.getUTCFullYear();
-        const month = now.getUTCMonth() - offset;
-        const start = new Date(Date.UTC(year, month, 1));
-        const lastDay = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
-        const monthName = start.toLocaleDateString("en-CA", {
-          month: "long", year: "numeric", timeZone: "UTC"
-        });
-        const panel = document.createElement("article");
-        panel.className = "gh-period";
-        panel.innerHTML = `
-          <div class="gh-period-header">
-            <div>
-              <span class="gh-period-label">${offset ? "Last month" : "This month"}</span>
-              <h3>${monthName}</h3>
-            </div>
-            <div class="gh-period-count"></div>
-          </div>
-          <div class="gh-calendar" role="group" aria-label="${monthName} contributions">
-            ${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => `<span aria-hidden="true">${d}</span>`).join("")}
-          </div>`;
-
-        const calendar = panel.querySelector(".gh-calendar");
-        const monthDays = [];
-        for (let d = 1; d <= lastDay; d++) {
-          const date = new Date(Date.UTC(year, month, d)).toISOString().slice(0, 10);
-          const day = date <= today ? byDate.get(date) : null;
-          const cell = dayCell(day);
-          if (day) monthDays.push(day);
-          if (d === 1) cell.style.gridColumnStart = start.getUTCDay() + 1;
-          if (date === today) cell.setAttribute("aria-current", "date");
-          cell.textContent = d;
-          calendar.appendChild(cell);
-        }
-
-        const { total } = computeStats([monthDays]);
-        const count = panel.querySelector(".gh-period-count");
-        if (monthDays.length) {
-          count.innerHTML = `<strong>${total.toLocaleString("en-CA")}</strong> contribution${total === 1 ? "" : "s"}`;
-        } else {
-          count.textContent = "Awaiting data";
-        }
-        return panel;
-      });
-      recentEl.replaceChildren(...panels);
-    }
-
     let latestDate = "";
-    function renderHeatmap(weeks, sourceLabel, live = false) {
-      const days = weeks.flat().filter(Boolean);
-      if (!days.length) return;
-      const end = days[days.length - 1].date;
+    function renderHeatmap(contributions, sourceLabel, live = false) {
+      // GitHub dates are ISO days. Keep weeks continuous across the month boundary.
+      const now = new Date();
+      const year = now.getUTCFullYear();
+      const month = now.getUTCMonth();
+      const start = new Date(Date.UTC(year, month - 1, 1));
+      const byDate = new Map(contributions.map((day) => [day.date, day]));
+      const days = Array(start.getUTCDay()).fill(null);
+      const labels = [];
+      let end = "";
+      for (const date = new Date(start); date <= now; date.setUTCDate(date.getUTCDate() + 1)) {
+        const iso = date.toISOString().slice(0, 10);
+        if (date.getUTCDate() === 1) {
+          const label = document.createElement("span");
+          label.className = "gh-month-label";
+          label.style.gridColumnStart = Math.floor(days.length / 7) + 1;
+          label.textContent = MONTHS[date.getUTCMonth()];
+          labels.push(label);
+        }
+        const day = byDate.get(iso);
+        if (day) end = iso;
+        days.push(day || null);
+      }
+
       // A slow snapshot must not overwrite a fresher live response.
-      if (end < latestDate || (end === latestDate && !live)) return;
+      if (!end || end < latestDate || (end === latestDate && !live)) return;
       latestDate = end;
-      renderRecentMonths(days);
-      const stats = computeStats(weeks);
+      const stats = computeStats(days);
       if (totalEl) totalEl.textContent = String(stats.total);
       if (activeDaysEl) activeDaysEl.textContent = String(stats.activeDays);
       if (streakEl) streakEl.textContent = `${stats.longestStreak}d`;
       if (noteEl) noteEl.textContent = `${sourceLabel} · Through ${formatDate(end)}`;
 
-      // Render aligned month headers
-      monthsEl.style.gridTemplateColumns = `32px repeat(${weeks.length}, 14px)`;
-      let lastMonth = -1;
-      const monthCells = ['<span></span>'];
-      weeks.forEach((w, wi) => {
-        const firstDay = w.find(Boolean);
-        let label = "";
-        if (firstDay) {
-          const m = Number(firstDay.date.split("-")[1]) - 1;
-          if (m !== lastMonth && (wi > 0 || Number(firstDay.date.split("-")[2]) <= 7)) {
-            label = MONTHS[m];
-            lastMonth = m;
-          }
-        }
-        monthCells.push(`<span class="gh-month-label">${label}</span>`);
-      });
-      monthsEl.innerHTML = monthCells.join("");
-
-      // Render 7 x N cells
-      const frag = document.createDocumentFragment();
-      weeks.forEach((w) => {
-        for (let r = 0; r < 7; r++) {
-          frag.appendChild(dayCell(w[r]));
-        }
-      });
-      gridEl.innerHTML = "";
-      gridEl.appendChild(frag);
+      // Reserve space for the current month without drawing dots for future dates.
+      const remaining = new Date(Date.UTC(year, month + 1, 0)).getUTCDate() - now.getUTCDate();
+      shell.style.setProperty("--weeks", Math.ceil((days.length + remaining) / 7));
+      monthsEl.replaceChildren(...labels);
+      gridEl.replaceChildren(...days.map(dayCell));
     }
 
     function showTooltip(target) {
@@ -1135,7 +1053,10 @@
       tooltipEl.hidden = false;
       const center = cellRect.left - shellRect.left + cellRect.width / 2;
       const half = tooltipEl.offsetWidth / 2;
-      const clamped = Math.max(half, Math.min(shellRect.width - half, center));
+      const cardRect = shell.parentElement.getBoundingClientRect();
+      const left = cardRect.left + half + 5 - shellRect.left;
+      const right = cardRect.right - half - 5 - shellRect.left;
+      const clamped = Math.max(left, Math.min(right, center));
       tooltipEl.style.left = `${clamped}px`;
       tooltipEl.style.top = `${cellRect.top - shellRect.top - tooltipEl.offsetHeight - 6}px`;
     }
@@ -1162,19 +1083,22 @@
         if (repoEl && repoEl.textContent === "—" && typeof snap.publicRepos === "number") {
           repoEl.textContent = snap.publicRepos;
         }
-        renderHeatmap(snap.weeks, "GitHub snapshot");
+        renderHeatmap(snap.weeks.flat().filter(Boolean), "GitHub snapshot");
       });
 
     const live = fetch(`https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=last`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data?.contributions?.length) {
-          renderHeatmap(normalizeWeeksFromFlat(data.contributions), "Live GitHub activity", true);
+          renderHeatmap(data.contributions, "Live GitHub activity", true);
         }
       });
 
     Promise.allSettled([snapshot, live]).then(() => {
-      if (!latestDate) recentEl.textContent = "GitHub activity is temporarily unavailable.";
+      if (!latestDate) {
+        shell.hidden = true;
+        if (noteEl) noteEl.textContent = "GitHub activity is temporarily unavailable.";
+      }
     });
 
     fetch(`https://api.github.com/users/${USERNAME}`)
