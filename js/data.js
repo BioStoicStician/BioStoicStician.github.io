@@ -416,6 +416,10 @@ window.SITE_DATA = {
               url: "https://doi.org/10.3390/s23218890"
             },
             {
+              label: "Diagnostics, 2023",
+              url: "https://doi.org/10.3390/diagnostics13152537"
+            },
+            {
               label: "ModSeg2D",
               url: "https://github.com/BioStoicStician/ModSeg2D"
             },
@@ -427,7 +431,13 @@ window.SITE_DATA = {
         },
         {
           title: "Physiological signals",
-          text: "Machine learning and signal processing pipelines for EEG, ECG and PPG data."
+          text: "Machine learning and signal processing pipelines for EEG, ECG and PPG data.",
+          links: [
+            {
+              label: "Bioengineering, 2023",
+              url: "https://doi.org/10.3390/bioengineering10010099"
+            }
+          ]
         },
         {
           title: "Clinical data and metabolomics",
@@ -435,7 +445,17 @@ window.SITE_DATA = {
         },
         {
           title: "Comparative genomics",
-          text: "Contributions to comparative bacterial genomics and genome-wide association studies of antimicrobial resistance."
+          text: "Contributions to comparative bacterial genomics and genome-wide association studies of antimicrobial resistance.",
+          links: [
+            {
+              label: "BMC Genomics, 2022",
+              url: "https://doi.org/10.1186/s12864-022-08991-x"
+            },
+            {
+              label: "GWAS_eXML",
+              url: "https://github.com/BioStoicStician/GWAS_eXML"
+            }
+          ]
         },
         {
           title: "Research software and deployment",
@@ -448,6 +468,10 @@ window.SITE_DATA = {
             {
               label: "Penile curvature API",
               url: "https://github.com/BioStoicStician/flask_api_PenileCurvature"
+            },
+            {
+              label: "RamanNet API",
+              url: "https://github.com/BioStoicStician/flask_api_RamanNet"
             },
             {
               label: "Journal of Pediatric Urology, 2024",
