@@ -951,13 +951,15 @@
   function setupGitHubHeatmap() {
     const gridEl = document.getElementById("gh-grid");
     const monthsEl = document.getElementById("gh-months");
+    const recentEl = document.getElementById("gh-recent");
+    const shell = gridEl?.closest(".gh-heatmap-shell");
     const tooltipEl = document.getElementById("gh-tooltip");
     const totalEl = document.getElementById("gh-total-count");
     const repoEl = document.getElementById("gh-repo-count");
     const activeDaysEl = document.getElementById("gh-active-days");
     const streakEl = document.getElementById("gh-longest-streak");
     const noteEl = document.getElementById("gh-sync-note");
-    if (!gridEl || !monthsEl) return;
+    if (!shell || !monthsEl || !recentEl) return;
 
     const USERNAME = "BioStoicStician";
     const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -999,7 +1001,7 @@
       weeks.forEach((w) => {
         w.forEach((day) => {
           if (!day) return;
-          total += day.count;
+          total += Number(day.count) || 0;
           if (day.count > 0) {
             activeDays += 1;
             currentStreak += 1;
@@ -1012,18 +1014,89 @@
       return { total, activeDays, longestStreak };
     }
 
-    function renderHeatmap(weeks, publicRepos, sourceLabel) {
-      if (!weeks || !weeks.length) return;
+    function dayCell(day) {
+      const cell = document.createElement("button");
+      cell.type = "button";
+      if (!day) {
+        cell.className = "gh-cell";
+        cell.disabled = true;
+        return cell;
+      }
+
+      const level = Math.min(4, Math.max(0, Number(day.level) || 0));
+      const label = `${day.count} contribution${day.count === 1 ? "" : "s"} on ${formatDate(day.date)}`;
+      cell.className = `gh-cell gh-l${level}`;
+      cell.setAttribute("aria-label", label);
+      cell.dataset.tip = label;
+      return cell;
+    }
+
+    function renderRecentMonths(days) {
+      // GitHub supplies calendar dates, so keep all month arithmetic in UTC.
+      const now = new Date();
+      const today = now.toISOString().slice(0, 10);
+      const byDate = new Map(days.map((day) => [day.date, day]));
+      const panels = [0, 1].map((offset) => {
+        const year = now.getUTCFullYear();
+        const month = now.getUTCMonth() - offset;
+        const start = new Date(Date.UTC(year, month, 1));
+        const lastDay = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+        const monthName = start.toLocaleDateString("en-CA", {
+          month: "long", year: "numeric", timeZone: "UTC"
+        });
+        const panel = document.createElement("article");
+        panel.className = "gh-period";
+        panel.innerHTML = `
+          <div class="gh-period-header">
+            <div>
+              <span class="gh-period-label">${offset ? "Last month" : "This month"}</span>
+              <h3>${monthName}</h3>
+            </div>
+            <div class="gh-period-count"></div>
+          </div>
+          <div class="gh-calendar" role="group" aria-label="${monthName} contributions">
+            ${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => `<span aria-hidden="true">${d}</span>`).join("")}
+          </div>`;
+
+        const calendar = panel.querySelector(".gh-calendar");
+        const monthDays = [];
+        for (let d = 1; d <= lastDay; d++) {
+          const date = new Date(Date.UTC(year, month, d)).toISOString().slice(0, 10);
+          const day = date <= today ? byDate.get(date) : null;
+          const cell = dayCell(day);
+          if (day) monthDays.push(day);
+          if (d === 1) cell.style.gridColumnStart = start.getUTCDay() + 1;
+          if (date === today) cell.setAttribute("aria-current", "date");
+          cell.textContent = d;
+          calendar.appendChild(cell);
+        }
+
+        const { total } = computeStats([monthDays]);
+        const count = panel.querySelector(".gh-period-count");
+        if (monthDays.length) {
+          count.innerHTML = `<strong>${total.toLocaleString("en-CA")}</strong> contribution${total === 1 ? "" : "s"}`;
+        } else {
+          count.textContent = "Awaiting data";
+        }
+        return panel;
+      });
+      recentEl.replaceChildren(...panels);
+    }
+
+    let latestDate = "";
+    function renderHeatmap(weeks, sourceLabel, live = false) {
+      const days = weeks.flat().filter(Boolean);
+      if (!days.length) return;
+      const end = days[days.length - 1].date;
+      // A slow snapshot must not overwrite a fresher live response.
+      if (end < latestDate || (end === latestDate && !live)) return;
+      latestDate = end;
+      renderRecentMonths(days);
       const stats = computeStats(weeks);
       if (totalEl) totalEl.textContent = String(stats.total);
       if (activeDaysEl) activeDaysEl.textContent = String(stats.activeDays);
       if (streakEl) streakEl.textContent = `${stats.longestStreak}d`;
-      if (repoEl && typeof publicRepos === "number") {
-        repoEl.textContent = String(publicRepos);
-      }
-      if (noteEl && sourceLabel) {
-        noteEl.textContent = sourceLabel;
-      }
+      if (noteEl) noteEl.textContent = `${sourceLabel} · Through ${formatDate(end)}`;
 
       // Render aligned month headers
       monthsEl.style.gridTemplateColumns = `32px repeat(${weeks.length}, 14px)`;
@@ -1047,22 +1120,7 @@
       const frag = document.createDocumentFragment();
       weeks.forEach((w) => {
         for (let r = 0; r < 7; r++) {
-          const day = w[r];
-          const cell = document.createElement("button");
-          cell.type = "button";
-          if (!day) {
-            cell.className = "gh-cell gh-l0";
-            cell.disabled = true;
-            cell.style.opacity = "0";
-            cell.style.pointerEvents = "none";
-          } else {
-            const lvl = Math.min(4, Math.max(0, Number(day.level) || 0));
-            const label = `${day.count} contribution${day.count === 1 ? "" : "s"} on ${formatDate(day.date)}`;
-            cell.className = `gh-cell gh-l${lvl}`;
-            cell.setAttribute("aria-label", label);
-            cell.dataset.tip = label;
-          }
-          frag.appendChild(cell);
+          frag.appendChild(dayCell(w[r]));
         }
       });
       gridEl.innerHTML = "";
@@ -1071,70 +1129,60 @@
 
     function showTooltip(target) {
       if (!tooltipEl || !target || !target.dataset || !target.dataset.tip) return;
-      const shell = gridEl.closest(".gh-heatmap-shell");
-      if (!shell) return;
       const shellRect = shell.getBoundingClientRect();
       const cellRect = target.getBoundingClientRect();
       tooltipEl.textContent = target.dataset.tip;
       tooltipEl.hidden = false;
       const center = cellRect.left - shellRect.left + cellRect.width / 2;
-      const clamped = Math.max(96, Math.min(shellRect.width - 96, center));
+      const half = tooltipEl.offsetWidth / 2;
+      const clamped = Math.max(half, Math.min(shellRect.width - half, center));
       tooltipEl.style.left = `${clamped}px`;
-      tooltipEl.style.top = `${cellRect.top - shellRect.top - 36}px`;
+      tooltipEl.style.top = `${cellRect.top - shellRect.top - tooltipEl.offsetHeight - 6}px`;
     }
 
-    gridEl.addEventListener("pointerover", (e) => {
-      const cell = e.target.closest && e.target.closest(".gh-cell");
-      if (cell && cell.dataset.tip) showTooltip(cell);
-    });
-    gridEl.addEventListener("focusin", (e) => {
-      const cell = e.target.closest && e.target.closest(".gh-cell");
-      if (cell && cell.dataset.tip) showTooltip(cell);
-    });
-    gridEl.addEventListener("pointerleave", () => {
+    function updateTooltip(event) {
+      const cell = event.target.closest(".gh-cell[data-tip]");
+      if (cell) showTooltip(cell);
+      else if (tooltipEl) tooltipEl.hidden = true;
+    }
+    shell.addEventListener("pointerover", updateTooltip);
+    shell.addEventListener("focusin", updateTooltip);
+    shell.addEventListener("click", updateTooltip);
+    shell.addEventListener("pointerleave", () => {
       if (tooltipEl) tooltipEl.hidden = true;
     });
-    gridEl.addEventListener("focusout", () => {
+    shell.addEventListener("focusout", () => {
       if (tooltipEl) tooltipEl.hidden = true;
     });
 
-    let latestRepoCount = null;
-
-    // 1. Instant local snapshot (auto-refreshed daily by GitHub Actions)
-    fetch("data/github-contributions.json")
+    const snapshot = fetch("data/github-contributions.json")
       .then((res) => (res.ok ? res.json() : null))
       .then((snap) => {
-        if (!snap || !Array.isArray(snap.weeks)) return;
-        latestRepoCount = snap.publicRepos;
-        renderHeatmap(
-          snap.weeks,
-          snap.publicRepos,
-          `Synced from GitHub · @${USERNAME}`
-        );
+        if (!Array.isArray(snap?.weeks)) return;
+        if (repoEl && repoEl.textContent === "—" && typeof snap.publicRepos === "number") {
+          repoEl.textContent = snap.publicRepos;
+        }
+        renderHeatmap(snap.weeks, "GitHub snapshot");
+      });
+
+    const live = fetch(`https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=last`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.contributions?.length) {
+          renderHeatmap(normalizeWeeksFromFlat(data.contributions), "Live GitHub activity", true);
+        }
+      });
+
+    Promise.allSettled([snapshot, live]).then(() => {
+      if (!latestDate) recentEl.textContent = "GitHub activity is temporarily unavailable.";
+    });
+
+    fetch(`https://api.github.com/users/${USERNAME}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((user) => {
+        if (repoEl && typeof user?.public_repos === "number") repoEl.textContent = user.public_repos;
       })
       .catch(() => {});
-
-    // 2. Live refresh from public GitHub APIs in browser
-    Promise.allSettled([
-      fetch(`https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=last`).then((r) =>
-        r.ok ? r.json() : null
-      ),
-      fetch(`https://api.github.com/users/${USERNAME}`).then((r) => (r.ok ? r.json() : null))
-    ]).then(([contribRes, userRes]) => {
-      if (userRes.status === "fulfilled" && userRes.value && typeof userRes.value.public_repos === "number") {
-        latestRepoCount = userRes.value.public_repos;
-        if (repoEl) repoEl.textContent = String(latestRepoCount);
-      }
-      if (
-        contribRes.status === "fulfilled" &&
-        contribRes.value &&
-        Array.isArray(contribRes.value.contributions) &&
-        contribRes.value.contributions.length
-      ) {
-        const weeks = normalizeWeeksFromFlat(contribRes.value.contributions);
-        renderHeatmap(weeks, latestRepoCount, `Live GitHub activity · @${USERNAME}`);
-      }
-    });
   }
 
   /* ======================================================================

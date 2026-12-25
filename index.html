@@ -331,7 +331,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=20261225k" />
+  <link rel="stylesheet" href="css/style.css?v=20261225p" />
   <script>
     // Follow the browser or system theme unless the visitor picked the other one with the toggle.
     (function () {
@@ -1033,7 +1033,7 @@
           <div>
             <h2 class="section-title">GitHub Activity</h2>
             <p class="section-lead">
-              Live contribution heatmap and repository activity from
+              Contributions this month and last month from
               <a href="https://github.com/BioStoicStician" target="_blank" rel="noopener noreferrer" class="inline-link">@BioStoicStician</a>.
             </p>
           </div>
@@ -1048,46 +1048,52 @@
         </div>
 
         <div class="github-card spotlight-card" data-reveal>
-          <div class="github-stats" id="github-stats">
-            <div class="gh-stat">
-              <span class="gh-stat-value" id="gh-total-count">—</span>
-              <span class="gh-stat-label">Contributions (Last Year)</span>
-            </div>
-            <div class="gh-stat">
-              <span class="gh-stat-value" id="gh-repo-count">—</span>
-              <span class="gh-stat-label">Public Repositories</span>
-            </div>
-            <div class="gh-stat">
-              <span class="gh-stat-value" id="gh-active-days">—</span>
-              <span class="gh-stat-label">Active Days</span>
-            </div>
-            <div class="gh-stat">
-              <span class="gh-stat-value" id="gh-longest-streak">—</span>
-              <span class="gh-stat-label">Longest Streak</span>
-            </div>
-          </div>
-
           <div class="gh-heatmap-shell">
-            <div class="gh-heatmap-scroll">
-              <div class="gh-months" id="gh-months" aria-hidden="true"></div>
-              <div class="gh-grid-wrap">
-                <div class="gh-weekdays" aria-hidden="true">
-                  <span></span>
-                  <span>Mon</span>
-                  <span></span>
-                  <span>Wed</span>
-                  <span></span>
-                  <span>Fri</span>
-                  <span></span>
-                </div>
-                <div class="gh-grid" id="gh-grid" role="grid" aria-label="GitHub commit contribution heatmap"></div>
-              </div>
+            <div class="gh-recent" id="gh-recent" role="group" aria-label="Monthly GitHub contributions">
+              <span class="gh-sync-note">Loading GitHub activity…</span>
             </div>
+            <details class="gh-year">
+              <summary>Past year</summary>
+              <div class="github-stats" id="github-stats">
+                <div class="gh-stat">
+                  <span class="gh-stat-value" id="gh-total-count">—</span>
+                  <span class="gh-stat-label">Contributions (Past Year)</span>
+                </div>
+                <div class="gh-stat">
+                  <span class="gh-stat-value" id="gh-repo-count">—</span>
+                  <span class="gh-stat-label">Public Repositories</span>
+                </div>
+                <div class="gh-stat">
+                  <span class="gh-stat-value" id="gh-active-days">—</span>
+                  <span class="gh-stat-label">Active Days</span>
+                </div>
+                <div class="gh-stat">
+                  <span class="gh-stat-value" id="gh-longest-streak">—</span>
+                  <span class="gh-stat-label">Longest Streak</span>
+                </div>
+              </div>
+
+              <div class="gh-heatmap-scroll">
+                <div class="gh-months" id="gh-months" aria-hidden="true"></div>
+                <div class="gh-grid-wrap">
+                  <div class="gh-weekdays" aria-hidden="true">
+                    <span></span>
+                    <span>Mon</span>
+                    <span></span>
+                    <span>Wed</span>
+                    <span></span>
+                    <span>Fri</span>
+                    <span></span>
+                  </div>
+                  <div class="gh-grid" id="gh-grid" role="grid" aria-label="GitHub commit contribution heatmap"></div>
+                </div>
+              </div>
+            </details>
             <div class="gh-tooltip" id="gh-tooltip" role="status" aria-live="polite" hidden></div>
           </div>
 
           <div class="gh-card-footer">
-            <span class="gh-sync-note" id="gh-sync-note">Synced with GitHub · @BioStoicStician</span>
+            <span class="gh-sync-note" id="gh-sync-note">@BioStoicStician</span>
             <div class="gh-legend" aria-label="Contribution intensity legend">
               <span>Less</span>
               <span class="gh-cell gh-l0" aria-hidden="true"></span>
@@ -1652,7 +1658,7 @@
 <!-- REPO_JSONLD_END -->
 
   <script src="js/data.js?v=20261225p"></script>
-  <script src="js/main.js?v=20261225o"></script>
+  <script src="js/main.js?v=20261225p"></script>
   <script src="js/research-viz.js?v=20261224v" defer></script>
 </body>
 </html>
