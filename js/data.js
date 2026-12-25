@@ -400,7 +400,7 @@ window.SITE_DATA = {
         name: "Qatar University Machine Learning Research Group (QUMLRG)",
         url: ""
       },
-      location: "Doha, Qatar",
+      location: "Remote",
       period: "August 2021 – August 2023",
       startDate: "2021-08",
       endDate: "2023-08",
