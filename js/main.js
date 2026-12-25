@@ -433,7 +433,8 @@
   }
 
   function setupAIAgentModal() {
-    const openBtn = document.getElementById("ai-agent-open");
+    const openBtns = document.querySelectorAll('[aria-controls="ai-agent-modal"]');
+    let opener = null;
     const closeBtn = document.getElementById("ai-agent-close");
     const modal = document.getElementById("ai-agent-modal");
     const outputEl = document.getElementById("ai-modal-output");
@@ -493,10 +494,17 @@
     function closeModal() {
       modal.hidden = true;
       document.body.style.overflow = "";
-      if (openBtn) openBtn.focus();
+      // Opened from the mobile menu, the button is hidden again by now: return to the menu button.
+      const target = opener && !opener.offsetParent ? document.getElementById("menu-toggle") : opener;
+      if (target) target.focus();
     }
 
-    if (openBtn) openBtn.addEventListener("click", openModal);
+    openBtns.forEach((btn) =>
+      btn.addEventListener("click", () => {
+        opener = btn;
+        openModal();
+      })
+    );
     if (closeBtn) closeBtn.addEventListener("click", closeModal);
 
     modal.addEventListener("click", (e) => {
