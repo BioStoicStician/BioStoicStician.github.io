@@ -897,9 +897,7 @@
     const themeBtn = document.getElementById("theme-toggle");
     if (themeBtn) {
       themeBtn.addEventListener("click", () => {
-        const html = document.documentElement;
-        const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        html.setAttribute("data-theme", next);
+        window.setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
       });
     }
 

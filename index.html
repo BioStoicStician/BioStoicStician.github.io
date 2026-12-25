@@ -334,10 +334,29 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=20261225c" />
+  <link rel="stylesheet" href="css/style.css?v=20261225h" />
   <script>
-    // Always load in dark theme.
-    document.documentElement.setAttribute("data-theme", "dark");
+    // Follow the browser or system theme unless the visitor picked the other one with the toggle.
+    (function () {
+      var system = matchMedia("(prefers-color-scheme: light)");
+      function apply() {
+        var saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
+        var theme = saved === "light" || saved === "dark" ? saved : system.matches ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+        document.querySelector('meta[name="theme-color"]').content = theme === "light" ? "#f6f8fc" : "#050914";
+      }
+      window.setTheme = function (theme) {
+        try {
+          if (theme === (system.matches ? "light" : "dark")) localStorage.removeItem("theme");
+          else localStorage.setItem("theme", theme);
+        } catch (e) {}
+        apply();
+        document.documentElement.setAttribute("data-theme", theme);
+      };
+      apply();
+      system.addEventListener("change", apply);
+    })();
     // Hide the introduction until main.js starts typing it; the timeout restores it if that never happens.
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.documentElement.classList.add("intro-pending");
@@ -1690,7 +1709,7 @@
 <!-- REPO_JSONLD_END -->
 
   <script src="js/data.js?v=20261225g"></script>
-  <script src="js/main.js?v=20261225g"></script>
+  <script src="js/main.js?v=20261225h"></script>
   <script src="js/research-viz.js?v=20261224v" defer></script>
 </body>
 </html>
