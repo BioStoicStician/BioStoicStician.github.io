@@ -34,7 +34,7 @@ You are welcome to fork or reuse this site as a template for your own academic o
      node tools/build_ai.mjs
      ```
      Do not edit `ai/index.html` or `llms.txt` by hand. The deploy workflow runs this command as well.
-   - **`js/research-viz.js`** — The six Research & Interests illustrations. Image and structure credits are in `assets/research/CREDITS.md`.
+   - **`js/research-figures.js`** — The six Research & Interests galleries. Replace the slide entries and corresponding fallback images in `index.html`. The controls are in `js/research-gallery.js` and the canvas animations in `js/research-viz.js`. The scientific figures have [separate credits and reuse terms](assets/research/CREDITS.md).
    - **`assets/`** — Swap in your own favicon, Open Graph card (`og-card.png`), and portal/study figures.
 
 3. **Preview locally**

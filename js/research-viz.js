@@ -1,6 +1,6 @@
 /**
  * Research & Interests illustrations.
- * Six independent, conceptual animations. They run independently of the hero showcase.
+ * The gallery controls playback of the conceptual slides independently of the hero.
  *
  * Every canvas is drawn in a shared 400 x 300 design space, so line widths, node
  * sizes and type match across areas. An illustration is set up when it nears the
@@ -13,7 +13,8 @@
   const H = 300;
   const TAU = Math.PI * 2;
   const LINE = 1.4;
-  const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let REDUCED = motion.matches;
   const COARSE = window.matchMedia("(pointer: coarse)").matches;
 
   /* ---------- shared helpers ---------- */
@@ -1169,6 +1170,7 @@
       return;
     }
     it.impl = FACTORY[it.kind]();
+    if (it.kind === "systems") it.t = 6.5; // Begin the slide on the interaction network.
     it.canvas = document.createElement("canvas");
     it.canvas.setAttribute("aria-hidden", "true");
     it.ctx = it.canvas.getContext("2d");
@@ -1193,6 +1195,7 @@
     let busy = false;
     items.forEach((it) => {
       if (!it.visible || it.state !== "ready") return;
+      if (it.host.closest(".ri-gallery") && !it.host.hasAttribute("data-playing")) return;
       const goal = it.active ? 1 : 0;
       const settled = Math.abs(goal - it.h) < 0.01;
       it.h = settled || REDUCED ? goal : lerp(it.h, goal, 1 - Math.exp(-dt * 9));
@@ -1232,6 +1235,7 @@
 
   items.forEach((it) => {
     const { host, ptr } = it;
+    host.addEventListener("ri-playback", wake);
     if (it.kind !== "structure") loader.observe(host);
     viewer.observe(host);
     const place = (e) => {
@@ -1282,5 +1286,10 @@
     }), 120);
   });
   document.addEventListener("visibilitychange", wake);
+  motion.addEventListener("change", () => {
+    REDUCED = motion.matches;
+    items.forEach(it => { if (it.canvas) paint(it); });
+    wake();
+  });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(wake);
 })();

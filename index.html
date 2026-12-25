@@ -331,7 +331,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=20261225q" />
+  <link rel="stylesheet" href="css/style.css?v=20261225r" />
   <script>
     // Follow the browser or system theme unless the visitor picked the other one with the toggle.
     (function () {
@@ -360,7 +360,7 @@
       setTimeout(function () { document.documentElement.classList.remove("intro-pending"); }, 5000);
     }
   </script>
-  <noscript><style>[data-reveal] { opacity: 1; transform: none; } .ri-viz:not([data-viz="structure"]), .sc-controls, .sc-tabs { display: none; } .sc-slides { display: flex; overflow-x: auto; } .sc-slide { flex: 0 0 100%; opacity: 1; visibility: visible; } .sc-stage img { display: block; }</style></noscript>
+  <noscript><style>[data-reveal] { opacity: 1; transform: none; } .sc-controls, .sc-tabs { display: none; } .sc-slides { display: flex; overflow-x: auto; } .sc-slide { flex: 0 0 100%; opacity: 1; visibility: visible; } .sc-stage img { display: block; }</style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -722,39 +722,96 @@
 
         <div class="ri-grid">
           <article class="ri-area">
-            <div class="ri-viz" data-viz="systems" role="img" tabindex="0" aria-label="Conceptual animation: a DNA double helix unfolds into a protein interaction network, which organizes into molecular communities, then becomes single-cell clusters coloured by gene expression."></div>
+            <figure class="ri-gallery" data-domain="systems">
+              <img class="ri-cover" src="assets/research/computational-biology/chromosome.svg" alt="E. coli chromosome ideogram coloured by biological process." loading="lazy" decoding="async" />
+              <div class="ri-viz" data-viz="systems" role="img" aria-label="Conceptual animation: a DNA double helix unfolds into a protein interaction network, which organizes into molecular communities, then becomes single-cell clusters coloured by gene expression."></div>
+              <figcaption class="ri-caption">
+                <span class="ri-label">Essential genes by biological process</span>
+                <span class="ri-source"><a href="https://babulab-uofr.shinyapps.io/ecoliessportal/">Essentialome portal</a> · © 2026 Babu Lab, University of Regina</span>
+              </figcaption>
+            </figure>
             <h3 class="ri-title">Computational Systems Biology &amp; Bioinformatics</h3>
             <p class="ri-desc">Inte&shy;grating proteo&shy;mics, phospho&shy;proteomics, inter&shy;actomics, func&shy;tional and compar&shy;ative genomics, and single-cell and spatial omics to char&shy;acter&shy;ize bio&shy;logical net&shy;works and cellular pro&shy;cesses.</p>
           </article>
           <article class="ri-area">
-            <div class="ri-viz" data-viz="mito" role="img" tabindex="0" aria-label="Conceptual animation: mitochondria travel in both directions along the axon of a neuron, above a cross-section of a mitochondrion showing its membranes and cristae."></div>
+            <figure class="ri-gallery" data-domain="mito">
+              <img class="ri-cover" src="assets/research/mitochondrial-biology/contacts-small.webp" alt="Yeast mitochondria and contact sites with other organelles." loading="lazy" decoding="async" />
+              <div class="ri-viz" data-viz="mito" role="img" aria-label="Conceptual animation: mitochondria travel in both directions along the axon of a neuron, above a cross-section of a mitochondrion showing its membranes and cristae."></div>
+              <figcaption class="ri-caption">
+                <span class="ri-label">Mitochondrial contact sites</span>
+                <span class="ri-source"><a href="https://babulab-uofr.shinyapps.io/yeastportaldb/">Yeast connectivity portal</a> · © 2026 Babu Lab, University of Regina</span>
+              </figcaption>
+            </figure>
             <h3 class="ri-title">Mitochondrial Biology &amp; Neurodegenerative Diseases</h3>
             <p class="ri-desc">Investi&shy;gating mito&shy;chondrial protein com&shy;plexes, inter&shy;organelle communi&shy;cation, cellular vulner&shy;ability and the mole&shy;cular mecha&shy;nisms under&shy;lying mito&shy;chondrial and neuro&shy;degenerative dis&shy;orders.</p>
           </article>
           <article class="ri-area">
-            <div class="ri-viz" data-viz="structure" role="img" tabindex="0" aria-label="Rotating three-dimensional ribbon model of the public barnase–barstar complex, PDB 1BRS, with interface residues and hydrogen bonds highlighted. Drag to rotate, or use the arrow keys.">
-              <img class="ri-poster" src="assets/research/1brs-poster.webp" width="800" height="600" alt="" loading="lazy" decoding="async" /></div>
+            <figure class="ri-gallery" data-domain="structure">
+              <img class="ri-cover" src="assets/research/structural-bioinformatics/assemblies.webp" alt="Two models of the bacterial cell division machinery with individual subunits in colour." loading="lazy" decoding="async" />
+              <figcaption class="ri-caption">
+                <span class="ri-label">Multiprotein assemblies</span>
+                <span class="ri-source"><a href="https://babulab-uofr.shinyapps.io/ecoliessportal/">Essentialome portal</a> · © 2026 Babu Lab, University of Regina</span>
+              </figcaption>
+            </figure>
             <h3 class="ri-title">Structural Bioinformatics &amp; Molecular Modelling</h3>
             <p class="ri-desc">Char&shy;acter&shy;izing protein struc&shy;tures, macro&shy;molecular assem&shy;blies and mole&shy;cular inter&shy;actions through struc&shy;ture predic&shy;tion, mole&shy;cular docking, mole&shy;cular dynam&shy;ics simu&shy;lations and ener&shy;getic analysis.</p>
           </article>
           <article class="ri-area">
-            <div class="ri-viz" data-viz="drug" role="img" tabindex="0" aria-label="Conceptual animation: a loop from a screening plate to a molecular graph, structural analogues of aspirin and computational evaluation, around a small knowledge graph."></div>
+            <figure class="ri-gallery" data-domain="drug">
+              <img class="ri-cover" src="assets/research/drug-discovery/binding-site.webp" alt="GTP-binding site from the Essentialome portal." loading="lazy" decoding="async" />
+              <div class="ri-viz" data-viz="drug" role="img" aria-label="Conceptual animation: a loop from a screening plate to a molecular graph, structural analogues of aspirin and computational evaluation, around a small knowledge graph."></div>
+              <figcaption class="ri-caption">
+                <span class="ri-label">Molecular recognition at a GTP site</span>
+                <span class="ri-source"><a href="https://babulab-uofr.shinyapps.io/ecoliessportal/">Essentialome portal</a> · © 2026 Babu Lab, University of Regina</span>
+              </figcaption>
+            </figure>
             <h3 class="ri-title">AI-Driven Drug Discovery &amp; Molecular Design</h3>
             <p class="ri-desc">Inte&shy;grating experi&shy;mental drug screen&shy;ing, bio&shy;medical know&shy;ledge graphs, graph neural net&shy;works and gener&shy;ative AI for bio&shy;activity predic&shy;tion, drug re&shy;purposing, struc&shy;tural ana&shy;logue dis&shy;covery and de novo mole&shy;cular design, with iter&shy;ative com&shy;pound optimi&shy;zation through compu&shy;tational model&shy;ling and experi&shy;mental vali&shy;dation.</p>
           </article>
           <article class="ri-area">
-            <div class="ri-viz" data-viz="medical" role="img" tabindex="0" aria-label="Conceptual animation: a tissue segmentation sweeps over an MRI slice of a public average brain template, beside simulated EEG and ECG traces."></div>
+            <figure class="ri-gallery" data-domain="medical">
+              <img class="ri-cover" src="assets/research/medical-imaging/histopathology-small.webp" alt="Histopathology patches paired with Grad-CAM activation maps." loading="lazy" decoding="async" />
+              <figcaption class="ri-caption">
+                <span class="ri-label">Explaining tissue classification</span>
+                <span class="ri-source"><a href="https://doi.org/10.1007/s44196-026-01273-4">Int. J. Comput. Intell. Syst. · Fig. 9</a> · Shahriar et al. (2026) · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></span>
+              </figcaption>
+            </figure>
             <h3 class="ri-title">Medical Computer Vision &amp; Biosignal Analysis</h3>
             <p class="ri-desc">Devel&shy;oping compu&shy;tational methods for medical image segmen&shy;tation, disease classifi&shy;cation, physio&shy;logical signal process&shy;ing and computer-aided diag&shy;nosis across diverse imaging and biosignal modal&shy;ities.</p>
           </article>
           <article class="ri-area">
-            <div class="ri-viz" data-viz="agents" role="img" tabindex="0" aria-label="Conceptual animation: connected AI agents exchange messages, query a database, run an analysis workflow and direct a laboratory robot arm in a lab-in-the-loop cycle."></div>
+            <figure class="ri-gallery" data-domain="agents">
+              <img class="ri-cover" src="assets/research/agentic-ai/architecture-small.webp" alt="Architecture of the BG-AGT scientific workflow agents." loading="lazy" decoding="async" />
+              <figcaption class="ri-caption">
+                <span class="ri-label">Multi-agent system architecture</span>
+                <span class="ri-source"><a href="https://arxiv.org/abs/2612.38052">BG-AGT preprint · Fig. 1</a> · Audri, Hossain et al. (2026)</span>
+              </figcaption>
+            </figure>
             <h3 class="ri-title">Agentic AI &amp; Scientific Automation</h3>
             <p class="ri-desc">Devel&shy;oping auto&shy;nomous research agents and multi-agent systems for scien&shy;tific reason&shy;ing, hypoth&shy;esis gener&shy;ation, bio&shy;informatics work&shy;flow orches&shy;tration and auto&shy;mated data analysis, with broader interests in labora&shy;tory robot&shy;ics and auto&shy;nomous experimen&shy;tation.</p>
           </article>
         </div>
 
-        <p class="ri-note">Visualizations are conceptual illustrations, not research findings. Structure: <a href="https://www.rcsb.org/structure/1BRS" target="_blank" rel="noopener noreferrer">PDB 1BRS</a>. MRI: ICBM 152 average brain template, © McConnell Brain Imaging Centre, McGill University. Signals are simulated.</p>
+        <dialog class="ri-dialog" aria-labelledby="ri-heading">
+          <div class="ri-dialog-bar">
+            <span class="ri-index"></span>
+            <button type="button" class="ri-context">Full figure</button>
+            <button type="button" class="ri-zoom">Zoom in</button>
+            <button type="button" class="ri-close" aria-label="Close figure" autofocus>×</button>
+          </div>
+          <div class="ri-scroll" tabindex="0" aria-label="Enlarged research figure">
+            <div class="ri-detail"></div>
+          </div>
+          <div class="ri-dialog-footer">
+            <button type="button" class="ri-back" aria-label="Previous figure">‹</button>
+            <div aria-live="polite">
+              <h3 id="ri-heading"></h3>
+              <p class="ri-explanation"></p>
+              <p class="ri-attribution"></p>
+            </div>
+            <button type="button" class="ri-forward" aria-label="Next figure">›</button>
+          </div>
+        </dialog>
       </div>
     </section>
 
@@ -1645,6 +1702,7 @@
 
   <script src="js/data.js?v=20261225p"></script>
   <script src="js/main.js?v=20261225q"></script>
-  <script src="js/research-viz.js?v=20261224v" defer></script>
+  <script src="js/research-gallery.js?v=20261225r" type="module"></script>
+  <script src="js/research-viz.js?v=20261225r" defer></script>
 </body>
 </html>
