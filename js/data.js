@@ -412,12 +412,32 @@ window.SITE_DATA = {
           text: "Deep learning and computer vision for MRI, CT and chest X-ray, spanning organ and lesion segmentation, classification, disease severity assessment and three-dimensional visualization.",
           links: [
             {
-              label: "Sensors, 2023",
+              label: "Liver MRI segmentation (Sensors, 2023)",
               url: "https://doi.org/10.3390/s23218890"
             },
             {
-              label: "Diagnostics, 2023",
+              label: "Liver and tumor decoders (Diagnostics, 2024)",
+              url: "https://doi.org/10.3390/diagnostics14232761"
+            },
+            {
+              label: "Intracranial hemorrhage CT (Diagnostics, 2023)",
               url: "https://doi.org/10.3390/diagnostics13152537"
+            },
+            {
+              label: "TB-CXRNet (Cognitive Computation, 2024)",
+              url: "https://doi.org/10.1007/s12559-024-10259-3"
+            },
+            {
+              label: "BIO-CXRNet (Neural Computing and Applications, 2023)",
+              url: "https://doi.org/10.1007/s00521-023-08606-w"
+            },
+            {
+              label: "Urethral plate scoring (Journal of Pediatric Urology, 2023)",
+              url: "https://doi.org/10.1016/j.jpurol.2023.03.033"
+            },
+            {
+              label: "Penile curvature estimation (Journal of Pediatric Urology, 2024)",
+              url: "https://doi.org/10.1016/j.jpurol.2023.09.008"
             },
             {
               label: "ModSeg2D",
@@ -431,25 +451,63 @@ window.SITE_DATA = {
         },
         {
           title: "Physiological signals",
-          text: "Machine learning and signal processing pipelines for EEG, ECG and PPG data.",
+          text: "Machine learning and signal processing pipelines for EEG, ECG, PPG, blood pressure and respiratory sound data.",
           links: [
             {
-              label: "Bioengineering, 2023",
+              label: "EEG emotion classification (Bioengineering, 2023)",
               url: "https://doi.org/10.3390/bioengineering10010099"
+            },
+            {
+              label: "NABNet blood pressure estimation (Biomedical Signal Processing and Control, 2023)",
+              url: "https://doi.org/10.1016/j.bspc.2022.104247"
+            },
+            {
+              label: "Oscillometric blood pressure (Biomedical Engineering Letters, 2025)",
+              url: "https://doi.org/10.1007/s13534-025-00496-2"
+            },
+            {
+              label: "QUCoughScope (Diagnostics, 2022)",
+              url: "https://doi.org/10.3390/diagnostics12040920"
             }
           ]
         },
         {
           title: "Clinical data and metabolomics",
-          text: "Analysis of clinical electronic health records and small-molecule metabolomics for biomarker discovery."
+          text: "Analysis of clinical electronic health records and small-molecule metabolomics for biomarker discovery.",
+          links: [
+            {
+              label: "COVID-19 ICU admission risk (Diagnostics, 2022)",
+              url: "https://doi.org/10.3390/diagnostics12092144"
+            },
+            {
+              label: "CardioTabNet (Health Information Science and Systems, 2025)",
+              url: "https://doi.org/10.1007/s13755-025-00361-7"
+            },
+            {
+              label: "Influenza metabolomics (Diagnostics, 2024)",
+              url: "https://doi.org/10.3390/diagnostics14192214"
+            }
+          ]
         },
         {
           title: "Comparative genomics",
           text: "Contributions to comparative bacterial genomics and genome-wide association studies of antimicrobial resistance.",
           links: [
             {
-              label: "BMC Genomics, 2022",
+              label: "XDR Acinetobacter (BMC Genomics, 2022)",
               url: "https://doi.org/10.1186/s12864-022-08991-x"
+            },
+            {
+              label: "Stutzerimonas stutzeri genome (Microbiology Resource Announcements, 2024)",
+              url: "https://doi.org/10.1128/mra.00001-24"
+            },
+            {
+              label: "Vibrio alginolyticus genome (Microbiology Resource Announcements, 2025)",
+              url: "https://doi.org/10.1128/mra.01290-24"
+            },
+            {
+              label: "Comamonas kerstersii genomics (PLOS ONE, 2026)",
+              url: "https://doi.org/10.1371/journal.pone.0346980"
             },
             {
               label: "GWAS_eXML",
@@ -472,10 +530,6 @@ window.SITE_DATA = {
             {
               label: "RamanNet API",
               url: "https://github.com/BioStoicStician/flask_api_RamanNet"
-            },
-            {
-              label: "Journal of Pediatric Urology, 2024",
-              url: "https://doi.org/10.1016/j.jpurol.2023.09.008"
             }
           ]
         }
