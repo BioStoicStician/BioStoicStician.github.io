@@ -416,6 +416,10 @@ window.SITE_DATA = {
               url: "https://doi.org/10.3390/s23218890"
             },
             {
+              label: "Liver MRI segmentation (conference paper, ISMRM-ESMRMB, 2022)",
+              url: "https://doi.org/10.58530/2022/3201"
+            },
+            {
               label: "Liver and tumor decoders (Diagnostics, 2024)",
               url: "https://doi.org/10.3390/diagnostics14232761"
             },

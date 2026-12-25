@@ -460,7 +460,7 @@
 
     // Hydrate with canonical llms.txt and profile.json so the modal always matches
     // the exact machine-readable files (including software, workflows, DOIs, and contributions).
-    fetch("llms.txt?v=20261225f")
+    fetch("llms.txt?v=20261225g")
       .then((r) => (r.ok ? r.text() : null))
       .then((txt) => {
         if (txt && txt.trim()) {
@@ -470,7 +470,7 @@
       })
       .catch(() => {});
 
-    fetch("profile.json?v=20261225f")
+    fetch("profile.json?v=20261225g")
       .then((r) => (r.ok ? r.text() : null))
       .then((txt) => {
         if (txt && txt.trim()) {
