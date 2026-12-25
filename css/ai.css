@@ -1,0 +1,290 @@
+/* Text version of the site (ai/index.html). Colours, header and toggle come from style.css. */
+.ai-page {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  line-height: 1.75;
+  font-variant-ligatures: none;
+  background-image: none;
+}
+
+.ai-path {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.ai-layout {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 36px 56px;
+  padding-top: 36px;
+  padding-bottom: 72px;
+}
+
+/* Contents */
+.ai-contents {
+  grid-row: 1 / span 2;
+  grid-column: 1;
+  position: sticky;
+  top: 106px;
+  align-self: start;
+  max-height: calc(100vh - 130px);
+  overflow-y: auto;
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.ai-contents p {
+  margin: 0 0 10px;
+  color: var(--text-muted);
+}
+
+.ai-contents ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: item;
+}
+
+.ai-contents li {
+  display: flex;
+  gap: 10px;
+  counter-increment: item;
+}
+
+.ai-contents li::before {
+  content: counter(item, decimal-leading-zero);
+  padding: 5px 0;
+  color: var(--text-muted);
+}
+
+.ai-contents a {
+  padding: 5px 0;
+  color: var(--text-secondary);
+}
+
+.ai-contents a:hover {
+  color: var(--accent);
+}
+
+/* Toolbar */
+.ai-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  grid-column: 2;
+}
+
+.ai-toolbar button,
+.ai-toolbar a {
+  padding: 7px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: none;
+  color: var(--text-secondary);
+  font: 500 0.76rem/1.5 var(--font-mono);
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.ai-toolbar button {
+  min-width: 8.6rem;
+}
+
+.ai-toolbar button:hover,
+.ai-toolbar a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.ai-page :is(a, button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.ai-layout main {
+  grid-column: 2;
+  min-width: 0;
+}
+
+/* Document */
+.ai-prompt,
+.ai-eof {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.ai-prompt::before {
+  content: "$ ";
+  color: var(--accent);
+}
+
+.ai-eof {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.ai-doc {
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.ai-doc h1,
+.ai-doc h2,
+.ai-doc h3 {
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+
+/* Markdown marks are drawn here so that the HTML text itself stays clean. */
+.ai-doc h1::before,
+.ai-doc h2::before,
+.ai-doc h3::before {
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.ai-doc h1 {
+  margin: 14px 0 12px;
+  font-size: 1.55rem;
+}
+
+.ai-doc h1::before {
+  content: "# ";
+  content: "# " / "";
+}
+
+.ai-doc h2 {
+  margin: 60px 0 18px;
+  font-size: 1.15rem;
+}
+
+.ai-doc h2::before {
+  content: "## ";
+  content: "## " / "";
+}
+
+.ai-doc h3 {
+  margin: 32px 0 10px;
+  font-size: 0.95rem;
+}
+
+.ai-doc h3::before {
+  content: "### ";
+  content: "### " / "";
+}
+
+.ai-doc p {
+  margin: 0 0 16px;
+}
+
+.ai-doc blockquote {
+  margin: 0 0 20px;
+  padding-left: 16px;
+  border-left: 2px solid var(--accent);
+}
+
+.ai-doc ul {
+  margin: 0 0 16px;
+  padding-left: 2ch;
+  list-style-type: "- ";
+}
+
+.ai-doc li {
+  margin: 5px 0;
+}
+
+.ai-doc li::marker {
+  color: var(--text-muted);
+}
+
+.ai-doc li ul {
+  margin: 4px 0 12px;
+  font-size: 0.94em;
+}
+
+.ai-doc strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.ai-doc a {
+  color: var(--accent-2);
+}
+
+html[data-theme="light"] .ai-doc a {
+  color: #0369a1;
+}
+
+.ai-doc a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 980px) {
+  .ai-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-top: 28px;
+  }
+
+  .ai-contents {
+    position: static;
+    max-height: none;
+  }
+
+  .ai-contents,
+  .ai-toolbar,
+  .ai-layout main {
+    grid-area: auto;
+  }
+
+  .ai-contents ol {
+    columns: 2;
+    column-gap: 28px;
+  }
+
+  .ai-contents li {
+    break-inside: avoid;
+  }
+}
+
+@media (max-width: 560px) {
+  .ai-page {
+    font-size: 0.84rem;
+  }
+
+  .ai-path {
+    display: none;
+  }
+
+  .ai-contents ol {
+    columns: 1;
+  }
+
+  .ai-toolbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ai-toolbar button,
+  .ai-toolbar a {
+    min-width: 0;
+    padding-inline: 6px;
+    font-size: 0.7rem;
+    white-space: normal;
+  }
+}
+
+@media print {
+  .ai-contents,
+  .ai-toolbar {
+    display: none;
+  }
+}

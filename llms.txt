@@ -1,21 +1,26 @@
 # Sakib Abrar Hossain
 
-> PhD Researcher in Computational Systems Biology — Department of Biochemistry, Babu Lab, University of Regina, Regina, SK, Canada.
+> PhD Researcher in Computational Systems Biology, Babu Lab, Department of Biochemistry, University of Regina, Regina, SK, Canada.
 
-## Canonical URLs
-- Website: https://biostoicstician.github.io/
-- AI-Friendly Text (this file): https://biostoicstician.github.io/llms.txt
-- Structured JSON Profile: https://biostoicstician.github.io/profile.json
-- Curated Software Portfolio (JSON): https://biostoicstician.github.io/data/repositories.json
-- Babu Lab (University of Regina): https://babulab.ca/
-- Google Scholar: https://scholar.google.com/citations?user=TB1ACNsAAAAJ
-- ResearchGate: https://www.researchgate.net/profile/Sakib-Hossain-27
-- LinkedIn: https://www.linkedin.com/in/sakib-abrar-hossain-765773185/
-- ORCID: https://orcid.org/0000-0002-5000-761X
-- Wikidata: https://www.wikidata.org/wiki/Q142468462
-- GitHub: https://github.com/BioStoicStician
+- **Human version:** https://biostoicstician.github.io/
+- **This profile as a web page:** https://biostoicstician.github.io/ai/
+- **This profile as Markdown:** https://biostoicstician.github.io/llms.txt
+- **Structured profile (JSON):** https://biostoicstician.github.io/profile.json
+- **Software catalogue (JSON):** https://biostoicstician.github.io/data/repositories.json
+- **Last updated:** 2026-12-25
 
-## Research Overview
+## Professional profile
+
+- **Name:** Sakib Abrar Hossain
+- **Position:** PhD Researcher in Computational Systems Biology
+- **Laboratory:** Babu Lab, https://babulab.ca/
+- **Supervisor:** Dr. Mohan Babu
+- **Department:** Department of Biochemistry
+- **Institution:** University of Regina, https://www.uregina.ca/
+- **Location:** Regina, SK, Canada
+
+## Research domains and interests
+
 My research lies at the intersection of computational systems biology, bioinformatics, and artificial intelligence, with a particular focus on understanding the molecular architecture and pathogenesis of human diseases, particularly mitochondrial and neurodegenerative disorders.
 
 I integrate large-scale proteomics, phosphoproteomics, protein–protein interaction networks, structural bioinformatics, and single-cell and spatial omics to decipher disease mechanisms and uncover functional relationships within complex biological systems.
@@ -24,158 +29,341 @@ My research also extends to AI-driven drug discovery, molecular modeling, knowle
 
 My overarching goal is to bridge computational innovation and experimental biology through lab-in-the-loop discovery—iteratively coupling AI-driven hypothesis generation with experimental validation to translate complex biological data into mechanistic insights and actionable therapeutic opportunities.
 
-## Current Research Expertise
-- Computational Systems Biology & Bioinformatics
-- Large-Scale Proteomics & Phosphoproteomics
-- Protein–Protein Interaction (PPI) Networks
-- Structural Bioinformatics & Molecular Modeling
-- Single-Cell & Spatial Omics
-- Mitochondrial Disorders & Neurodegenerative Disease Pathogenesis
-- AI-Driven Drug Discovery & Knowledge Graph–Guided Therapeutic Discovery
-- Agentic AI Frameworks for Genomics and Proteomics
-- Lab-in-the-Loop Discovery
-- Medical Computer Vision & Biosignal Processing
+### Computational Systems Biology & Bioinformatics
 
-## Developing Experimental Skills
-- Hands-on Experimental Biology
-- Cell-Based Drug Screening
+Integrating proteomics, phosphoproteomics, interactomics, functional and comparative genomics, and single-cell and spatial omics to characterize biological networks and cellular processes.
 
-## Research Impact Summary (Last updated: December 2026)
-- Google Scholar: 540 citations · h-index 13 · i10-index 14 (https://scholar.google.com/citations?user=TB1ACNsAAAAJ)
-- ResearchGate: 510 citations · h-index 13 (https://www.researchgate.net/profile/Sakib-Hossain-27)
-- Total Journal Articles: 26
-- Cumulative Journal Impact Factor (descriptive metric): 123.5
-- Highest Journal Impact Factor: 18.1
-- Coauthor Institutions: University of Regina, Qatar University, University of Toronto, Weizmann Institute of Science, UCLA, Stanford University, McGill University, Weill Cornell Medicine, Icahn School of Medicine at Mount Sinai, University of Illinois Chicago (UIC), University of Texas at Austin, Oregon Health and Science University, University of Manitoba, University of Nottingham, Carleton University, University of New Brunswick
-- Methodological note: Cumulative impact factor is a descriptive publication metric (not a standardized measure of individual research impact) calculated by summing Journal Impact Factors for individual published journal articles, excluding preprints, conference papers, and book chapters (2025 Impact Factors used where available; 2023 Impact Factor used for Neural Computing and Applications).
+### Mitochondrial Biology & Neurodegenerative Diseases
 
-## Research Domain
-1. **Neurodegenerative & Mitochondrial Disease Pathogenesis**: Deciphering the molecular mechanisms of neurodegenerative disease pathogenesis and mitochondrial disorders through large-scale mass spectrometry proteomics, protein–protein interaction networks, and conserved macromolecular assemblies.
-2. **Structural Bioinformatics & Multi-Omics**: Integrating structural bioinformatics and molecular modeling with single-cell and spatial omics to resolve cellular vulnerability and mechanistic pathways across human disease states.
-3. **AI & Knowledge Graph Therapeutics**: Designing machine learning models, biomedical knowledge graphs, and molecular modeling pipelines to prioritize druggable targets and accelerate therapeutic discovery and repurposing.
-4. **Lab-in-the-Loop & Agentic AI Discovery**: Building lab-in-the-loop workflows and autonomous agentic AI frameworks for genomics and proteomics—iteratively coupling computational prediction with wet-lab experimental feedback alongside biomedical imaging, metabolomics, and biosignal models.
+Investigating mitochondrial protein complexes, interorganelle communication, cellular vulnerability and the molecular mechanisms underlying mitochondrial and neurodegenerative disorders.
 
-## Research Contributions & Key DOIs
-- **Mitochondrial Systems Biology & Interactome Portals**: Contributed to the global yeast mitochondrial connectivity map (~13,700 mtPPIs, over 550 complexes) and developed `yeastportaldb` (DOI: https://doi.org/10.1038/s41467-026-72525-2).
-- **Virus–Host Proteomics & SARS-CoV-2 Interactomics**: Contributed to ancestral and variant SARS-CoV-2 human interactome mapping across organ-specific cells and bodily fluids and built `scov2db` (DOI: https://doi.org/10.1038/s41467-025-60949-1).
-- **Bacterial Comparative Genomics & Explainable Pangenome GWAS**: Built end-to-end prokaryotic assembly/annotation (`BactSpadProk`), Roary pangenome SHAP-ranked GWAS (`GWAS_eXML`), and longitudinal 1958–2021 *Vibrio cholerae* gene prevalence workflows (`cholera_year_wise_gene_analysis`).
-- **Explainable Raman Spectroscopy & Translational ML APIs**: Built cross-instrument ZhangFit/t-SNE/SHAP Raman workflows (`RamanSpec-XAI`) and the RamanNet Flask backend (`flask_api_RamanNet`, live demo at https://ramannet.netlify.app/).
-- **Medical Image Segmentation, Self-ONN & Clinical Vision Evaluation**: Built modular 2D CNN/Self-ONN/cascaded MRI segmentation (`ModSeg2D`), abdominal MRI DICOM-to-BCDUNet pipelines (`MRI-DICOM-BCDUNet`), area-stratified Dice failure auditing (`StratDice-SegEval`), brain hemorrhage CT YOLO curation (`CT-Hemo-Mask2YOLO`), and clinical Flask APIs (`flask_api_LiverSegmentation`, `flask_api_PenileCurvature`). Key DOIs: https://doi.org/10.3390/s23218890 · https://doi.org/10.58530/2022/3201 · https://doi.org/10.1016/j.compmedimag.2025.102578 · https://doi.org/10.3390/diagnostics13152537 · https://doi.org/10.3390/diagnostics14232761 · https://doi.org/10.1007/s00521-025-11097-6 · https://doi.org/10.1016/j.jpurol.2023.09.008.
-- **Neural Signal Processing & Multichannel EEG Pipelines**: Built 5-cortical-region PCA + MUSIC/Welch spectral extraction (`EEG-MUSIC-Welch-MATLAB`), 3D spatiotemporal surface & overshoot artifact auditing (`EEG-3D-VizKit`), and MNE-Python BIDS inner speech tensor workflows (`InnerSpeech-EEG-Prep`). Key DOI: https://doi.org/10.3390/bioengineering10010099.
+### Structural Bioinformatics & Molecular Modelling
 
-## Selected Publications
-- **2027 (Submitted)** — Zoe Istace, Ali Hosseinnia, Arinnia Manjaly, Sadhna Phanse, Shubham Dutta, Syeda Omara Firdous, Tatiana Saccon, Thomas Haidl, Thomson Patrick Joseph, Trevena N. Youssef, Quynh Ngoc Dang, **Sakib Abrar Hossain**, Stan Xiaogang Li, Dzmitry Padhorny, Dawn White, Tom Kazmirchuk, Jiashu Wang, Hiroyuki Aoki, Mohamed Taha Moutaoufik, Ashkan Golshani, Ayush Kumar, Andrew Emili, Dima Kozakov, Alla Gagarinova, Khaled A. Aly, Mohan Babu. *DAmP-based Atlas of Essentialome Genetic Interactions in Escherichia coli Reveals Pathway Dependencies Sustaining Cellular Homeostasis*. **Nature Protocols (Submitted)**. Portal: https://babulab-uofr.shinyapps.io/ecoliessportal/
-- **2026** — Matthew Jessulat, Sadhna Phanse, Hiroyuki Aoki, Kirsten Broderick, Qingzhou Zhang, Inês Gomes Castro, Noelle Alexa Novales, **Sakib Abrar Hossain**, Tatiana Saccon, Mohamed Taha Moutaoufik, Thomson Patrick Joseph, Shahreen Amin, Larrisa Hoell, Zoran Minic, Yury Bykov, Noga Preminger, Sahily Gonzalez Crespo, Jamie Snider, Ashkan Golshani, Igor Stagljar, Jose R. Rodriguez-Medina, Catherine F. Clarke, Maya Schuldiner, Mohan Babu. *Global mitochondrial connectivity map reveals the landscape of yeast functional assemblies and conserved protein communities*. **Nature Communications**. DOI: https://doi.org/10.1038/s41467-026-72525-2 | Portal: https://babulab-uofr.shinyapps.io/yeastportaldb/ | Code: https://github.com/BioStoicStician/Yeast_Mitochondrial_Connectivity_Portal
-- **2025** — Kirsten Broderick, Mohamed Taha Moutaoufik, Tatiana Saccon, Ramy Malty, Shahreen Amin, Sadhna Phanse, Thomson Patrick Joseph, Mara Zilocchi, Ali Hosseinnia, Zoe Istace, Maryam Hajikarimlou, **Sakib Abrar**, Jade Fisher, Raelynn Brassard, Ranawaka Perera, Anil Kumar, Hiroyuki Aoki, Matineh Rahmatbakhsh, Matthew Jessulat, Darwyn Kobasa, Frank Dehne, Bhanu Prasad, Alla Gagarinova, M. Joanne Lemieux, Alan Cochrane, Walid A. Houry, Khaled A. Aly, Ashkan Golshani, Mohan Babu. *Human protein interaction networks of ancestral and variant SARS-CoV-2 in organ-specific cells and bodily fluids*. **Nature Communications**. DOI: https://doi.org/10.1038/s41467-025-60949-1 | Portal: https://babulab-uofr.shinyapps.io/scov2db/ | Code: https://github.com/BioStoicStician/SARS-CoV-2_Human_Interactome_Portal
-- Full publication list: https://scholar.google.com/citations?user=TB1ACNsAAAAJ
+Characterizing protein structures, macromolecular assemblies and molecular interactions through structure prediction, molecular docking, molecular dynamics simulations and energetic analysis.
 
-## Interactive Web Portals & Databases (Lead Developer)
-- **Yeast Mitochondrial Connectivity Portal (`yeastportaldb`)** [Published · Nature Communications (2026) · Shiny for Python]: https://babulab-uofr.shinyapps.io/yeastportaldb/
-  Interactive web database accompanying the global yeast mitochondrial connectivity map (mtPPI networks, heteromeric assemblies, and cross-species conservation of human disease–linked orthologs). Repository: https://github.com/BioStoicStician/Yeast_Mitochondrial_Connectivity_Portal | DOI: https://doi.org/10.1038/s41467-026-72525-2
-- **SARS-CoV-2 Human Interactome Portal (`scov2db`)** [Published · Nature Communications (2025) · Shiny for Python]: https://babulab-uofr.shinyapps.io/scov2db/
-  Interactive bioinformatics portal for exploring human protein interaction networks of ancestral and variant SARS-CoV-2 across organ-specific cells and bodily fluids. Repository: https://github.com/BioStoicStician/SARS-CoV-2_Human_Interactome_Portal | DOI: https://doi.org/10.1038/s41467-025-60949-1
-- **Essentialome Genetic Interaction Landscape (`ecoliessportal`)** [Submitted · Nature Protocols (2027) · R Shiny]: https://babulab-uofr.shinyapps.io/ecoliessportal/
-  Interactive data visualization and query platform for exploring Escherichia coli essential gene systems and functional interaction datasets from the Babu Lab (pre-publication resource).
+### AI-Driven Drug Discovery & Molecular Design
 
-## Selected Software & Research Workflows (Curated Portfolio)
+Integrating experimental drug screening, biomedical knowledge graphs, graph neural networks and generative AI for bioactivity prediction, drug repurposing, structural analogue discovery and de novo molecular design, with iterative compound optimization through computational modelling and experimental validation.
 
-Curated computational tools, software packages, analytical pipelines, reproducible research workflows, interactive web portals, and scientific backend APIs. This list is manually curated (18 selected repositories); the GitHub account holds additional archival repositories not part of this portfolio.
+### Medical Computer Vision & Biosignal Analysis
 
-- Portfolio section: https://biostoicstician.github.io/#tools
-- Machine-readable catalog: https://biostoicstician.github.io/data/repositories.json
+Developing computational methods for medical image segmentation, disease classification, physiological signal processing and computer-aided diagnosis across diverse imaging and biosignal modalities.
+
+### Agentic AI & Scientific Automation
+
+Developing autonomous research agents and multi-agent systems for scientific reasoning, hypothesis generation, bioinformatics workflow orchestration and automated data analysis, with broader interests in laboratory robotics and autonomous experimentation.
+
+## Current and previous research
+
+### Current: University of Regina
+
+My doctoral research focuses on mitochondrial dysfunction and its role in the pathogenesis of neurodegenerative diseases, alongside the orchestration of agentic AI workflows for drug discovery and scientific automation.
+
+### Previous: Qatar University
+
+My work involved research grant proposal preparation in collaboration with principal investigators, alongside the development of computational methods and machine learning frameworks for biomedical imaging, physiological signal processing, clinical data analysis, metabolomics and comparative genomics.
+
+### Contributions by area
+
+- **Mitochondrial Systems Biology & Interactome Portals:** Contributed to mapping the global yeast mitochondrial connectivity landscape across AP-MS and CF-MS proteomics (~13,700 mtPPIs and over 550 conserved macromolecular complexes) and built the public Yeast Mitochondrial Connectivity Portal (yeastportaldb) for exploring assemblies and human disease-linked orthologs.
+  - Publication: https://doi.org/10.1038/s41467-026-72525-2
+- **Virus–Host Proteomics & SARS-CoV-2 Interactomics:** Contributed to characterizing ancestral and variant SARS-CoV-2 human protein interaction networks across organ-specific cells, immune cells, and bodily fluids, and engineered the interactive SARS-CoV-2 Human Interactome Portal (scov2db) for querying AP-MS interactomes and remodeled host complexes.
+  - Publication: https://doi.org/10.1038/s41467-025-60949-1
+- **Bacterial Comparative Genomics, Pangenome GWAS & Longitudinal Surveillance:** Developed reproducible open-source pipelines spanning batch prokaryotic de novo genome assembly and annotation (BactSpadProk), Roary pangenome explainable ML GWAS with SHAP gene-cluster ranking (GWAS_eXML), and longitudinal 1958–2021 Vibrio cholerae pangenome gene prevalence analysis.
+- **Explainable Raman Spectroscopy & Translational ML APIs:** Built cross-instrument Raman spectroscopy preprocessing (ZhangFit baseline correction), t-SNE representation analysis, and SHAP spectral interpretability workflows across four spectrometers, paired with a Flask inference backend serving RamanNet.
+- **Medical Image Segmentation, Self-ONN & Clinical Vision Evaluation:** Engineered modular PyTorch 2D medical segmentation architectures unifying 24 CNN encoder-decoders, Self-Organized Operational Neural Networks (Self-ONN), and two-stage cascaded liver MRI refinement (ModSeg2D); abdominal MRI DICOM-to-BCDUNet pipelines; area-stratified Dice failure auditing used across six peer-reviewed imaging studies (StratDice-SegEval); brain hemorrhage CT YOLO curation; and clinical Flask inference APIs for liver MRI and penile curvature estimation.
+  - Publication: https://doi.org/10.3390/s23218890
+  - Publication: https://doi.org/10.58530/2022/3201
+  - Publication: https://doi.org/10.1016/j.compmedimag.2025.102578
+  - Publication: https://doi.org/10.3390/diagnostics13152537
+  - Publication: https://doi.org/10.3390/diagnostics14232761
+  - Publication: https://doi.org/10.1007/s00521-025-11097-6
+  - Publication: https://doi.org/10.1016/j.jpurol.2023.09.008
+- **Neural Signal Processing & Multichannel EEG Pipelines:** Developed cortical-region PCA + MUSIC/Welch spectral feature extraction pipelines in MATLAB, 3D spatiotemporal EEG surface visualization and overshoot artifact auditing in Python, and MNE-Python BIDS inner speech tensor preparation workflows for EEG emotion recognition and neural decoding.
+  - Publication: https://doi.org/10.3390/bioengineering10010099
+
+## Publications and research impact
+
+### Metrics (December 2026)
+
+- **Google Scholar:** 540 citations, h-index 13, i10-index 14, https://scholar.google.com/citations?user=TB1ACNsAAAAJ
+- **ResearchGate:** 510 citations, h-index 13, https://www.researchgate.net/profile/Sakib-Hossain-27
+- **Total Journal Articles:** 26
+- **Cumulative Journal Impact Factor:** 123.5. Descriptive publication metric (not a standardized measure of individual research impact): sum of Journal Impact Factors across 26 published journal articles, excluding preprints, conference papers, and book chapters.
+- **Highest Journal Impact Factor:** 18.1
+
+Data source: Google Scholar, ResearchGate publication records, and the latest available Journal Impact Factors (last updated: December 2026).
+
+### Featured publications
+
+- **DAmP-based Atlas of Essentialome Genetic Interactions in Escherichia coli Reveals Pathway Dependencies Sustaining Cellular Homeostasis** (2027)
+  - Authors: Zoe Istace, Ali Hosseinnia, Arinnia Manjaly, Sadhna Phanse, Shubham Dutta, Syeda Omara Firdous, Tatiana Saccon, Thomas Haidl, Thomson Patrick Joseph, Trevena N. Youssef, Quynh Ngoc Dang, **Sakib Abrar Hossain**, Stan Xiaogang Li, Dzmitry Padhorny, Dawn White, Tom Kazmirchuk, Jiashu Wang, Hiroyuki Aoki, Mohamed Taha Moutaoufik, Ashkan Golshani, Ayush Kumar, Andrew Emili, Dima Kozakov, Alla Gagarinova, Khaled A. Aly, Mohan Babu
+  - Venue: Nature Protocols (Submitted)
+  - Portal: https://babulab-uofr.shinyapps.io/ecoliessportal/
+- **Global mitochondrial connectivity map reveals the landscape of yeast functional assemblies and conserved protein communities** (2026)
+  - Authors: Matthew Jessulat, Sadhna Phanse, Hiroyuki Aoki, Kirsten Broderick, Qingzhou Zhang, Inês Gomes Castro, Noelle Alexa Novales, **Sakib Abrar Hossain**, Tatiana Saccon, Mohamed Taha Moutaoufik, Thomson Patrick Joseph, Shahreen Amin, Larrisa Hoell, Zoran Minic, Yury Bykov, Noga Preminger, Sahily Gonzalez Crespo, Jamie Snider, Ashkan Golshani, Igor Stagljar, Jose R. Rodriguez-Medina, Catherine F. Clarke, Maya Schuldiner, Mohan Babu
+  - Venue: Nature Communications
+  - DOI: https://doi.org/10.1038/s41467-026-72525-2
+  - Portal: https://babulab-uofr.shinyapps.io/yeastportaldb/
+- **Human protein interaction networks of ancestral and variant SARS-CoV-2 in organ-specific cells and bodily fluids** (2025)
+  - Authors: Kirsten Broderick, Mohamed Taha Moutaoufik, Tatiana Saccon, Ramy Malty, Shahreen Amin, Sadhna Phanse, Thomson Patrick Joseph, Mara Zilocchi, Ali Hosseinnia, Zoe Istace, Maryam Hajikarimlou, **Sakib Abrar**, Jade Fisher, Raelynn Brassard, Ranawaka Perera, Anil Kumar, Hiroyuki Aoki, Matineh Rahmatbakhsh, Matthew Jessulat, Darwyn Kobasa, Frank Dehne, Bhanu Prasad, Alla Gagarinova, M. Joanne Lemieux, Alan Cochrane, Walid A. Houry, Khaled A. Aly, Ashkan Golshani, Mohan Babu
+  - Venue: Nature Communications
+  - DOI: https://doi.org/10.1038/s41467-025-60949-1
+  - Portal: https://babulab-uofr.shinyapps.io/scov2db/
+
+Further journal articles are linked by topic under Professional experience. Full list: https://scholar.google.com/citations?user=TB1ACNsAAAAJ
+
+## Research portals and software
+
+### Yeast Mitochondrial Connectivity Portal
+
+Interactive web database accompanying the global yeast mitochondrial connectivity map. Enables exploration of mitochondrial protein–protein interaction (mtPPI) networks, heteromeric assemblies, and cross-species conservation of human disease–linked orthologs.
+
+- **Portal:** https://babulab-uofr.shinyapps.io/yeastportaldb/
+- **Repository:** https://github.com/BioStoicStician/Yeast_Mitochondrial_Connectivity_Portal
+- **Publication:** https://doi.org/10.1038/s41467-026-72525-2
+- **Status:** Published · Nature Communications (2026)
+- **Role:** Lead Developer
+- **Built with:** Shiny for Python
+
+### SARS-CoV-2 Human Interactome Portal
+
+Interactive bioinformatics portal for exploring human protein interaction networks of ancestral and variant SARS-CoV-2 across organ-specific cells and bodily fluids, including mass spectrometry datasets and remodeled host protein complexes.
+
+- **Portal:** https://babulab-uofr.shinyapps.io/scov2db/
+- **Repository:** https://github.com/BioStoicStician/SARS-CoV-2_Human_Interactome_Portal
+- **Publication:** https://doi.org/10.1038/s41467-025-60949-1
+- **Status:** Published · Nature Communications (2025)
+- **Role:** Lead Developer
+- **Built with:** Shiny for Python
+
+### Essentialome Genetic Interaction Landscape
+
+Interactive data visualization and query platform for exploring Escherichia coli essential gene systems and functional interaction datasets from the Babu Lab (pre-publication resource).
+
+- **Portal:** https://babulab-uofr.shinyapps.io/ecoliessportal/
+- **Status:** Submitted · Nature Protocols (2027)
+- **Role:** Lead Developer
+- **Built with:** R Shiny
+
+## GitHub repositories and computational workflows
+
+Selected repositories from https://github.com/BioStoicStician
 
 ### Bioinformatics & Computational Biology
-- **BactSpadProk** (Software Package, Python) — Zero-dependency Python CLI and object-oriented toolkit that automates batch bacterial genome de novo assembly with SPAdes and functional annotation with Prokka, organizing contigs and GFF/GBK outputs into analysis-ready directories.
+
+- **BactSpadProk** (Software Package, Python): Zero-dependency Python CLI and object-oriented toolkit that automates batch bacterial genome de novo assembly with SPAdes and functional annotation with Prokka, organizing contigs and GFF/GBK outputs into analysis-ready directories.
   - Repository: https://github.com/BioStoicStician/BactSpadProk
-- **GWAS_eXML** (Pipeline, Python) — Explainable machine learning over a bacterial pangenome. Runs Roary on BactSpadProk annotations, turns gene presence/absence into a labelled strain matrix, benchmarks classifiers against a binary phenotype with out-of-fold scoring, and ranks the gene clusters behind the predictions using SHAP.
+- **GWAS_eXML** (Pipeline, Python): Explainable machine learning over a bacterial pangenome. Runs Roary on BactSpadProk annotations, turns gene presence/absence into a labelled strain matrix, benchmarks classifiers against a binary phenotype with out-of-fold scoring, and ranks the gene clusters behind the predictions using SHAP.
   - Repository: https://github.com/BioStoicStician/GWAS_eXML
-- **RamanSpec-XAI** (Workflow, Python) — Cross-instrument Raman spectroscopy workflow covering ZhangFit baseline correction, t-SNE representation analysis, and SHAP interpretability across four spectrometers and five molecular and bacterial biomarker classes over 400–1800 cm⁻¹.
+- **RamanSpec-XAI** (Workflow, Python): Cross-instrument Raman spectroscopy workflow covering ZhangFit baseline correction, t-SNE representation analysis, and SHAP interpretability across four spectrometers and five molecular and bacterial biomarker classes over 400–1800 cm⁻¹.
   - Repository: https://github.com/BioStoicStician/RamanSpec-XAI
-- **Cholera Year-Wise Gene Analysis (1958–2021)** (Research Analysis, Python) — Retrospective pangenome workflow analyzing longitudinal gene presence/absence across Bangladesh *Vibrio cholerae* human isolates (1958–2021) by integrating PATRIC and in-house collection-year metadata with Roary tables and clustered prevalence heatmaps.
+- **Cholera Year-Wise Gene Analysis (1958–2021)** (Research Analysis, Python): Retrospective pangenome workflow analyzing longitudinal gene presence/absence across Bangladesh Vibrio cholerae human isolates (1958–2021) by integrating PATRIC and in-house collection-year metadata with Roary tables and clustered prevalence heatmaps.
   - Repository: https://github.com/BioStoicStician/cholera_year_wise_gene_analysis
 
 ### Medical Computer Vision & Biosignal Analysis
-- **ModSeg2D** (Software Package, Python) — Modular PyTorch toolkit for 2D medical image segmentation, unifying 24 encoder–decoder CNNs, Self-Organized Operational Neural Networks (Self-ONN), 5-fold cross-validation training, and a two-stage cascaded network for anatomical ambiguity. Developed for liver segmentation from T1-weighted abdominal MRI.
+
+- **ModSeg2D** (Software Package, Python): Modular PyTorch toolkit for 2D medical image segmentation, unifying 24 encoder–decoder CNNs, Self-Organized Operational Neural Networks, 5-fold cross-validation training, and a two-stage cascaded network for anatomical ambiguity. Developed for liver segmentation from T1-weighted abdominal MRI.
   - Repository: https://github.com/BioStoicStician/ModSeg2D
-  - Associated publications: Sensors (2023) 23(21), 8890 — https://doi.org/10.3390/s23218890 | ISMRM (2022) #3201 — https://doi.org/10.58530/2022/3201
-- **MRI-DICOM-BCDUNet** (Pipeline, Python) — Batch DICOM-to-PNG conversion and multi-organ mask extraction for abdominal MRI corpora, paired with a pretrained DenseNet201-BCDUNet segmentation network using bidirectional ConvLSTM skip connections and dense bottlenecks.
+  - Publication: Sensors (2023) 23(21), 8890, https://doi.org/10.3390/s23218890
+- **MRI-DICOM-BCDUNet** (Pipeline, Python): Batch DICOM-to-PNG conversion and multi-organ mask extraction for abdominal MRI corpora, paired with a pretrained DenseNet201-BCDUNet segmentation network using bidirectional ConvLSTM skip connections and dense bottlenecks.
   - Repository: https://github.com/BioStoicStician/MRI-DICOM-BCDUNet
-  - Associated publication: Computerized Medical Imaging and Graphics (2025) 124, 102578 — https://doi.org/10.1016/j.compmedimag.2025.102578
-- **StratDice-SegEval** (Computational Tool, Python) — Framework-agnostic CLI that audits segmentation predictions beyond a single aggregate Dice score. Stratifies each slice by ground-truth foreground area and sorts sub-optimal cases into diagnostic Dice bands, exporting stratified and per-image audit tables.
+  - Publication: Computerized Medical Imaging and Graphics (2025) 124, 102578, https://doi.org/10.1016/j.compmedimag.2025.102578
+- **StratDice-SegEval** (Computational Tool, Python): Framework-agnostic CLI that audits segmentation predictions beyond a single aggregate Dice score. Stratifies each slice by ground-truth foreground area and sorts sub-optimal cases into diagnostic Dice bands, exporting stratified and per-image audit tables.
   - Repository: https://github.com/BioStoicStician/StratDice-SegEval
-  - Associated publications: Sensors (2023) 23(21), 8890 — https://doi.org/10.3390/s23218890 | Diagnostics (2023) 13(15), 2537 — https://doi.org/10.3390/diagnostics13152537 | Diagnostics (2024) 14(23), 2761 — https://doi.org/10.3390/diagnostics14232761 | Neural Computing and Applications (2025) — https://doi.org/10.1007/s00521-025-11097-6 | ISMRM (2022) #3201 — https://doi.org/10.58530/2022/3201
-- **CT-Hemo-Mask2YOLO** (Pipeline, Python) — Curates intracranial hemorrhage brain CT cohorts across six subtypes and converts binary lesion segmentation masks into normalized YOLO detection labels for downstream detection models.
+  - Publication: Sensors (2023) 23(21), 8890, https://doi.org/10.3390/s23218890
+- **CT-Hemo-Mask2YOLO** (Pipeline, Python): Curates intracranial hemorrhage brain CT cohorts across six subtypes and converts binary lesion segmentation masks into normalized YOLO detection labels for downstream detection models.
   - Repository: https://github.com/BioStoicStician/CT-Hemo-Mask2YOLO
-  - Associated publication: Diagnostics (2023) 13(15), 2537 — https://doi.org/10.3390/diagnostics13152537
-- **EEG-3D-VizKit** (Computational Tool, Python) — Object-oriented Python CLI for batch 3D spatiotemporal EEG surface plotting across channel, time, and amplitude, with high-amplitude overshoot artifact auditing over hierarchical multi-channel `.mat` datasets such as the SEED emotion corpus.
+  - Publication: Diagnostics (2023) 13(15), 2537, https://doi.org/10.3390/diagnostics13152537
+- **EEG-3D-VizKit** (Computational Tool, Python): Object-oriented Python CLI for batch 3D spatiotemporal EEG surface plotting across channel, time, and amplitude, with high-amplitude overshoot artifact auditing over hierarchical multi-channel .mat datasets such as the SEED emotion corpus.
   - Repository: https://github.com/BioStoicStician/EEG-3D-VizKit
-  - Associated publication: Bioengineering (2023) 10(1), 99 — https://doi.org/10.3390/bioengineering10010099
-- **EEG-MUSIC-Welch-MATLAB** (Pipeline, MATLAB) — Cross-platform MATLAB preprocessing and spectral feature pipeline for multi-channel emotion EEG. Groups scalp electrodes into five cortical regions, applies notch and FIR bandpass filtering, extracts the first principal component per region, and computes MUSIC pseudospectrum and Welch PSD feature tables.
+  - Publication: Bioengineering (2023) 10(1), 99, https://doi.org/10.3390/bioengineering10010099
+- **EEG-MUSIC-Welch-MATLAB** (Pipeline, MATLAB): Cross-platform MATLAB preprocessing and spectral feature pipeline for multi-channel emotion EEG. Groups scalp electrodes into five cortical regions, applies notch and FIR bandpass filtering, extracts the first principal component per region, and computes MUSIC pseudospectrum and Welch PSD feature tables.
   - Repository: https://github.com/BioStoicStician/EEG-MUSIC-Welch-MATLAB
-  - Associated publication: Bioengineering (2023) 10(1), 99 — https://doi.org/10.3390/bioengineering10010099
-- **InnerSpeech-EEG-Prep** (Workflow, Python) — MNE-Python CLI pipeline for the Thinking Out Loud inner speech BIDS EEG dataset. Reads MNE epoch files, exports channel metadata, and organizes epochs into machine-learning-ready NumPy tensors across three speech paradigms and four directional classes.
+  - Publication: Bioengineering (2023) 10(1), 99, https://doi.org/10.3390/bioengineering10010099
+- **InnerSpeech-EEG-Prep** (Workflow, Python): MNE-Python CLI pipeline for the Thinking Out Loud inner speech BIDS EEG dataset. Reads MNE epoch files, exports channel metadata, and organizes epochs into machine-learning-ready NumPy tensors across three speech paradigms and four directional classes.
   - Repository: https://github.com/BioStoicStician/InnerSpeech-EEG-Prep
-- **MUSIC_based_EEG_feature_extraction** (Research Analysis, Python/MATLAB, Archived) — Archived M.Sc. thesis codebase in MATLAB and Python for MUSIC-based feature extraction and neural information processing applied to multichannel EEG emotion recognition. Preserved for archival and research reference.
+- **MUSIC_based_EEG_feature_extraction** (Research Analysis, Python, Archived): Archived M.Sc. thesis codebase in MATLAB and Python for MUSIC-based feature extraction and neural information processing applied to multichannel EEG emotion recognition. Preserved for archival and research reference.
   - Repository: https://github.com/BioStoicStician/MUSIC_based_EEG_feature_extraction
-  - Associated publication: Bioengineering (2023) 10(1), 99 — https://doi.org/10.3390/bioengineering10010099
+  - Publication: Bioengineering (2023) 10(1), 99, https://doi.org/10.3390/bioengineering10010099
 
 ### Web Portals & Software Development
-- **Yeast Mitochondrial Connectivity Portal** (Web Portal, Shiny for Python) — Interactive portal for the yeast mitochondrial protein interaction network and complex landscape, with searchable AP-MS and CF-MS interaction explorers and multiprotein complex network views.
+
+- **Yeast Mitochondrial Connectivity Portal** (Web Portal, Python): Shiny for Python portal for the yeast mitochondrial protein interaction network and complex landscape, with searchable AP-MS and CF-MS interaction explorers and interactive multiprotein complex network views.
   - Repository: https://github.com/BioStoicStician/Yeast_Mitochondrial_Connectivity_Portal
   - Live application: https://babulab-uofr.shinyapps.io/yeastportaldb/
-  - Associated publication: Nature Communications (2026) — https://doi.org/10.1038/s41467-026-72525-2
-- **SARS-CoV-2 Human Interactome Portal** (Web Portal, Shiny for Python) — Interactive portal for the ancestral and variant SARS-CoV-2 to human protein interaction landscape across organ cell lines, immune cells, and patient saliva, with filterable AP-MS interaction tables and UniProt cross-links.
+  - Publication: Nature Communications (2026), https://doi.org/10.1038/s41467-026-72525-2
+- **SARS-CoV-2 Human Interactome Portal** (Web Portal, Python): Shiny for Python portal for the ancestral and variant SARS-CoV-2 to human protein interaction landscape across organ cell lines, immune cells, and patient saliva, with filterable AP-MS interaction tables and UniProt cross-links.
   - Repository: https://github.com/BioStoicStician/SARS-CoV-2_Human_Interactome_Portal
   - Live application: https://babulab-uofr.shinyapps.io/scov2db/
-  - Associated publication: Nature Communications (2025) — https://doi.org/10.1038/s41467-025-60949-1
-- **Personal Academic Website** (Web Portal, JavaScript) — Zero-dependency static academic portfolio in HTML, CSS, and JavaScript with dark/light editorial theme, data-driven content configuration, interactive multi-omics visualizer, and AI-agent endpoints (`llms.txt`, `profile.json`, `data/repositories.json`).
+  - Publication: Nature Communications (2025), https://doi.org/10.1038/s41467-025-60949-1
+- **Personal Academic Website** (Web Portal, JavaScript): Source for this site: a zero-dependency static academic portfolio in HTML, CSS, and JavaScript with a light and dark editorial theme, data-driven content configuration, and an interactive protein interaction network canvas.
   - Repository: https://github.com/BioStoicStician/BioStoicStician.github.io
   - Live application: https://biostoicstician.github.io/
-- **RamanNet API** (API, Python/Flask) — Flask backend reference for RamanNet. Receives a Raman spectrum, applies Zhang baseline correction, runs the trained ridge classifier, and returns the spectra plus two positively contributing SHAP regions for frontend visualization.
+- **RamanNet API** (API, Python): Flask backend reference for RamanNet. Receives a Raman spectrum, applies Zhang baseline correction, runs the trained ridge classifier, and returns the spectra plus two positively contributing SHAP regions for the frontend to plot.
   - Repository: https://github.com/BioStoicStician/flask_api_RamanNet
   - Live application: https://ramannet.netlify.app/
-- **Liver Segmentation API** (API, Python/Flask) — Flask backend reference for a T1-weighted abdominal MRI liver segmentation demo. Converts an uploaded slice to grayscale, resizes it, runs the segmentation model in memory, and renders a binary mask with a liver-content label.
+- **Liver Segmentation API** (API, Python): Flask backend reference for a T1-weighted abdominal MRI liver segmentation demo. Converts an uploaded slice to grayscale, resizes it, runs the segmentation model, and renders a binary mask with a liver-content label. Processed in memory, with no checkpoints or patient data in the repository.
   - Repository: https://github.com/BioStoicStician/flask_api_LiverSegmentation
-  - Associated publication: Sensors (2023) 23(21), 8890 — https://doi.org/10.3390/s23218890
-- **Penile Curvature API** (API, Python/Flask) — Flask backend reference for the image-processing stage of an AI-based penile curvature estimation tool (upload, region crop, and segmentation mask).
+  - Publication: Sensors (2023) 23(21), 8890, https://doi.org/10.3390/s23218890
+- **Penile Curvature API** (API, Python): Flask backend reference for the image-processing stage of an AI-based penile curvature estimation tool. Receives an image, crops the detected region, and returns the segmentation mask. Covers upload, crop, and segmentation only; angle measurement is outside this snapshot.
   - Repository: https://github.com/BioStoicStician/flask_api_PenileCurvature
-  - Associated publication: Journal of Pediatric Urology (2024) 20(1), 90.e1–90.e6 — https://doi.org/10.1016/j.jpurol.2023.09.008
+  - Publication: Journal of Pediatric Urology (2024) 20(1), 90.e1–90.e6, https://doi.org/10.1016/j.jpurol.2023.09.008
 
-## Professional Experience
-- **Graduate Research Assistant & PhD Researcher** — Babu Lab, Department of Biochemistry, University of Regina, Regina, Saskatchewan, Canada (September 2023 – Present)
-  - Supervisor: Dr. Mohan Babu
-  - My research focuses on investigating mitochondrial dysfunction and its role in the pathogenesis of neurodegenerative diseases, alongside the orchestration of agentic AI workflows for drug discovery and scientific automation.
-  - Proteomics, transcriptomics and interaction networks: Large-scale proteomics, phosphoproteomics and protein–protein interaction network analysis, integrated with single-cell, spatial and bulk RNA-seq transcriptomics. (Nature Communications, 2026: https://doi.org/10.1038/s41467-026-72525-2; Nature Communications, 2025: https://doi.org/10.1038/s41467-025-60949-1)
-  - Mitochondrial assemblies and disease mechanisms: Characterization of mitochondrial protein complexes and the molecular mechanisms underlying mitochondrial and neurodegenerative disorders.
-  - Structural bioinformatics and molecular simulation: Multi-omics characterization to prioritize protein–protein interactions, protein complexes and protein–drug pairs, followed by structural modelling, molecular docking and molecular dynamics simulations.
-  - AI-assisted drug discovery: AI-driven therapeutic discovery pipelines, biomedical knowledge graphs and knowledge graph–guided target prioritization.
-  - Research portals and computational workflows: Lead development of interactive databases for exploring the lab’s interaction datasets, and agentic AI workflows for genomics and proteomics. (Yeast mitochondrial portal: https://babulab-uofr.shinyapps.io/yeastportaldb/; SARS-CoV-2 portal: https://babulab-uofr.shinyapps.io/scov2db/; E. coli essentialome portal: https://babulab-uofr.shinyapps.io/ecoliessportal/)
-  - Experimental biology: Developing hands-on expertise in experimental biology and cell-based drug screening alongside computational research.
-- **Research Engineer** — Qatar University Machine Learning Research Group (QUMLRG), Qatar University, Remote (August 2021 – August 2023)
-  - My work involved research grant proposal preparation in collaboration with principal investigators, alongside the development of computational methods and machine learning frameworks for biomedical imaging, physiological signal processing, clinical data analysis, metabolomics and comparative genomics.
-  - Grant proposal development: Contributed to the preparation of research grant proposals for the Qatar National Research Fund (QNRF) and the UK’s Medical Research Council (MRC) under the supervision of principal investigators. (Qatar National Research Fund (QNRF): https://www.qnrf.org/; Medical Research Council (UK): https://www.ukri.org/councils/mrc/)
-  - Biomedical imaging: Deep learning and computer vision for MRI, CT, chest and cephalometric X-ray, and histopathology images, spanning organ and lesion segmentation, classification, disease severity assessment and three-dimensional visualization. (Liver MRI segmentation (Sensors, 2023): https://doi.org/10.3390/s23218890; Liver MRI segmentation (conference paper, ISMRM-ESMRMB, 2022): https://doi.org/10.58530/2022/3201; Liver and tumor decoders (Diagnostics, 2024): https://doi.org/10.3390/diagnostics14232761; Intracranial hemorrhage CT (Diagnostics, 2023): https://doi.org/10.3390/diagnostics13152537; TB-CXRNet (Cognitive Computation, 2024): https://doi.org/10.1007/s12559-024-10259-3; BIO-CXRNet (Neural Computing and Applications, 2023): https://doi.org/10.1007/s00521-023-08606-w; Urethral plate scoring (Journal of Pediatric Urology, 2023): https://doi.org/10.1016/j.jpurol.2023.03.033; Penile curvature estimation (Journal of Pediatric Urology, 2024): https://doi.org/10.1016/j.jpurol.2023.09.008; Glioma grade and Ki-67 prediction (Computerized Medical Imaging and Graphics, 2025): https://doi.org/10.1016/j.compmedimag.2025.102578; Self-CephaloNet (Neural Computing and Applications, 2025): https://doi.org/10.1007/s00521-025-11097-6; Breast cancer histopathology (International Journal of Computational Intelligence Systems, 2026): https://doi.org/10.1007/s44196-026-01273-4; ModSeg2D: https://github.com/BioStoicStician/ModSeg2D; MRI-DICOM-BCDUNet: https://github.com/BioStoicStician/MRI-DICOM-BCDUNet)
-  - Physiological signals: Machine learning and signal processing pipelines for EEG, ECG, PPG, blood pressure and respiratory sound data. (EEG emotion classification (Bioengineering, 2023): https://doi.org/10.3390/bioengineering10010099; NABNet blood pressure estimation (Biomedical Signal Processing and Control, 2023): https://doi.org/10.1016/j.bspc.2022.104247; Oscillometric blood pressure (Biomedical Engineering Letters, 2025): https://doi.org/10.1007/s13534-025-00496-2; QUCoughScope (Diagnostics, 2022): https://doi.org/10.3390/diagnostics12040920; PPG emotion recognition (book chapter, Affective Computing in Healthcare, 2023): https://doi.org/10.1088/978-0-7503-5182-9ch5)
-  - Clinical data and metabolomics: Analysis of clinical electronic health records, gene expression and small-molecule metabolomics data for biomarker discovery. (COVID-19 ICU admission risk (Diagnostics, 2022): https://doi.org/10.3390/diagnostics12092144; CardioTabNet (Health Information Science and Systems, 2025): https://doi.org/10.1007/s13755-025-00361-7; Influenza metabolomics (Diagnostics, 2024): https://doi.org/10.3390/diagnostics14192214; COVID-19 metabolomics (Metabolites, 2025): https://doi.org/10.3390/metabo15010044; Glioma classification (Genes, 2026): https://doi.org/10.3390/genes17050511)
-  - Comparative genomics: Contributions to comparative bacterial genomics and genome-wide association studies of antimicrobial resistance. (XDR Acinetobacter (BMC Genomics, 2022): https://doi.org/10.1186/s12864-022-08991-x; Stutzerimonas stutzeri genome (Microbiology Resource Announcements, 2024): https://doi.org/10.1128/mra.00001-24; Vibrio alginolyticus genome (Microbiology Resource Announcements, 2025): https://doi.org/10.1128/mra.01290-24; Comamonas kerstersii genomics (PLOS ONE, 2026): https://doi.org/10.1371/journal.pone.0346980; XDR Klebsiella pneumoniae genome (Microbiology Resource Announcements, 2026): https://doi.org/10.1128/mra.01345-25; GWAS_eXML: https://github.com/BioStoicStician/GWAS_eXML)
-  - Research software and deployment: Embedded systems, scientific software, backend services and DevOps infrastructure for deploying and maintaining research applications and data pipelines. (Liver segmentation API: https://github.com/BioStoicStician/flask_api_LiverSegmentation; Penile curvature API: https://github.com/BioStoicStician/flask_api_PenileCurvature; RamanNet API: https://github.com/BioStoicStician/flask_api_RamanNet)
+## Technical and experimental expertise
+
+### Computational
+
+- Computational Systems Biology
+- Bioinformatics
+- Artificial Intelligence
+- Large-Scale Proteomics
+- Phosphoproteomics
+- Protein–Protein Interaction Networks
+- Structural Bioinformatics
+- Single-Cell & Spatial Omics
+- Mitochondrial Disorders
+- Neurodegenerative Disease Pathogenesis
+- AI-Driven Drug Discovery
+- Molecular Modeling
+- Knowledge Graph Therapeutics
+- Agentic AI for Genomics & Proteomics
+- Lab-in-the-Loop Discovery
+- Medical Computer Vision
+- Biosignal Processing
+
+### Experimental (developing)
+
+- Experimental Biology
+- Cell-Based Drug Screening
+
+## Professional experience
+
+### Graduate Research Assistant & PhD Researcher, University of Regina
+
+- **Group:** Babu Lab, https://babulab.ca/
+- **Department:** Department of Biochemistry
+- **Supervisor:** Dr. Mohan Babu
+- **Location:** Regina, Saskatchewan, Canada
+- **Period:** September 2023 – Present
+
+My research focuses on investigating mitochondrial dysfunction and its role in the pathogenesis of neurodegenerative diseases, alongside the orchestration of agentic AI workflows for drug discovery and scientific automation.
+
+- **Proteomics, transcriptomics and interaction networks:** Large-scale proteomics, phosphoproteomics and protein–protein interaction network analysis, integrated with single-cell, spatial and bulk RNA-seq transcriptomics.
+  - Nature Communications, 2026: https://doi.org/10.1038/s41467-026-72525-2
+  - Nature Communications, 2025: https://doi.org/10.1038/s41467-025-60949-1
+- **Mitochondrial assemblies and disease mechanisms:** Characterization of mitochondrial protein complexes and the molecular mechanisms underlying mitochondrial and neurodegenerative disorders.
+- **Structural bioinformatics and molecular simulation:** Multi-omics characterization to prioritize protein–protein interactions, protein complexes and protein–drug pairs, followed by structural modelling, molecular docking and molecular dynamics simulations.
+- **AI-assisted drug discovery:** AI-driven therapeutic discovery pipelines, biomedical knowledge graphs and knowledge graph–guided target prioritization.
+- **Research portals and computational workflows:** Lead development of interactive databases for exploring the lab’s interaction datasets, and agentic AI workflows for genomics and proteomics.
+  - Yeast mitochondrial portal: https://babulab-uofr.shinyapps.io/yeastportaldb/
+  - SARS-CoV-2 portal: https://babulab-uofr.shinyapps.io/scov2db/
+  - E. coli essentialome portal: https://babulab-uofr.shinyapps.io/ecoliessportal/
+- **Experimental biology:** Developing hands-on expertise in experimental biology and cell-based drug screening alongside computational research.
+
+### Research Engineer, Qatar University
+
+- **Group:** Qatar University Machine Learning Research Group (QUMLRG)
+- **Location:** Remote
+- **Period:** August 2021 – August 2023
+
+My work involved research grant proposal preparation in collaboration with principal investigators, alongside the development of computational methods and machine learning frameworks for biomedical imaging, physiological signal processing, clinical data analysis, metabolomics and comparative genomics.
+
+- **Grant proposal development:** Contributed to the preparation of research grant proposals for the Qatar National Research Fund (QNRF) and the UK’s Medical Research Council (MRC) under the supervision of principal investigators.
+  - Qatar National Research Fund (QNRF): https://www.qnrf.org/
+  - Medical Research Council (UK): https://www.ukri.org/councils/mrc/
+- **Biomedical imaging:** Deep learning and computer vision for MRI, CT, chest and cephalometric X-ray, and histopathology images, spanning organ and lesion segmentation, classification, disease severity assessment and three-dimensional visualization.
+  - Liver MRI segmentation (Sensors, 2023): https://doi.org/10.3390/s23218890
+  - Liver MRI segmentation (conference paper, ISMRM-ESMRMB, 2022): https://doi.org/10.58530/2022/3201
+  - Liver and tumor decoders (Diagnostics, 2024): https://doi.org/10.3390/diagnostics14232761
+  - Intracranial hemorrhage CT (Diagnostics, 2023): https://doi.org/10.3390/diagnostics13152537
+  - TB-CXRNet (Cognitive Computation, 2024): https://doi.org/10.1007/s12559-024-10259-3
+  - BIO-CXRNet (Neural Computing and Applications, 2023): https://doi.org/10.1007/s00521-023-08606-w
+  - Urethral plate scoring (Journal of Pediatric Urology, 2023): https://doi.org/10.1016/j.jpurol.2023.03.033
+  - Penile curvature estimation (Journal of Pediatric Urology, 2024): https://doi.org/10.1016/j.jpurol.2023.09.008
+  - Glioma grade and Ki-67 prediction (Computerized Medical Imaging and Graphics, 2025): https://doi.org/10.1016/j.compmedimag.2025.102578
+  - Self-CephaloNet (Neural Computing and Applications, 2025): https://doi.org/10.1007/s00521-025-11097-6
+  - Breast cancer histopathology (International Journal of Computational Intelligence Systems, 2026): https://doi.org/10.1007/s44196-026-01273-4
+  - ModSeg2D: https://github.com/BioStoicStician/ModSeg2D
+  - MRI-DICOM-BCDUNet: https://github.com/BioStoicStician/MRI-DICOM-BCDUNet
+- **Physiological signals:** Machine learning and signal processing pipelines for EEG, ECG, PPG, blood pressure and respiratory sound data.
+  - EEG emotion classification (Bioengineering, 2023): https://doi.org/10.3390/bioengineering10010099
+  - NABNet blood pressure estimation (Biomedical Signal Processing and Control, 2023): https://doi.org/10.1016/j.bspc.2022.104247
+  - Oscillometric blood pressure (Biomedical Engineering Letters, 2025): https://doi.org/10.1007/s13534-025-00496-2
+  - QUCoughScope (Diagnostics, 2022): https://doi.org/10.3390/diagnostics12040920
+  - PPG emotion recognition (book chapter, Affective Computing in Healthcare, 2023): https://doi.org/10.1088/978-0-7503-5182-9ch5
+- **Clinical data and metabolomics:** Analysis of clinical electronic health records, gene expression and small-molecule metabolomics data for biomarker discovery.
+  - COVID-19 ICU admission risk (Diagnostics, 2022): https://doi.org/10.3390/diagnostics12092144
+  - CardioTabNet (Health Information Science and Systems, 2025): https://doi.org/10.1007/s13755-025-00361-7
+  - Influenza metabolomics (Diagnostics, 2024): https://doi.org/10.3390/diagnostics14192214
+  - COVID-19 metabolomics (Metabolites, 2025): https://doi.org/10.3390/metabo15010044
+  - Glioma classification (Genes, 2026): https://doi.org/10.3390/genes17050511
+- **Comparative genomics:** Contributions to comparative bacterial genomics and genome-wide association studies of antimicrobial resistance.
+  - XDR Acinetobacter (BMC Genomics, 2022): https://doi.org/10.1186/s12864-022-08991-x
+  - Stutzerimonas stutzeri genome (Microbiology Resource Announcements, 2024): https://doi.org/10.1128/mra.00001-24
+  - Vibrio alginolyticus genome (Microbiology Resource Announcements, 2025): https://doi.org/10.1128/mra.01290-24
+  - Comamonas kerstersii genomics (PLOS ONE, 2026): https://doi.org/10.1371/journal.pone.0346980
+  - XDR Klebsiella pneumoniae genome (Microbiology Resource Announcements, 2026): https://doi.org/10.1128/mra.01345-25
+  - GWAS_eXML: https://github.com/BioStoicStician/GWAS_eXML
+- **Research software and deployment:** Embedded systems, scientific software, backend services and DevOps infrastructure for deploying and maintaining research applications and data pipelines.
+  - Liver segmentation API: https://github.com/BioStoicStician/flask_api_LiverSegmentation
+  - Penile curvature API: https://github.com/BioStoicStician/flask_api_PenileCurvature
+  - RamanNet API: https://github.com/BioStoicStician/flask_api_RamanNet
 
 ## Education
-- **PhD in Computational Systems Biology** — University of Regina, Department of Biochemistry (Babu Lab), Regina, SK, Canada (September 2025 – Present)
-- **MSc in Biochemistry** — University of Regina, Department of Biochemistry, Regina, SK, Canada (September 2023 – August 2025)
-- **MSc in Computer Science and Engineering** — Machine learning, natural language processing and advanced graph networks
-- **BSc in Biomedical Engineering** — Biosignal and image processing, biomedical instrumentation and embedded systems
 
-## About Me
+- **PhD in Computational Systems Biology:** University of Regina, Regina, SK, Canada, September 2025 – Present
+- **MSc in Biochemistry:** University of Regina, Regina, SK, Canada, September 2023 – August 2025
+- **MSc in Computer Science and Engineering:** Machine learning, natural language processing and advanced graph networks
+- **BSc in Biomedical Engineering:** Biosignal and image processing, biomedical instrumentation and embedded systems
+
+## Collaborations
+
+I’ve worked and published with researchers from these institutions through direct and supervisor-led collaborations.
+
+- University of Regina
+- Qatar University
+- University of Toronto
+- Weizmann Institute of Science
+- UCLA
+- Stanford University
+- McGill University
+- Weill Cornell Medicine
+- Icahn School of Medicine at Mount Sinai
+- University of Illinois Chicago (UIC)
+- University of Texas at Austin
+- Oregon Health and Science University
+- University of Manitoba
+- University of Nottingham
+- Carleton University
+- University of New Brunswick
+
+## Research philosophy and personal interests
 
 ### Research Philosophy
+
 I believe science should serve the betterment of human life, creating opportunities for all, particularly the underprivileged and underserved. Guided by peace, love, compassion, and the fundamental equality of all human beings, I see science as a unifying force that brings people together in the pursuit of knowledge and collective progress.
 
 ### Perspective on Artificial Intelligence
+
 I believe artificial intelligence will play a pivotal role in shaping our future, advancing human well-being, democratizing access to knowledge, and enabling us to solve some of humanity's most complex scientific and societal challenges.
 
-### Future Career Aspirations — At the Frontiers of Scientific Discovery
+### At the Frontiers of Scientific Discovery
+
 My long-term goal is to work at the forefront of autonomous scientific discovery, in a fully automated laboratory where artificial intelligence, robotics, and experimental biology converge to explore some of the most profound unanswered questions of life, from disease pathogenesis and human consciousness to the fundamental principles governing biological systems. Whether in academia or industry, my aspirations are centred on advancing scientific discovery, expanding the frontiers of human knowledge, and contributing to the betterment of humanity.
 
-### Funding Acknowledgements
+### Acknowledgements
+
 I am deeply grateful to the people of Canada, particularly the people of Saskatchewan, as well as the Canadian Institutes of Health Research (CIHR), Mitacs, and the ARSACS Foundation, whose support and investment in science have made my doctoral research possible. Through my research into neurodegenerative diseases and potential therapeutic opportunities, I aspire to give back to the society that has invested in my scientific journey.
+
+## Contact and professional profiles
+
+- **Laboratory:** Babu Lab · Department of Biochemistry, University of Regina
+- **Location:** Research and Innovation Centre, University of Regina, Regina, SK, Canada
+- **Google Scholar:** https://scholar.google.com/citations?user=TB1ACNsAAAAJ
+- **ResearchGate:** https://www.researchgate.net/profile/Sakib-Hossain-27
+- **LinkedIn:** https://www.linkedin.com/in/sakib-abrar-hossain-765773185/
+- **ORCID:** https://orcid.org/0000-0002-5000-761X
+- **GitHub:** https://github.com/BioStoicStician
+- **Babu Lab:** https://babulab.ca/
+- **Wikidata:** https://www.wikidata.org/wiki/Q142468462

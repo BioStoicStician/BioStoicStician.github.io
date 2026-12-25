@@ -63,6 +63,7 @@
   <meta name="twitter:image" content="https://biostoicstician.github.io/assets/og-card.png?v=2" />
 
   <!-- Machine-Readable AI Agent Endpoints -->
+  <link rel="alternate" type="text/html" href="https://biostoicstician.github.io/ai/" title="Text version for AI agents" />
   <link rel="alternate" type="text/plain" href="https://biostoicstician.github.io/llms.txt" title="LLM-friendly plain text profile" />
   <link rel="alternate" type="application/json" href="https://biostoicstician.github.io/profile.json" title="Structured JSON profile for AI agents" />
 
@@ -330,7 +331,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=20261225j" />
+  <link rel="stylesheet" href="css/style.css?v=20261225k" />
   <script>
     // Follow the browser or system theme unless the visitor picked the other one with the toggle.
     (function () {
@@ -377,13 +378,20 @@
         <a href="#education">Education</a>
         <a href="#about-me">About Me</a>
         <a href="#contact">Contact</a>
-        <button class="nav-ai-btn" type="button" aria-haspopup="dialog" aria-controls="ai-agent-modal">
-          <span class="nav-ai-dot" aria-hidden="true"></span>
-          <span>For AI Agents</span>
-        </button>
       </nav>
 
       <div class="header-actions">
+        <nav class="mode-switch" aria-label="Site version">
+          <a href="#top" aria-current="page" title="For Humans">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"></path></svg>
+            <span>For Humans</span>
+          </a>
+          <a href="ai/" title="For AI Agents">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4M2 14h2M20 14h2M9 13v2M15 13v2"></path><rect x="4" y="8" width="16" height="12" rx="3"></rect></svg>
+            <span>For AI Agents</span>
+          </a>
+        </nav>
+
         <button
           class="icon-btn"
           id="theme-toggle"
@@ -1192,15 +1200,6 @@
     <div class="container footer-inner">
       <p>&copy; <span id="footer-year"></span> Sakib Abrar Hossain · Department of Biochemistry, University of Regina</p>
       <p class="footer-links">
-        <button
-          class="footer-ai-btn"
-          type="button"
-          aria-haspopup="dialog"
-          aria-controls="ai-agent-modal"
-        >
-          <span>For AI Agents</span>
-        </button>
-        <span aria-hidden="true">·</span>
         <a href="llms.txt" target="_blank" rel="noopener noreferrer">llms.txt</a>
         <span aria-hidden="true">·</span>
         <a href="profile.json" target="_blank" rel="noopener noreferrer">profile.json</a>
@@ -1222,59 +1221,6 @@
     </div>
     <div class="sc-dialog-view" id="sc-dialog-view"><img id="sc-dialog-img" alt="" /></div>
   </dialog>
-
-  <!-- For AI Agents: Machine-Readable Modal -->
-  <div
-    class="ai-modal-backdrop"
-    id="ai-agent-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="ai-modal-title"
-    hidden
-  >
-    <div class="ai-modal-panel">
-      <div class="ai-modal-header">
-        <div>
-          <span class="ai-modal-kicker">Machine-Readable Profile</span>
-          <h2 class="ai-modal-title" id="ai-modal-title">For AI Agents &amp; LLMs</h2>
-        </div>
-        <button class="icon-btn" id="ai-agent-close" type="button" aria-label="Close AI reader">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <path d="M18 6 6 18M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
-
-      <p class="ai-modal-lead">
-        Clean, structured context optimized for AI assistants, research agents, and crawlers—zero visual noise, ready to copy or fetch directly.
-      </p>
-
-      <div class="ai-modal-toolbar">
-        <div class="ai-format-tabs" role="tablist" aria-label="Machine-readable format">
-          <button class="ai-format-tab is-active" type="button" role="tab" aria-selected="true" data-format="markdown">
-            Markdown (llms.txt)
-          </button>
-          <button class="ai-format-tab" type="button" role="tab" aria-selected="false" data-format="json">
-            JSON (profile.json)
-          </button>
-        </div>
-
-        <div class="ai-modal-actions">
-          <button class="btn btn-primary btn-sm" id="ai-copy-btn" type="button">
-            Copy for LLM
-          </button>
-          <a class="btn btn-secondary btn-sm" href="llms.txt" target="_blank" rel="noopener noreferrer">
-            Raw llms.txt ↗
-          </a>
-          <a class="btn btn-secondary btn-sm" href="profile.json" target="_blank" rel="noopener noreferrer">
-            Raw JSON ↗
-          </a>
-        </div>
-      </div>
-
-      <pre class="ai-modal-code"><code id="ai-modal-output"></code></pre>
-    </div>
-  </div>
 
   <!-- Curated repository portfolio: inline copy of data/repositories.json so the
        dashboard renders without a network round-trip and crawlers can read it.
@@ -1706,7 +1652,7 @@
 <!-- REPO_JSONLD_END -->
 
   <script src="js/data.js?v=20261225n"></script>
-  <script src="js/main.js?v=20261225n"></script>
+  <script src="js/main.js?v=20261225o"></script>
   <script src="js/research-viz.js?v=20261224v" defer></script>
 </body>
 </html>

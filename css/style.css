@@ -187,7 +187,7 @@ img {
 }
 
 .site-nav a {
-  padding: 6px 10px;
+  padding: 6px 7px;
   border-radius: 999px;
   font-size: 0.85rem;
   font-weight: 500;
@@ -200,43 +200,6 @@ img {
 .site-nav a.is-active {
   color: var(--accent);
   background: var(--accent-soft);
-}
-
-.nav-ai-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-left: 6px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--accent-3) 48%, transparent);
-  background: var(--accent-3-soft);
-  color: var(--accent-3);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
-}
-
-.nav-ai-btn:hover {
-  border-color: var(--accent-3);
-  color: var(--text);
-  box-shadow: 0 0 22px -6px rgba(167, 139, 250, 0.65);
-}
-
-.nav-ai-btn:focus-visible {
-  outline: 2px solid var(--accent-3);
-  outline-offset: 3px;
-}
-
-.nav-ai-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent-3);
-  box-shadow: 0 0 8px var(--accent-3);
 }
 
 /* Tighter links so the full toolbar fits just above the menu breakpoint */
@@ -253,11 +216,6 @@ img {
     padding-inline: 6px;
     font-size: 0.8rem;
   }
-
-  .nav-ai-btn {
-    padding-inline: 9px;
-    font-size: 0.72rem;
-  }
 }
 
 .header-actions {
@@ -267,6 +225,78 @@ img {
   /* The header no longer opens with a brand, so this keeps the controls on the
      right even when the nav collapses into the mobile menu. */
   margin-left: auto;
+}
+
+/* For Humans / For AI Agents (index.html and ai/index.html) */
+.mode-switch {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface);
+}
+
+.mode-switch a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.18s ease;
+}
+
+.mode-switch a:hover,
+.mode-switch a[aria-current] {
+  color: var(--accent-hover);
+}
+
+.mode-switch a[aria-current]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent-soft);
+  view-transition-name: mode-switch-active;
+}
+
+.mode-switch a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.mode-switch svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+/* Icons only where the full toolbar or a very small phone leaves no room */
+@media (min-width: 981px) and (max-width: 1199px), (max-width: 380px) {
+  body:not(.ai-page) .mode-switch a {
+    padding: 0 9px;
+  }
+
+  body:not(.ai-page) .mode-switch span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* The highlight slides across when switching between the two versions */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 }
 
 .icon-btn {
@@ -1538,129 +1568,6 @@ li:first-child > .intro-icon::after {
   color: var(--accent);
 }
 
-/* For AI Agents Modal */
-.ai-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 120;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  background: rgba(3, 7, 18, 0.78);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.ai-modal-panel {
-  width: 100%;
-  max-width: 860px;
-  max-height: 88vh;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  background: var(--surface-solid);
-  border: 1px solid color-mix(in srgb, var(--accent-3) 40%, var(--border));
-  border-radius: var(--radius-lg);
-  padding: 24px 26px;
-  box-shadow: var(--shadow-md), 0 0 48px -14px rgba(167, 139, 250, 0.45);
-}
-
-.ai-modal-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.ai-modal-kicker {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-  color: var(--accent-3);
-  margin-bottom: 4px;
-}
-
-.ai-modal-title {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: 1.65rem;
-  font-weight: 500;
-  line-height: 1.15;
-}
-
-.ai-modal-lead {
-  margin: 0;
-  font-size: 0.92rem;
-  color: var(--text-secondary);
-}
-
-.ai-modal-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.ai-format-tabs {
-  display: inline-flex;
-  gap: 6px;
-  padding: 4px;
-  border-radius: 11px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-}
-
-.ai-format-tab {
-  padding: 6px 12px;
-  border-radius: 8px;
-  border: none;
-  background: transparent;
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.16s ease;
-}
-
-.ai-format-tab:hover {
-  color: var(--text);
-}
-
-.ai-format-tab.is-active {
-  background: var(--accent-3-soft);
-  color: var(--accent-3);
-  font-weight: 600;
-}
-
-.ai-modal-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.ai-modal-code {
-  margin: 0;
-  flex: 1;
-  min-height: 260px;
-  max-height: 52vh;
-  overflow: auto;
-  padding: 18px 20px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  line-height: 1.62;
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
 /* Interactive Web Portals */
 .portals-grid {
   display: grid;
@@ -2878,27 +2785,12 @@ html[data-theme="light"] .is-current > .edu-period {
   flex-wrap: wrap;
 }
 
-.footer-ai-btn {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-
-.footer-ai-btn:hover,
 .footer-links a:hover {
   color: var(--accent);
 }
 
 /* Responsive */
 @media (max-width: 980px) {
-  .nav-ai-btn {
-    align-self: flex-start;
-    margin: 6px 0 0;
-  }
-
   .menu-toggle {
     display: inline-grid;
   }
@@ -3071,10 +2963,6 @@ html[data-theme="light"] .is-current > .edu-period {
   .github-card,
   .impact-dashboard {
     padding: 20px;
-  }
-
-  .ai-modal-panel {
-    padding: 18px;
   }
 }
 

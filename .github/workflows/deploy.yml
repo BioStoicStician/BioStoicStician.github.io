@@ -79,6 +79,9 @@ jobs:
           print("Refreshed data/github-contributions.json:", out["totalContributions"], "contributions")
           EOF
 
+      - name: Build the text version for AI agents
+        run: node tools/build_ai.mjs
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
