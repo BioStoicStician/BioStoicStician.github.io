@@ -404,8 +404,22 @@ window.SITE_DATA = {
       period: "August 2021 – August 2023",
       startDate: "2021-08",
       endDate: "2023-08",
-      summary: "My work focused on developing computational methods and machine learning frameworks for biomedical imaging, physiological signal analysis, clinical data analysis, metabolomics and comparative genomics.",
+      summary: "My work involved research grant proposal preparation in collaboration with principal investigators, alongside the development of computational methods and machine learning frameworks for biomedical imaging, physiological signal processing, clinical data analysis, metabolomics and comparative genomics.",
       contributions: [
+        {
+          title: "Grant proposal development",
+          text: "Contributed to the preparation of research grant proposals for the Qatar National Research Fund (QNRF) and the UK’s Medical Research Council (MRC) in collaboration with principal investigators.",
+          links: [
+            {
+              label: "Qatar National Research Fund (QNRF) ↗",
+              url: "https://www.qnrf.org/"
+            },
+            {
+              label: "Medical Research Council (UK) ↗",
+              url: "https://www.ukri.org/councils/mrc/"
+            }
+          ]
+        },
         {
           title: "Biomedical imaging",
           text: "Deep learning and computer vision for MRI, CT, chest and cephalometric X-ray, and histopathology images, spanning organ and lesion segmentation, classification, disease severity assessment and three-dimensional visualization.",
