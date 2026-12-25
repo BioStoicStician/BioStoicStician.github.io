@@ -409,7 +409,7 @@ window.SITE_DATA = {
       contributions: [
         {
           title: "Biomedical imaging",
-          text: "Deep learning and computer vision for MRI, CT and chest X-ray, spanning organ and lesion segmentation, classification, disease severity assessment and three-dimensional visualization.",
+          text: "Deep learning and computer vision for MRI, CT, chest and cephalometric X-ray, and histopathology images, spanning organ and lesion segmentation, classification, disease severity assessment and three-dimensional visualization.",
           links: [
             {
               label: "Liver MRI segmentation (Sensors, 2023)",
@@ -438,6 +438,18 @@ window.SITE_DATA = {
             {
               label: "Penile curvature estimation (Journal of Pediatric Urology, 2024)",
               url: "https://doi.org/10.1016/j.jpurol.2023.09.008"
+            },
+            {
+              label: "Glioma grade and Ki-67 prediction (Computerized Medical Imaging and Graphics, 2025)",
+              url: "https://doi.org/10.1016/j.compmedimag.2025.102578"
+            },
+            {
+              label: "Self-CephaloNet (Neural Computing and Applications, 2025)",
+              url: "https://doi.org/10.1007/s00521-025-11097-6"
+            },
+            {
+              label: "Breast cancer histopathology (International Journal of Computational Intelligence Systems, 2026)",
+              url: "https://doi.org/10.1007/s44196-026-01273-4"
             },
             {
               label: "ModSeg2D",
@@ -473,7 +485,7 @@ window.SITE_DATA = {
         },
         {
           title: "Clinical data and metabolomics",
-          text: "Analysis of clinical electronic health records and small-molecule metabolomics for biomarker discovery.",
+          text: "Analysis of clinical electronic health records, gene expression and small-molecule metabolomics data for biomarker discovery.",
           links: [
             {
               label: "COVID-19 ICU admission risk (Diagnostics, 2022)",
@@ -486,6 +498,14 @@ window.SITE_DATA = {
             {
               label: "Influenza metabolomics (Diagnostics, 2024)",
               url: "https://doi.org/10.3390/diagnostics14192214"
+            },
+            {
+              label: "COVID-19 metabolomics (Metabolites, 2025)",
+              url: "https://doi.org/10.3390/metabo15010044"
+            },
+            {
+              label: "Glioma classification (Genes, 2026)",
+              url: "https://doi.org/10.3390/genes17050511"
             }
           ]
         },
@@ -508,6 +528,10 @@ window.SITE_DATA = {
             {
               label: "Comamonas kerstersii genomics (PLOS ONE, 2026)",
               url: "https://doi.org/10.1371/journal.pone.0346980"
+            },
+            {
+              label: "XDR Klebsiella pneumoniae genome (Microbiology Resource Announcements, 2026)",
+              url: "https://doi.org/10.1128/mra.01345-25"
             },
             {
               label: "GWAS_eXML",
