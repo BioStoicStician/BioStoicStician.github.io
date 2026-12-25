@@ -607,7 +607,7 @@
       {
         "name": "MUSIC_based_EEG_feature_extraction",
         "repository": "MUSIC_based_EEG_feature_extraction",
-        "description": "Archived 2021 M.Sc. thesis codebase in MATLAB and Python for MUSIC-based feature extraction and neural information processing applied to multichannel EEG emotion recognition. Preserved for archival and research reference.",
+        "description": "Archived M.Sc. thesis codebase in MATLAB and Python for MUSIC-based feature extraction and neural information processing applied to multichannel EEG emotion recognition. Preserved for archival and research reference.",
         "category": "Medical Computer Vision & Biosignal Analysis",
         "resourceType": "Research Analysis",
         "programmingLanguage": "Python",
@@ -895,30 +895,26 @@
   "education": [
     {
       "degree": "PhD in Computational Systems Biology",
-      "status": "In Progress",
       "institution": "University of Regina, Department of Biochemistry (Babu Lab)",
-      "location": "Regina, SK, Canada"
+      "location": "Regina, SK, Canada",
+      "period": "September 2025 – Present",
+      "startDate": "2025-09"
     },
     {
       "degree": "MSc in Biochemistry",
       "institution": "University of Regina, Department of Biochemistry",
-      "location": "Regina, SK, Canada"
+      "location": "Regina, SK, Canada",
+      "period": "September 2023 – August 2025",
+      "startDate": "2023-09",
+      "endDate": "2025-08"
     },
     {
       "degree": "MSc in Computer Science and Engineering",
-      "selectedCoursework": [
-        "Natural Language Processing",
-        "Advanced Graph Networks",
-        "Machine Learning"
-      ]
+      "focus": "Machine learning, natural language processing and advanced graph networks"
     },
     {
       "degree": "BSc in Biomedical Engineering",
-      "selectedCoursework": [
-        "Biosignal and Image Processing",
-        "Biomedical Instrumentation",
-        "Embedded Systems"
-      ]
+      "focus": "Biosignal and image processing, biomedical instrumentation and embedded systems"
     }
   ]
 }

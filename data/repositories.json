@@ -263,7 +263,7 @@
       "name": "MUSIC_based_EEG_feature_extraction",
       "category": "medical-cv-biosignal",
       "type": "Research Analysis",
-      "description": "Archived 2021 M.Sc. thesis codebase in MATLAB and Python for MUSIC-based feature extraction and neural information processing applied to multichannel EEG emotion recognition. Preserved for archival and research reference.",
+      "description": "Archived M.Sc. thesis codebase in MATLAB and Python for MUSIC-based feature extraction and neural information processing applied to multichannel EEG emotion recognition. Preserved for archival and research reference.",
       "language": "Python",
       "topics": [
         "EEG Emotion Recognition",

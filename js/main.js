@@ -278,12 +278,11 @@
       ),
       "",
       "## Education",
-      ...data.education.map((edu) => {
-        const meta = [edu.institution, edu.location].filter(Boolean).join(", ");
-        const status = edu.status ? ` (${edu.status})` : "";
-        const details = edu.details ? ` — ${edu.details}` : "";
-        return `- **${edu.degree}**${status}${meta ? ` — ${meta}` : ""}${details}`;
-      }),
+      ...data.education.graduate.programs.map(
+        (p) =>
+          `- **${p.degree}** — ${data.education.graduate.institution}, ${data.education.graduate.location} (${p.period})`
+      ),
+      ...data.education.previous.map((p) => `- **${p.degree}** — ${p.focus}`),
       ...(data.aboutMe
         ? [
             "",
@@ -420,13 +419,14 @@
             }
           : {}),
         experience: data.experience.map(({ logo, ...exp }) => exp),
-        education: data.education.map((e) => ({
-          degree: e.degree,
-          ...(e.status ? { status: e.status } : {}),
-          ...(e.institution ? { institution: e.institution } : {}),
-          ...(e.location ? { location: e.location } : {}),
-          ...(e.details ? { details: e.details } : {})
-        }))
+        education: [
+          ...data.education.graduate.programs.map(({ current, ...p }) => ({
+            ...p,
+            institution: data.education.graduate.institution,
+            location: data.education.graduate.location
+          })),
+          ...data.education.previous.map(({ icon, ...p }) => p)
+        ]
       },
       null,
       2
@@ -460,7 +460,7 @@
 
     // Hydrate with canonical llms.txt and profile.json so the modal always matches
     // the exact machine-readable files (including software, workflows, DOIs, and contributions).
-    fetch("llms.txt?v=20261225b")
+    fetch("llms.txt?v=20261225c")
       .then((r) => (r.ok ? r.text() : null))
       .then((txt) => {
         if (txt && txt.trim()) {
@@ -470,7 +470,7 @@
       })
       .catch(() => {});
 
-    fetch("profile.json?v=20261225b")
+    fetch("profile.json?v=20261225c")
       .then((r) => (r.ok ? r.text() : null))
       .then((txt) => {
         if (txt && txt.trim()) {
@@ -660,25 +660,56 @@
   }
 
   function renderEducation() {
-    const grid = document.getElementById("education-grid");
-    if (!grid) return;
+    const root = document.getElementById("education-content");
+    if (!root) return;
 
-    grid.innerHTML = data.education
-      .map((edu, idx) => {
-        const status = (edu.status || "").trim();
-        const isCurrent = status.toLowerCase().includes("progress");
-        const instParts = [edu.institution, edu.location].filter(Boolean).join(" · ");
-        return `
-          <article class="edu-card spotlight-card ${isCurrent ? "is-current" : ""}" data-reveal style="--reveal-delay: ${idx * 75}ms">
-            <div class="edu-top">
-              <h3 class="edu-degree">${escapeHtml(edu.degree)}</h3>
-              ${status ? `<span class="edu-status">${escapeHtml(status)}</span>` : ""}
-            </div>
-            ${instParts ? `<p class="edu-institution">${escapeHtml(instParts)}</p>` : ""}
-            ${edu.details ? `<p class="edu-details">${escapeHtml(edu.details)}</p>` : ""}
-          </article>`;
-      })
-      .join("");
+    const { graduate, previous } = data.education;
+    const icons = {
+      code: '<path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path>',
+      activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>'
+    };
+    const link = (label, url) =>
+      url
+        ? `<a class="edu-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`
+        : escapeHtml(label);
+    const logoImg = (theme) =>
+      `<img class="xp-logo-${theme}" src="${escapeHtml(graduate.logo[theme])}" width="${graduate.logo.width}" height="${graduate.logo.height}" alt="${escapeHtml(graduate.institution)} logo" loading="lazy" decoding="async" />`;
+
+    root.innerHTML = `
+      <article class="edu-card edu-featured" data-reveal>
+        <header class="edu-head">
+          <div class="edu-logo">${logoImg("light")}${logoImg("dark")}</div>
+          <div>
+            <h3 class="edu-institution">${link(graduate.institution, graduate.institutionUrl)}</h3>
+            <p class="edu-units">${graduate.units.map((u) => `<span>${link(u.name, u.url)}</span>`).join(" ")}</p>
+          </div>
+          <p class="edu-location">${escapeHtml(graduate.location)}</p>
+        </header>
+        <ol class="edu-programs" role="list">
+          ${graduate.programs
+            .map(
+              (p) => `
+          <li class="${p.current ? "is-current" : ""}">
+            <h4 class="edu-degree">${escapeHtml(p.degree)}</h4>
+            <p class="edu-period">${escapeHtml(p.period)}</p>
+          </li>`
+            )
+            .join("")}
+        </ol>
+      </article>
+      <h3 class="edu-subheading" data-reveal>Previous Academic Training</h3>
+      <div class="edu-previous">
+        ${previous
+          .map(
+            (p) => `
+        <article class="edu-card" data-reveal>
+          <svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[p.icon]}</svg>
+          <h4 class="edu-degree">${escapeHtml(p.degree)}</h4>
+          <p class="edu-focus">${escapeHtml(p.focus)}</p>
+        </article>`
+          )
+          .join("")}
+      </div>`;
   }
 
   /* ------------------------------------------------------------------

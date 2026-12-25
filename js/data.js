@@ -483,36 +483,55 @@ window.SITE_DATA = {
     }
   ],
 
-  education: [
-    {
-      degree: "PhD in Computational Systems Biology",
-      status: "In Progress",
-      institution: "University of Regina — Department of Biochemistry (Babu Lab)",
+  education: {
+    graduate: {
+      institution: "University of Regina",
+      institutionUrl: "https://www.uregina.ca/",
+      logo: {
+        light: "assets/logos/uregina.svg",
+        dark: "assets/logos/uregina-white.svg",
+        width: 92,
+        height: 113
+      },
+      units: [
+        {
+          name: "Graduate Studies"
+        },
+        {
+          name: "Department of Biochemistry"
+        },
+        {
+          name: "Babu Lab",
+          url: "https://babulab.ca/"
+        }
+      ],
       location: "Regina, SK, Canada",
-      details: ""
+      programs: [
+        {
+          degree: "PhD in Computational Systems Biology",
+          period: "September 2025 – Present",
+          startDate: "2025-09",
+          current: true
+        },
+        {
+          degree: "MSc in Biochemistry",
+          period: "September 2023 – August 2025",
+          startDate: "2023-09",
+          endDate: "2025-08"
+        }
+      ]
     },
-    {
-      degree: "MSc in Biochemistry",
-      status: "",
-      institution: "University of Regina — Department of Biochemistry",
-      location: "Regina, SK, Canada",
-      details: ""
-    },
-    {
-      degree: "MSc in Computer Science and Engineering",
-      status: "",
-      institution: "",
-      location: "",
-      details:
-        "Selected Coursework: Natural Language Processing, Advanced Graph Networks, Machine Learning"
-    },
-    {
-      degree: "BSc in Biomedical Engineering",
-      status: "",
-      institution: "",
-      location: "",
-      details:
-        "Selected Coursework: Biosignal and Image Processing, Biomedical Instrumentation, Embedded Systems"
-    }
-  ]
+    previous: [
+      {
+        degree: "MSc in Computer Science and Engineering",
+        icon: "code",
+        focus: "Machine learning, natural language processing and advanced graph networks"
+      },
+      {
+        degree: "BSc in Biomedical Engineering",
+        icon: "activity",
+        focus: "Biosignal and image processing, biomedical instrumentation and embedded systems"
+      }
+    ]
+  }
 };

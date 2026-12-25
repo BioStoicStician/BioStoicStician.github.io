@@ -115,7 +115,7 @@ Curated computational tools, software packages, analytical pipelines, reproducib
   - Associated publication: Bioengineering (2023) 10(1), 99 — https://doi.org/10.3390/bioengineering10010099
 - **InnerSpeech-EEG-Prep** (Workflow, Python) — MNE-Python CLI pipeline for the Thinking Out Loud inner speech BIDS EEG dataset. Reads MNE epoch files, exports channel metadata, and organizes epochs into machine-learning-ready NumPy tensors across three speech paradigms and four directional classes.
   - Repository: https://github.com/BioStoicStician/InnerSpeech-EEG-Prep
-- **MUSIC_based_EEG_feature_extraction** (Research Analysis, Python/MATLAB, Archived) — Archived 2021 M.Sc. thesis codebase in MATLAB and Python for MUSIC-based feature extraction and neural information processing applied to multichannel EEG emotion recognition. Preserved for archival and research reference.
+- **MUSIC_based_EEG_feature_extraction** (Research Analysis, Python/MATLAB, Archived) — Archived M.Sc. thesis codebase in MATLAB and Python for MUSIC-based feature extraction and neural information processing applied to multichannel EEG emotion recognition. Preserved for archival and research reference.
   - Repository: https://github.com/BioStoicStician/MUSIC_based_EEG_feature_extraction
   - Associated publication: Bioengineering (2023) 10(1), 99 — https://doi.org/10.3390/bioengineering10010099
 
@@ -161,10 +161,10 @@ Curated computational tools, software packages, analytical pipelines, reproducib
   - Research software and deployment: Embedded systems, scientific software, backend services and DevOps infrastructure for deploying and maintaining research applications and data pipelines. (Liver segmentation API: https://github.com/BioStoicStician/flask_api_LiverSegmentation; Penile curvature API: https://github.com/BioStoicStician/flask_api_PenileCurvature; RamanNet API: https://github.com/BioStoicStician/flask_api_RamanNet; Journal of Pediatric Urology, 2024: https://doi.org/10.1016/j.jpurol.2023.09.008)
 
 ## Education
-- **PhD in Computational Systems Biology** (In Progress) — University of Regina, Department of Biochemistry (Babu Lab), Regina, SK, Canada
-- **MSc in Biochemistry** — University of Regina, Department of Biochemistry, Regina, SK, Canada
-- **MSc in Computer Science and Engineering** — Selected Coursework: Natural Language Processing, Advanced Graph Networks, Machine Learning
-- **BSc in Biomedical Engineering** — Selected Coursework: Biosignal and Image Processing, Biomedical Instrumentation, Embedded Systems
+- **PhD in Computational Systems Biology** — University of Regina, Department of Biochemistry (Babu Lab), Regina, SK, Canada (September 2025 – Present)
+- **MSc in Biochemistry** — University of Regina, Department of Biochemistry, Regina, SK, Canada (September 2023 – August 2025)
+- **MSc in Computer Science and Engineering** — Machine learning, natural language processing and advanced graph networks
+- **BSc in Biomedical Engineering** — Biosignal and image processing, biomedical instrumentation and embedded systems
 
 ## About Me
 
