@@ -269,7 +269,6 @@
         [
           `- **${exp.role}** — ${[exp.group.name, exp.department && exp.department.name, exp.institution, exp.location].filter(Boolean).join(", ")} (${exp.period})`,
           exp.supervisor && `  - Supervisor: ${exp.supervisor}`,
-          exp.note && `  - ${exp.note}`,
           `  - ${exp.summary}`,
           ...exp.contributions.map((c) =>
             `  - ${c.title}: ${c.text}${c.links ? ` (${c.links.map((l) => `${l.label}: ${l.url}`).join("; ")})` : ""}`
@@ -460,7 +459,7 @@
 
     // Hydrate with canonical llms.txt and profile.json so the modal always matches
     // the exact machine-readable files (including software, workflows, DOIs, and contributions).
-    fetch("llms.txt?v=20261225g")
+    fetch("llms.txt?v=20261225i")
       .then((r) => (r.ok ? r.text() : null))
       .then((txt) => {
         if (txt && txt.trim()) {
@@ -470,7 +469,7 @@
       })
       .catch(() => {});
 
-    fetch("profile.json?v=20261225g")
+    fetch("profile.json?v=20261225i")
       .then((r) => (r.ok ? r.text() : null))
       .then((txt) => {
         if (txt && txt.trim()) {
@@ -569,7 +568,7 @@
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-secondary btn-sm"
-            >Source ↗</a>`
+            >View Repository ↗</a>`
                   : ""
               }
               <a
@@ -642,7 +641,6 @@
                       )
                       .join("")}
                   </ul>
-                  ${item.note ? `<p class="xp-note">${escapeHtml(item.note)}</p>` : ""}
                 </div>
               </div>
             </div>

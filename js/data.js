@@ -308,7 +308,7 @@ window.SITE_DATA = {
     }
   ],
 
-  // Newest first. Add a position by adding an object; department, supervisor, note, endDate and links are optional.
+  // Newest first. Add a position by adding an object; department, supervisor, endDate and links are optional.
   experience: [
     {
       institution: "University of Regina",
@@ -333,7 +333,6 @@ window.SITE_DATA = {
       location: "Regina, Saskatchewan, Canada",
       period: "September 2023 – Present",
       startDate: "2023-09",
-      note: "Graduate research began in September 2023, followed by transfer to the PhD program in 2025.",
       summary: "My research focuses on investigating mitochondrial dysfunction and its role in the pathogenesis of neurodegenerative diseases, alongside the orchestration of agentic AI workflows for drug discovery and scientific automation.",
       contributions: [
         {

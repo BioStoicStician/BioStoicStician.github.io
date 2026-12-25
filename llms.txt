@@ -144,7 +144,6 @@ Curated computational tools, software packages, analytical pipelines, reproducib
 ## Professional Experience
 - **Graduate Research Assistant & PhD Researcher** — Babu Lab, Department of Biochemistry, University of Regina, Regina, Saskatchewan, Canada (September 2023 – Present)
   - Supervisor: Dr. Mohan Babu
-  - Graduate research began in September 2023, followed by transfer to the PhD program in 2025.
   - My research focuses on investigating mitochondrial dysfunction and its role in the pathogenesis of neurodegenerative diseases, alongside the orchestration of agentic AI workflows for drug discovery and scientific automation.
   - Proteomics and interaction networks: Large-scale proteomics, phosphoproteomics and protein–protein interaction network analysis, contributing to the yeast mitochondrial connectivity map and the human interactomes of ancestral and variant SARS-CoV-2. (Nature Communications, 2026: https://doi.org/10.1038/s41467-026-72525-2; Nature Communications, 2025: https://doi.org/10.1038/s41467-025-60949-1)
   - Mitochondrial assemblies and disease mechanisms: Characterization of mitochondrial protein complexes and the molecular mechanisms underlying mitochondrial and neurodegenerative disorders.

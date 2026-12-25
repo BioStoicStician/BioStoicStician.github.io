@@ -2324,28 +2324,6 @@ html[data-theme="light"] .xp-logo-dark {
   font-size: 0.88rem;
 }
 
-.xp-note {
-  margin: 0;
-  padding: 14px 0 4px;
-  border-top: 1px solid var(--border);
-  font-size: 0.88rem;
-  color: var(--text-muted);
-}
-
-.xp-more {
-  margin: 48px 0 0 144px;
-  font-size: 0.9rem;
-}
-
-.xp-more a {
-  color: var(--text-muted);
-  transition: color 0.16s ease;
-}
-
-.xp-more a:hover {
-  color: var(--accent);
-}
-
 @media (max-width: 760px) {
   .xp-item {
     grid-template-columns: 60px minmax(0, 1fr);
@@ -2388,10 +2366,6 @@ html[data-theme="light"] .xp-logo-dark {
 
   .xp-meta > span + span::before {
     content: none;
-  }
-
-  .xp-more {
-    margin: 40px 0 0 78px;
   }
 }
 
@@ -3381,7 +3355,13 @@ html[data-theme="light"] .is-current > .edu-period {
   }
 }
 
+/* Portal name on its own line so both buttons fit side by side */
+.portal-footer {
+  flex-wrap: wrap;
+}
+
 .portal-footer-actions {
+  flex-basis: 100%;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
