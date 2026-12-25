@@ -480,6 +480,10 @@ window.SITE_DATA = {
             {
               label: "QUCoughScope (Diagnostics, 2022)",
               url: "https://doi.org/10.3390/diagnostics12040920"
+            },
+            {
+              label: "PPG emotion recognition (book chapter, Affective Computing in Healthcare, 2023)",
+              url: "https://doi.org/10.1088/978-0-7503-5182-9ch5"
             }
           ]
         },
