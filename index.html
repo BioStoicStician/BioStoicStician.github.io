@@ -100,7 +100,7 @@
             "height": 1260
           },
           "dateCreated": "2026-12-11T16:00:00Z",
-          "dateModified": "2026-12-22T00:00:00Z"
+          "dateModified": "2026-12-25T00:00:00Z"
         },
         {
           "@type": "Person",
@@ -145,6 +145,35 @@
             "name": "Babu Lab, University of Regina",
             "url": "https://babulab.ca/"
           },
+          "hasOccupation": [
+            {
+              "@type": "Role",
+              "hasOccupation": {
+                "@type": "Occupation",
+                "name": "Graduate Research Assistant & PhD Researcher",
+                "occupationLocation": {
+                  "@type": "City",
+                  "name": "Regina, Saskatchewan, Canada"
+                },
+                "description": "Babu Lab, University of Regina"
+              },
+              "startDate": "2023-09"
+            },
+            {
+              "@type": "Role",
+              "hasOccupation": {
+                "@type": "Occupation",
+                "name": "Research Engineer",
+                "occupationLocation": {
+                  "@type": "City",
+                  "name": "Doha, Qatar"
+                },
+                "description": "Qatar University Machine Learning Research Group (QUMLRG), Qatar University"
+              },
+              "startDate": "2021-08",
+              "endDate": "2023-08"
+            }
+          ],
           "alumniOf": [
             {
               "@type": "CollegeOrUniversity",
@@ -305,7 +334,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=20261224v" />
+  <link rel="stylesheet" href="css/style.css?v=20261225a" />
   <script>
     // Always load in dark theme.
     document.documentElement.setAttribute("data-theme", "dark");
@@ -1047,24 +1076,15 @@
     <!-- Experience -->
     <section class="section" id="experience">
       <div class="container">
-        <div class="section-header section-header-row" data-reveal>
-          <div>
-            <h2 class="section-title">Research Experience</h2>
-            <p class="section-lead">
-              Interdisciplinary research spanning computational systems biology, proteomics, and translational medical AI.
-            </p>
-          </div>
-          <a
-            href="https://www.linkedin.com/in/sakib-abrar-hossain-765773185/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-secondary btn-sm"
-          >
-            View Full History on LinkedIn ↗
-          </a>
+        <div class="section-header" data-reveal>
+          <h2 class="section-title">Professional Experience</h2>
         </div>
 
-        <div class="timeline" id="experience-timeline"></div>
+        <ol class="xp-timeline" id="experience-timeline" role="list"></ol>
+
+        <p class="xp-more" data-reveal>
+          <a href="https://www.linkedin.com/in/sakib-abrar-hossain-765773185/" target="_blank" rel="noopener noreferrer">View full experience on LinkedIn ↗</a>
+        </p>
       </div>
     </section>
 
@@ -1672,8 +1692,8 @@
   </script>
 <!-- REPO_JSONLD_END -->
 
-  <script src="js/data.js?v=20261224v"></script>
-  <script src="js/main.js?v=20261224v"></script>
+  <script src="js/data.js?v=20261225a"></script>
+  <script src="js/main.js?v=20261225a"></script>
   <script src="js/research-viz.js?v=20261224v" defer></script>
 </body>
 </html>

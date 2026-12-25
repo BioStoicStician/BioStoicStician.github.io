@@ -141,16 +141,24 @@ Curated computational tools, software packages, analytical pipelines, reproducib
   - Repository: https://github.com/BioStoicStician/flask_api_PenileCurvature
   - Associated publication: Journal of Pediatric Urology (2024) 20(1), 90.e1–90.e6 — https://doi.org/10.1016/j.jpurol.2023.09.008
 
-## Research Experience
-- **Graduate Research Assistant & PhD Researcher** — Babu Lab, Department of Biochemistry, University of Regina, Regina, SK, Canada (Aug 2023 – Present)
-  - Doctoral and graduate research in computational systems biology under Dr. Mohan Babu, integrating large-scale proteomics, PPI networks, structural bioinformatics, and single-cell/spatial omics.
-  - Investigating mitochondrial macromolecular assemblies and molecular mechanisms underlying mitochondrial and neurodegenerative disorders.
-  - Developing AI-driven therapeutic discovery pipelines, knowledge graph–guided target prioritization models, and agentic AI workflows for genomics and proteomics.
-- **Research Engineer** — Machine Learning Research Group, Qatar University, Doha, Qatar (Aug 2021 – Jul 2023)
-  - Engineered deep learning and computer vision frameworks for biomedical imaging (MRI, CT, chest X-ray).
-  - Built machine learning pipelines for physiological biosignals (EEG, ECG, PPG), clinical EHRs, and small-molecule metabolomics biomarker discovery.
-  - Developed embedded engineering solutions, backend services, and DevOps infrastructure to deploy and maintain production research applications and data pipelines.
-  - Contributed to comparative bacterial genomics and GWAS targeting antimicrobial resistance (AMR).
+## Professional Experience
+- **Graduate Research Assistant & PhD Researcher** — Babu Lab, Department of Biochemistry, University of Regina, Regina, Saskatchewan, Canada (September 2023 – Present)
+  - Supervisor: Dr. Mohan Babu
+  - Graduate research began in September 2023, followed by transfer to the PhD program in 2025.
+  - My research focuses on investigating mitochondrial dysfunction and its role in the pathogenesis of neurodegenerative diseases, alongside the orchestration of agentic AI workflows for drug discovery and scientific automation.
+  - Proteomics and interaction networks: Large-scale proteomics, phosphoproteomics and protein–protein interaction network analysis, contributing to the yeast mitochondrial connectivity map and the human interactomes of ancestral and variant SARS-CoV-2. (Nature Communications, 2026: https://doi.org/10.1038/s41467-026-72525-2; Nature Communications, 2025: https://doi.org/10.1038/s41467-025-60949-1)
+  - Mitochondrial assemblies and disease mechanisms: Characterization of mitochondrial protein complexes and the molecular mechanisms underlying mitochondrial and neurodegenerative disorders.
+  - Structural bioinformatics and multi-omics: Structural bioinformatics and molecular modelling, integrated with single-cell and spatial omics.
+  - AI-assisted drug discovery: AI-driven therapeutic discovery pipelines, biomedical knowledge graphs and knowledge graph–guided target prioritization.
+  - Research portals and computational workflows: Lead development of interactive databases for exploring the lab’s interaction datasets, and agentic AI workflows for genomics and proteomics. (Yeast mitochondrial portal: https://babulab-uofr.shinyapps.io/yeastportaldb/; SARS-CoV-2 portal: https://babulab-uofr.shinyapps.io/scov2db/; E. coli essentialome portal: https://babulab-uofr.shinyapps.io/ecoliessportal/)
+  - Experimental biology: Developing hands-on expertise in experimental biology and cell-based drug screening alongside computational research.
+- **Research Engineer** — Qatar University Machine Learning Research Group (QUMLRG), Qatar University, Doha, Qatar (August 2021 – August 2023)
+  - My work focused on developing computational methods and machine learning frameworks for biomedical imaging, physiological signal analysis, clinical data analysis, metabolomics and comparative genomics.
+  - Biomedical imaging: Deep learning and computer vision for MRI, CT and chest X-ray, spanning organ and lesion segmentation, classification, disease severity assessment and three-dimensional visualization. (Sensors, 2023: https://doi.org/10.3390/s23218890; ModSeg2D: https://github.com/BioStoicStician/ModSeg2D; MRI-DICOM-BCDUNet: https://github.com/BioStoicStician/MRI-DICOM-BCDUNet)
+  - Physiological signals: Machine learning and signal processing pipelines for EEG, ECG and PPG data.
+  - Clinical data and metabolomics: Analysis of clinical electronic health records and small-molecule metabolomics for biomarker discovery.
+  - Comparative genomics: Contributions to comparative bacterial genomics and genome-wide association studies of antimicrobial resistance.
+  - Research software and deployment: Embedded systems, scientific software, backend services and DevOps infrastructure for deploying and maintaining research applications and data pipelines. (Liver segmentation API: https://github.com/BioStoicStician/flask_api_LiverSegmentation; Penile curvature API: https://github.com/BioStoicStician/flask_api_PenileCurvature; Journal of Pediatric Urology, 2024: https://doi.org/10.1016/j.jpurol.2023.09.008)
 
 ## Education
 - **PhD in Computational Systems Biology** (In Progress) — University of Regina, Department of Biochemistry (Babu Lab), Regina, SK, Canada

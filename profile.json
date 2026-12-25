@@ -12,7 +12,7 @@
   ],
   "jobTitle": "PhD Researcher in Computational Systems Biology",
   "url": "https://biostoicstician.github.io/",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-25",
   "affiliation": {
     "@type": "Organization",
     "name": "Babu Lab, Department of Biochemistry, University of Regina",
@@ -736,27 +736,135 @@
   },
   "experience": [
     {
+      "institution": "University of Regina",
+      "institutionUrl": "https://www.uregina.ca/",
       "role": "Graduate Research Assistant & PhD Researcher",
-      "organization": "Babu Lab, Department of Biochemistry — University of Regina",
-      "organizationUrl": "https://babulab.ca/",
-      "location": "Regina, SK, Canada",
-      "period": "Aug 2023 – Present",
-      "highlights": [
-        "Conducting doctoral and graduate research in computational systems biology under Dr. Mohan Babu, integrating large-scale proteomics, protein–protein interaction networks, structural bioinformatics, and single-cell/spatial omics.",
-        "Investigating mitochondrial macromolecular assemblies and molecular mechanisms underlying mitochondrial and neurodegenerative disorders.",
-        "Developing AI-driven therapeutic discovery pipelines, knowledge graph–guided target prioritization models, and agentic AI workflows for genomics and proteomics."
+      "group": {
+        "name": "Babu Lab",
+        "url": "https://babulab.ca/"
+      },
+      "department": {
+        "name": "Department of Biochemistry",
+        "url": "https://www.uregina.ca/science/chem-biochem/index.html"
+      },
+      "supervisor": "Dr. Mohan Babu",
+      "location": "Regina, Saskatchewan, Canada",
+      "period": "September 2023 – Present",
+      "startDate": "2023-09",
+      "note": "Graduate research began in September 2023, followed by transfer to the PhD program in 2025.",
+      "summary": "My research focuses on investigating mitochondrial dysfunction and its role in the pathogenesis of neurodegenerative diseases, alongside the orchestration of agentic AI workflows for drug discovery and scientific automation.",
+      "contributions": [
+        {
+          "title": "Proteomics and interaction networks",
+          "text": "Large-scale proteomics, phosphoproteomics and protein–protein interaction network analysis, contributing to the yeast mitochondrial connectivity map and the human interactomes of ancestral and variant SARS-CoV-2.",
+          "links": [
+            {
+              "label": "Nature Communications, 2026",
+              "url": "https://doi.org/10.1038/s41467-026-72525-2"
+            },
+            {
+              "label": "Nature Communications, 2025",
+              "url": "https://doi.org/10.1038/s41467-025-60949-1"
+            }
+          ]
+        },
+        {
+          "title": "Mitochondrial assemblies and disease mechanisms",
+          "text": "Characterization of mitochondrial protein complexes and the molecular mechanisms underlying mitochondrial and neurodegenerative disorders."
+        },
+        {
+          "title": "Structural bioinformatics and multi-omics",
+          "text": "Structural bioinformatics and molecular modelling, integrated with single-cell and spatial omics."
+        },
+        {
+          "title": "AI-assisted drug discovery",
+          "text": "AI-driven therapeutic discovery pipelines, biomedical knowledge graphs and knowledge graph–guided target prioritization."
+        },
+        {
+          "title": "Research portals and computational workflows",
+          "text": "Lead development of interactive databases for exploring the lab’s interaction datasets, and agentic AI workflows for genomics and proteomics.",
+          "links": [
+            {
+              "label": "Yeast mitochondrial portal",
+              "url": "https://babulab-uofr.shinyapps.io/yeastportaldb/"
+            },
+            {
+              "label": "SARS-CoV-2 portal",
+              "url": "https://babulab-uofr.shinyapps.io/scov2db/"
+            },
+            {
+              "label": "E. coli essentialome portal",
+              "url": "https://babulab-uofr.shinyapps.io/ecoliessportal/"
+            }
+          ]
+        },
+        {
+          "title": "Experimental biology",
+          "text": "Developing hands-on expertise in experimental biology and cell-based drug screening alongside computational research."
+        }
       ]
     },
     {
+      "institution": "Qatar University",
+      "institutionUrl": "https://www.qu.edu.qa/en-us",
       "role": "Research Engineer",
-      "organization": "Machine Learning Research Group, Qatar University",
+      "group": {
+        "name": "Qatar University Machine Learning Research Group (QUMLRG)"
+      },
       "location": "Doha, Qatar",
-      "period": "Aug 2021 – Jul 2023",
-      "highlights": [
-        "Engineered deep learning and computer vision frameworks for biomedical imaging across MRI, CT, and chest X-ray modalities (organ/lesion segmentation, disease severity assessment, and 3D visualization).",
-        "Built machine learning pipelines for physiological biosignals (EEG, ECG, PPG), clinical electronic health records, and small-molecule metabolomics biomarker discovery.",
-        "Developed embedded engineering solutions, scalable backend services, and DevOps infrastructure to deploy and maintain production research applications and data pipelines.",
-        "Contributed to comparative bacterial genomics and genome-wide association studies (GWAS) targeting antimicrobial resistance (AMR)."
+      "period": "August 2021 – August 2023",
+      "startDate": "2021-08",
+      "endDate": "2023-08",
+      "summary": "My work focused on developing computational methods and machine learning frameworks for biomedical imaging, physiological signal analysis, clinical data analysis, metabolomics and comparative genomics.",
+      "contributions": [
+        {
+          "title": "Biomedical imaging",
+          "text": "Deep learning and computer vision for MRI, CT and chest X-ray, spanning organ and lesion segmentation, classification, disease severity assessment and three-dimensional visualization.",
+          "links": [
+            {
+              "label": "Sensors, 2023",
+              "url": "https://doi.org/10.3390/s23218890"
+            },
+            {
+              "label": "ModSeg2D",
+              "url": "https://github.com/BioStoicStician/ModSeg2D"
+            },
+            {
+              "label": "MRI-DICOM-BCDUNet",
+              "url": "https://github.com/BioStoicStician/MRI-DICOM-BCDUNet"
+            }
+          ]
+        },
+        {
+          "title": "Physiological signals",
+          "text": "Machine learning and signal processing pipelines for EEG, ECG and PPG data."
+        },
+        {
+          "title": "Clinical data and metabolomics",
+          "text": "Analysis of clinical electronic health records and small-molecule metabolomics for biomarker discovery."
+        },
+        {
+          "title": "Comparative genomics",
+          "text": "Contributions to comparative bacterial genomics and genome-wide association studies of antimicrobial resistance."
+        },
+        {
+          "title": "Research software and deployment",
+          "text": "Embedded systems, scientific software, backend services and DevOps infrastructure for deploying and maintaining research applications and data pipelines.",
+          "links": [
+            {
+              "label": "Liver segmentation API",
+              "url": "https://github.com/BioStoicStician/flask_api_LiverSegmentation"
+            },
+            {
+              "label": "Penile curvature API",
+              "url": "https://github.com/BioStoicStician/flask_api_PenileCurvature"
+            },
+            {
+              "label": "Journal of Pediatric Urology, 2024",
+              "url": "https://doi.org/10.1016/j.jpurol.2023.09.008"
+            }
+          ]
+        }
       ]
     }
   ],

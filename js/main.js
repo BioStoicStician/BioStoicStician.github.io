@@ -264,11 +264,17 @@
       ),
       "",
       ...softwareLines,
-      "## Research Experience",
-      ...data.experience.map(
-        (exp) =>
-          `- **${exp.role}** — ${exp.organization}, ${exp.location} (${exp.period})\n` +
-          exp.highlights.map((h) => `  - ${h}`).join("\n")
+      "## Professional Experience",
+      ...data.experience.map((exp) =>
+        [
+          `- **${exp.role}** — ${[exp.group.name, exp.department && exp.department.name, exp.institution, exp.location].filter(Boolean).join(", ")} (${exp.period})`,
+          exp.supervisor && `  - Supervisor: ${exp.supervisor}`,
+          exp.note && `  - ${exp.note}`,
+          `  - ${exp.summary}`,
+          ...exp.contributions.map((c) =>
+            `  - ${c.title}: ${c.text}${c.links ? ` (${c.links.map((l) => `${l.label}: ${l.url}`).join("; ")})` : ""}`
+          )
+        ].filter(Boolean).join("\n")
       ),
       "",
       "## Education",
@@ -413,7 +419,7 @@
               }
             }
           : {}),
-        experience: data.experience,
+        experience: data.experience.map(({ logo, ...exp }) => exp),
         education: data.education.map((e) => ({
           degree: e.degree,
           ...(e.status ? { status: e.status } : {}),
@@ -454,7 +460,7 @@
 
     // Hydrate with canonical llms.txt and profile.json so the modal always matches
     // the exact machine-readable files (including software, workflows, DOIs, and contributions).
-    fetch("llms.txt?v=20261218a")
+    fetch("llms.txt?v=20261225a")
       .then((r) => (r.ok ? r.text() : null))
       .then((txt) => {
         if (txt && txt.trim()) {
@@ -464,7 +470,7 @@
       })
       .catch(() => {});
 
-    fetch("profile.json?v=20261218a")
+    fetch("profile.json?v=20261225a")
       .then((r) => (r.ok ? r.text() : null))
       .then((txt) => {
         if (txt && txt.trim()) {
@@ -585,28 +591,72 @@
     const container = document.getElementById("experience-timeline");
     if (!container) return;
 
+    const link = (label, url, cls) =>
+      url
+        ? `<a class="${cls}" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`
+        : escapeHtml(label);
+
     container.innerHTML = data.experience
       .map((item, idx) => {
-        const orgHtml = item.organizationUrl
-          ? `<a href="${escapeHtml(item.organizationUrl)}" target="_blank" rel="noopener noreferrer" class="inline-link">${escapeHtml(item.organization)} ↗</a>`
-          : escapeHtml(item.organization);
+        const { logo } = item;
+        const logoImg = (theme) =>
+          `<img class="xp-logo-${theme}" src="${escapeHtml(logo[theme])}" width="${logo.width}" height="${logo.height}" alt="" loading="lazy" decoding="async" />`;
+        const affiliation = [item.group, item.department]
+          .filter(Boolean)
+          .map((unit) => `<span>${link(unit.name, unit.url, "xp-link")}</span>`)
+          .join("");
 
         return `
-          <article class="timeline-item spotlight-card" data-reveal style="--reveal-delay: ${idx * 90}ms">
-            <div class="timeline-head">
-              <h3 class="timeline-role">${escapeHtml(item.role)}</h3>
-              <span class="timeline-period">${escapeHtml(item.period)}</span>
+          <li class="xp-item" data-reveal style="--reveal-delay: ${idx * 90}ms">
+            <div class="xp-logo xp-logo-${escapeHtml(logo.shape)}">${logoImg("light")}${logoImg("dark")}</div>
+            <div class="xp-main">
+              <div class="xp-head">
+                <div>
+                  <h3 class="xp-institution">${link(item.institution, item.institutionUrl, "xp-institution-link")}</h3>
+                  <p class="xp-role">${escapeHtml(item.role)}</p>
+                  <p class="xp-meta">${affiliation}</p>
+                  ${item.supervisor ? `<p class="xp-meta">Supervisor: ${escapeHtml(item.supervisor)}</p>` : ""}
+                  <p class="xp-meta xp-location">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.4"></circle></svg>
+                    ${escapeHtml(item.location)}
+                  </p>
+                </div>
+                <p class="xp-period">${escapeHtml(item.period)}</p>
+              </div>
+              <p class="xp-summary">${escapeHtml(item.summary)}</p>
+              <button class="xp-toggle" type="button" aria-expanded="false" aria-controls="xp-panel-${idx}">
+                <span class="xp-toggle-label">View contributions</span><span class="sr-only"> at ${escapeHtml(item.institution)}</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </button>
+              <div class="xp-panel" id="xp-panel-${idx}">
+                <div class="xp-panel-inner">
+                  <ul class="xp-contributions">
+                    ${item.contributions
+                      .map(
+                        (c) => `
+                    <li>
+                      <h4>${escapeHtml(c.title)}</h4>
+                      <p>${escapeHtml(c.text)}</p>
+                      ${c.links ? `<p class="xp-links">${c.links.map((l) => link(l.label, l.url, "inline-link")).join("")}</p>` : ""}
+                    </li>`
+                      )
+                      .join("")}
+                  </ul>
+                  ${item.note ? `<p class="xp-note">${escapeHtml(item.note)}</p>` : ""}
+                </div>
+              </div>
             </div>
-            <p class="timeline-org">
-              ${orgHtml}
-              ${item.location ? ` <span class="timeline-location">· ${escapeHtml(item.location)}</span>` : ""}
-            </p>
-            <ul class="timeline-bullets">
-              ${item.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
-            </ul>
-          </article>`;
+          </li>`;
       })
       .join("");
+
+    container.addEventListener("click", (event) => {
+      const toggle = event.target.closest(".xp-toggle");
+      if (!toggle) return;
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.querySelector(".xp-toggle-label").textContent = open ? "Hide contributions" : "View contributions";
+    });
   }
 
   function renderEducation() {
