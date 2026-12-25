@@ -3,7 +3,7 @@
  *
  * Reads:   js/data.js, data/repositories.json, index.html (research areas, contact details,
  *          theme script, toggle) and the curated extras in profile.json
- *          (research contributions, portal technology, DOI list, identifiers)
+ *          (research contributions, DOI list, identifiers)
  * Writes:  llms.txt        the whole profile as Markdown
  *          ai/index.html   the same Markdown as a readable page that needs no JavaScript
  *          profile.json    fields that also exist in js/data.js or data/repositories.json
@@ -65,7 +65,7 @@ const contactDetails = must(
 const linkLabel = (label) => label.replace(/[\s\u00a0]*↗$/, "");
 const developing = data.aboutMe.developingExperimentalSkills;
 const expertise = data.keywords.filter((k) => !developing.includes(k));
-const publications = data.publications.filter((p) => !p.excludeFromProfileExports);
+const publications = data.publications;
 const categoryLabel = Object.fromEntries(repos.categories.map((c) => [c.id, c.label]));
 const [scholar, researchGate] = data.researchImpact.sources;
 const experience = data.experience.map(({ logo, ...job }) => ({
@@ -105,6 +105,26 @@ Object.assign(profile.researchImpact.researchGate, {
   citations: Number(researchGate.citations),
   hIndex: Number(researchGate.hIndex)
 });
+profile.selectedPublications = publications.map((x) => {
+  const doiUrl = x.url.startsWith("https://doi.org/") ? x.url : null;
+  const submitted = x.venue.endsWith(" (Submitted)");
+  return {
+    title: x.title,
+    authors: x.authors,
+    ...(x.contributionNote ? { contributionNote: x.contributionNote } : {}),
+    venue: x.venue.replace(" (Submitted)", ""),
+    ...(submitted ? { status: "Submitted" } : {}),
+    year: x.year,
+    doi: doiUrl && doiUrl.replace("https://doi.org/", ""),
+    doiUrl,
+    ...(x.links ? { links: x.links } : {}),
+    portalUrl: x.portalUrl || null,
+    repositoryUrl: data.portals.find((portal) => portal.url === x.portalUrl)?.repoUrl || null
+  };
+});
+for (const portal of profile.researchPortals) {
+  portal.technology = data.portals.find((x) => x.slug === portal.slug).role.split(" · ")[1];
+}
 const software = profile.softwarePortfolio;
 software.items = repos.repositories.map((r) => ({
   ...software.items.find((item) => item.repository === r.name),
@@ -139,7 +159,7 @@ const portalLines = data.portals.flatMap((portal) => {
     ...(extra?.doi ? [`- **Publication:** ${doi(extra.doi)}`] : []),
     `- **Status:** ${portal.status}`,
     `- **Role:** ${portal.role.split(" · ")[0]}`,
-    ...(extra?.technology ? [`- **Built with:** ${extra.technology}`] : []),
+    `- **Built with:** ${portal.role.split(" · ")[1]}`,
     ""
   ];
 });
@@ -242,9 +262,10 @@ const markdown = `${[
   ...publications.flatMap((x) => [
     `- **${x.title}** (${x.year})`,
     `  - Authors: ${bestAuthor(x.authors)}`,
+    ...(x.contributionNote ? [`  - Note: ${x.contributionNote}`] : []),
     `  - Venue: ${x.venue}`,
-    ...(x.url ? [`  - DOI: ${x.url}`] : []),
-    ...(x.portalUrl ? [`  - Portal: ${x.portalUrl}`] : [])
+    ...(x.links ? x.links.map((l) => `  - ${l.label}: ${l.url}`) : x.url ? [`  - DOI: ${x.url}`] : []),
+    ...(x.portalUrl ? [`  - ${x.portalLabel.replace(/ \(.*\)$/, "")}: ${x.portalUrl}`] : [])
   ]),
   "",
   `Further journal articles are linked by topic under Professional experience. Full list: ${scholar.url}`,

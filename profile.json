@@ -231,6 +231,28 @@
   ],
   "selectedPublications": [
     {
+      "title": "BG-AGT: Natural Language Driven Agentic Orchestration for End to End Bacterial Comparative Genomics",
+      "authors": "Amlan Audri†, Sakib Abrar Hossain†, Md. Shaheenur Islam Sumon, Maqsud Hossain, Susu M. Zughaier, Muhammad E. H. Chowdhury",
+      "contributionNote": "† Amlan Audri and Sakib Abrar Hossain contributed equally to this work.",
+      "venue": "Bioinformatics, Oxford University Press",
+      "status": "Submitted",
+      "year": 2027,
+      "doi": null,
+      "doiUrl": null,
+      "links": [
+        {
+          "label": "Preprint (arXiv:2612.38052)",
+          "url": "https://arxiv.org/abs/2612.38052v1"
+        },
+        {
+          "label": "Supplementary Data (Zenodo)",
+          "url": "https://doi.org/10.5281/zenodo.25518154"
+        }
+      ],
+      "portalUrl": "https://bg-agt.github.io/",
+      "repositoryUrl": null
+    },
+    {
       "title": "DAmP-based Atlas of Essentialome Genetic Interactions in Escherichia coli Reveals Pathway Dependencies Sustaining Cellular Homeostasis",
       "authors": "Zoe Istace, Ali Hosseinnia, Arinnia Manjaly, Sadhna Phanse, Shubham Dutta, Syeda Omara Firdous, Tatiana Saccon, Thomas Haidl, Thomson Patrick Joseph, Trevena N. Youssef, Quynh Ngoc Dang, Sakib Abrar Hossain, Stan Xiaogang Li, Dzmitry Padhorny, Dawn White, Tom Kazmirchuk, Jiashu Wang, Hiroyuki Aoki, Mohamed Taha Moutaoufik, Ashkan Golshani, Ayush Kumar, Andrew Emili, Dima Kozakov, Alla Gagarinova, Khaled A. Aly, Mohan Babu",
       "venue": "Nature Protocols",

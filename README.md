@@ -28,7 +28,7 @@ You are welcome to fork or reuse this site as a template for your own academic o
      ```
      to refresh the inline data, JSON-LD metadata, and `<noscript>` fallback in `index.html`.
    - **`index.html`** — Update the page `<title>`, meta tags, Schema.org JSON-LD, introduction, Research & Interests text, hero figures, and remove or replace the Google Analytics (`G-...`) and `google-site-verification` tags.
-   - **`profile.json`** — Replace the identifiers, research contributions, portal technology, and DOI list with your own.
+   - **`profile.json`** — Replace the identifiers, research contributions, and DOI list with your own.
    - Then build the text version for AI agents (`ai/index.html`, `llms.txt`, and the shared fields of `profile.json`) from the files above:
      ```bash
      node tools/build_ai.mjs

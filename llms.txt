@@ -96,20 +96,27 @@ Data source: Google Scholar, ResearchGate publication records, and the latest av
 
 ### Featured publications
 
+- **BG-AGT: Natural Language Driven Agentic Orchestration for End to End Bacterial Comparative Genomics** (2027)
+  - Authors: Amlan Audri†, **Sakib Abrar Hossain**†, Md. Shaheenur Islam Sumon, Maqsud Hossain, Susu M. Zughaier, Muhammad E. H. Chowdhury
+  - Note: † Amlan Audri and Sakib Abrar Hossain contributed equally to this work.
+  - Venue: Bioinformatics, Oxford University Press (Submitted)
+  - Preprint (arXiv:2612.38052): https://arxiv.org/abs/2612.38052v1
+  - Supplementary Data (Zenodo): https://doi.org/10.5281/zenodo.25518154
+  - Project Website: https://bg-agt.github.io/
 - **DAmP-based Atlas of Essentialome Genetic Interactions in Escherichia coli Reveals Pathway Dependencies Sustaining Cellular Homeostasis** (2027)
   - Authors: Zoe Istace, Ali Hosseinnia, Arinnia Manjaly, Sadhna Phanse, Shubham Dutta, Syeda Omara Firdous, Tatiana Saccon, Thomas Haidl, Thomson Patrick Joseph, Trevena N. Youssef, Quynh Ngoc Dang, **Sakib Abrar Hossain**, Stan Xiaogang Li, Dzmitry Padhorny, Dawn White, Tom Kazmirchuk, Jiashu Wang, Hiroyuki Aoki, Mohamed Taha Moutaoufik, Ashkan Golshani, Ayush Kumar, Andrew Emili, Dima Kozakov, Alla Gagarinova, Khaled A. Aly, Mohan Babu
   - Venue: Nature Protocols (Submitted)
-  - Portal: https://babulab-uofr.shinyapps.io/ecoliessportal/
+  - Interactive Portal: https://babulab-uofr.shinyapps.io/ecoliessportal/
 - **Global mitochondrial connectivity map reveals the landscape of yeast functional assemblies and conserved protein communities** (2026)
   - Authors: Matthew Jessulat, Sadhna Phanse, Hiroyuki Aoki, Kirsten Broderick, Qingzhou Zhang, Inês Gomes Castro, Noelle Alexa Novales, **Sakib Abrar Hossain**, Tatiana Saccon, Mohamed Taha Moutaoufik, Thomson Patrick Joseph, Shahreen Amin, Larrisa Hoell, Zoran Minic, Yury Bykov, Noga Preminger, Sahily Gonzalez Crespo, Jamie Snider, Ashkan Golshani, Igor Stagljar, Jose R. Rodriguez-Medina, Catherine F. Clarke, Maya Schuldiner, Mohan Babu
   - Venue: Nature Communications
   - DOI: https://doi.org/10.1038/s41467-026-72525-2
-  - Portal: https://babulab-uofr.shinyapps.io/yeastportaldb/
+  - Interactive Portal: https://babulab-uofr.shinyapps.io/yeastportaldb/
 - **Human protein interaction networks of ancestral and variant SARS-CoV-2 in organ-specific cells and bodily fluids** (2025)
   - Authors: Kirsten Broderick, Mohamed Taha Moutaoufik, Tatiana Saccon, Ramy Malty, Shahreen Amin, Sadhna Phanse, Thomson Patrick Joseph, Mara Zilocchi, Ali Hosseinnia, Zoe Istace, Maryam Hajikarimlou, **Sakib Abrar**, Jade Fisher, Raelynn Brassard, Ranawaka Perera, Anil Kumar, Hiroyuki Aoki, Matineh Rahmatbakhsh, Matthew Jessulat, Darwyn Kobasa, Frank Dehne, Bhanu Prasad, Alla Gagarinova, M. Joanne Lemieux, Alan Cochrane, Walid A. Houry, Khaled A. Aly, Ashkan Golshani, Mohan Babu
   - Venue: Nature Communications
   - DOI: https://doi.org/10.1038/s41467-025-60949-1
-  - Portal: https://babulab-uofr.shinyapps.io/scov2db/
+  - Interactive Portal: https://babulab-uofr.shinyapps.io/scov2db/
 
 Further journal articles are linked by topic under Professional experience. Full list: https://scholar.google.com/citations?user=TB1ACNsAAAAJ
 

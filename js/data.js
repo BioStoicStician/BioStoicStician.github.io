@@ -208,7 +208,7 @@ window.SITE_DATA = {
       url: "https://babulab-uofr.shinyapps.io/yeastportaldb/",
       status: "Published · Nature Communications (2026)",
       published: true,
-      role: "Lead Developer · R Shiny",
+      role: "Lead Developer · Shiny for Python",
       description:
         "Interactive web database accompanying the global yeast mitochondrial connectivity map. Enables exploration of mitochondrial protein–protein interaction (mtPPI) networks, heteromeric assemblies, and cross-species conservation of human disease–linked orthologs.",
       tags: ["Mitochondrial PPI", "Protein Complexes", "Cross-Species Conservation"]
@@ -220,7 +220,7 @@ window.SITE_DATA = {
       url: "https://babulab-uofr.shinyapps.io/scov2db/",
       status: "Published · Nature Communications (2025)",
       published: true,
-      role: "Lead Developer · R Shiny",
+      role: "Lead Developer · Shiny for Python",
       description:
         "Interactive bioinformatics portal for exploring human protein interaction networks of ancestral and variant SARS-CoV-2 across organ-specific cells and bodily fluids, including mass spectrometry datasets and remodeled host protein complexes.",
       tags: ["Virus–Host PPI", "Mass Spectrometry", "Variant Interactomics"]
@@ -258,7 +258,6 @@ window.SITE_DATA = {
         { label: "Preprint (arXiv:2612.38052)", url: "https://arxiv.org/abs/2612.38052v1" },
         { label: "Supplementary Data (Zenodo)", url: "https://doi.org/10.5281/zenodo.25518154" }
       ],
-      excludeFromProfileExports: true,
       tags: ["Agentic AI", "Bacterial Genomics", "Comparative Genomics"]
     },
     {
