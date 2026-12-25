@@ -336,8 +336,8 @@ window.SITE_DATA = {
       summary: "My research focuses on investigating mitochondrial dysfunction and its role in the pathogenesis of neurodegenerative diseases, alongside the orchestration of agentic AI workflows for drug discovery and scientific automation.",
       contributions: [
         {
-          title: "Proteomics and interaction networks",
-          text: "Large-scale proteomics, phosphoproteomics and protein–protein interaction network analysis, contributing to the yeast mitochondrial connectivity map and the human interactomes of ancestral and variant SARS-CoV-2.",
+          title: "Proteomics, transcriptomics and interaction networks",
+          text: "Large-scale proteomics, phosphoproteomics and protein–protein interaction network analysis, integrated with single-cell, spatial and bulk RNA-seq transcriptomics.",
           links: [
             {
               label: "Nature Communications, 2026",
@@ -354,8 +354,8 @@ window.SITE_DATA = {
           text: "Characterization of mitochondrial protein complexes and the molecular mechanisms underlying mitochondrial and neurodegenerative disorders."
         },
         {
-          title: "Structural bioinformatics and multi-omics",
-          text: "Structural bioinformatics and molecular modelling, integrated with single-cell and spatial omics."
+          title: "Structural bioinformatics and molecular simulation",
+          text: "Multi-omics characterization to prioritize protein–protein interactions, protein complexes and protein–drug pairs, followed by structural modelling, molecular docking and molecular dynamics simulations."
         },
         {
           title: "AI-assisted drug discovery",
