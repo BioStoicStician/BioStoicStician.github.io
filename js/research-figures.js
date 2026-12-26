@@ -6,6 +6,7 @@ const lab = "© 2026 Babu Lab, University of Regina";
 const sources = {
   ess: { name: "Essentialome portal", url: "https://babulab-uofr.shinyapps.io/ecoliessportal/", credit: lab },
   yeast: { name: "Yeast connectivity portal", url: "https://babulab-uofr.shinyapps.io/yeastportaldb/", credit: lab },
+  scov2: { name: "SARS-CoV-2 interactome portal", url: "https://babulab-uofr.shinyapps.io/scov2db/", credit: lab },
   paper: { name: "Nature Communications", url: "https://doi.org/10.1038/s41467-026-72525-2",
     credit: "Jessulat et al. (2026)", licence: nd },
   bg: { name: "BG-AGT preprint", url: "https://arxiv.org/abs/2612.38052",
@@ -25,8 +26,9 @@ const sources = {
 
 // Use smaller local copies on the cards. Small portal panels stay at native resolution.
 export const sizes = {
-  proteomics: [570, 1380], "protein-profiles": [760, 1833], conservation: [2400, 4419],
-  orphans: [2400, 4356], "complex-properties": [2000, 3960], localization: [1800, 3437], complexes: [1850, 3437],
+  "essentialome-overview": [1000, 3384], "yeast-overview": [1000, 3384],
+  "sars-cov-2-overview": [1000, 3069], conservation: [2400, 4419],
+  orphans: [2400, 4356], "complex-properties": [2000, 3960], complexes: [1850, 3437],
   histopathology: [784, 1499], "liver-mri": [760, 2373], "brain-ct": [760, 2462],
   "liver-cascade": [760, 2500], "liver-networks": [760, 2500], "liver-anatomy": [760, 2500],
   "self-cephalonet": [760, 1416], "eeg-music": [760, 1321], architecture: [810, 2517], request: [810, 1504],
@@ -42,63 +44,53 @@ const mito = "mitochondrial-biology/";
 const model = "structural-bioinformatics/";
 const med = "medical-imaging/";
 const bg = "agentic-ai/";
-const localization = mito + "localization";
 const concept = (title, description) => figure(null, "concept", "", title, description);
 
-// These four yeast panels appear in both the systems and mitochondrial galleries.
-const yeastPanels = [
+// The systems and mitochondrial galleries show the same nine figures.
+const networkFigures = [
+  figure(mito + "conservation", "paper", "6i", "Conserved protein correlations",
+    "Each curve shows the distribution of protein pair correlations in one mouse brain region. The dashed line marks a correlation of 0.5.",
+    // The clip leaves out text from the neighbouring panel e.
+    { focus: [1245, 2726, 822, 658], clip: "polygon(0 0, 100% 0, 100% 100%, 9% 100%, 9% 70%, 0 70%)" }),
+  figure(comp + "essentialome-overview", "ess", "", "E. coli genetic interaction atlas",
+    "The Essentialome project overview, from building double mutants and scoring their genetic interactions to structural models and conservation across bacteria."),
+  figure(comp + "yeast-overview", "yeast", "", "Yeast mitochondrial interactions",
+    "The yeast project overview, from protein purification and mass spectrometry to interaction clusters and contacts between organelles."),
+  figure(comp + "sars-cov-2-overview", "scov2", "", "SARS-CoV-2 human interactome",
+    "The SARS-CoV-2 project overview, from affinity purification in cell lines and patient saliva profiling to the network of viral and human proteins."),
+  figure(mito + "conservation", "paper", "6k", "Protein pairs by brain region",
+    "Each row is a conserved yeast protein pair. Colour shows how closely the two proteins’ profiles correlate in each of ten mouse brain regions.",
+    { focus: [2900, 2467, 857, 917] }),
+  figure(mito + "conservation", "paper", "6j", "Mitochondrial processes in brain",
+    "Biological processes enriched among conserved mitochondrial assemblies in the mouse striatum (ST), frontal cortex (FC) and thalamus (TH). Darker red marks stronger enrichment.",
+    { focus: [2092, 2467, 798, 917] }),
   figure(mito + "orphans", "paper", "S6e", "Gene expression in mutants",
     "Each column is a yeast strain lacking one uncharacterized gene. Red and blue mark higher and lower mRNA levels of coenzyme Q and respiratory chain genes.",
     // The clip leaves out a label from the neighbouring panel i.
     { focus: [1212, 1706, 956, 1657], clip: "polygon(0 0, 100% 0, 100% 74%, 97% 74%, 97% 81%, 100% 81%, 100% 100%, 0 100%)" }),
-  figure(mito + "conservation", "paper", "6j", "Mitochondrial processes in brain",
-    "Biological processes enriched among conserved mitochondrial assemblies in the mouse striatum (ST), frontal cortex (FC) and thalamus (TH). Darker red marks stronger enrichment.",
-    { focus: [2092, 2467, 798, 917] }),
-  figure(mito + "conservation", "paper", "6k", "Protein pairs by brain region",
-    "Each row is a conserved yeast protein pair. Colour shows how closely the two proteins’ profiles correlate in each of ten mouse brain regions.",
-    { focus: [2900, 2467, 857, 917] }),
-  figure(mito + "conservation", "paper", "6i", "Conserved protein correlations",
-    "Each curve shows the distribution of protein pair correlations in one mouse brain region. The dashed line marks a correlation of 0.5.",
-    // The clip leaves out text from the neighbouring panel e.
-    { focus: [1245, 2726, 822, 658], clip: "polygon(0 0, 100% 0, 100% 100%, 9% 100%, 9% 70%, 0 70%)" })
+  figure(comp + "correlations", "ess", "", "Genetic interaction profiles",
+    "Red and blue edges show positive and negative correlations between genetic interaction profiles."),
+  figure(comp + "chromosome.svg", "ess", "", "Essential genes by biological process",
+    "Each tick marks an essential gene along the E. coli K-12 chromosome. Colour identifies the biological process.")
 ];
 
 export const galleries = {
-  systems: [
-    figure(comp + "chromosome.svg", "ess", "", "Essential genes by biological process",
-      "Each tick marks an essential gene along the E. coli K-12 chromosome. Colour identifies the biological process."),
-    figure(comp + "correlations", "ess", "", "Genetic interaction profiles",
-      "Red and blue edges show positive and negative correlations between genetic interaction profiles."),
-    figure(comp + "proteomics", "yeast", "", "From mass spectra to a network",
-      "The yeast study used affinity purification and mass spectrometry to identify interacting proteins and score the connections between them."),
-    figure(comp + "protein-profiles", "yeast", "", "Clusters of interacting proteins",
-      "Four heatmaps compare protein interaction profiles across the outer membrane, intermembrane space, matrix and inner membrane."),
-    ...yeastPanels,
-    concept("Molecular networks and cell states",
-      "An illustration of how researchers represent interactions, molecular communities and single-cell expression patterns.")
-  ],
-  mito: [
-    figure(localization, "paper", "5a", "Respiratory protein assemblies",
-      "The network places Rcf3 among respiratory chain complexes and the mitochondrial contact site and cristae organizing system (MICOS).",
-      { focus: [106, 13, 964, 655] }),
-    concept("Mitochondria in an axon",
-      "A conceptual view of mitochondrial transport along a neuron and the folds of the inner mitochondrial membrane."),
-    ...yeastPanels
-  ],
+  systems: networkFigures,
+  mito: networkFigures,
   structure: [
-    figure(model + "assemblies", "ess", "", "Multiprotein assemblies",
-      "Two views of bacterial cell division machinery from the Essentialome project. The colour keys identify individual protein subunits.", { inspect: true }),
-    figure([model + "ftsz", model + "ftsk"], "ess", "", "Interacting subunits and interfaces",
-      "Surface models show YihA alongside FtsZ and FtsK. The enlarged ribbon views locate individual residues at each interface."),
-    figure(model + "ftsi", "ess", "", "The YihA–FtsI interface",
-      "The surface model and ribbon detail show the position of residue G153 at the predicted protein interface."),
     figure(model + "complex-properties", "paper", "S7d", "Distances within complexes",
       "The curves show how close paired subunits sit in predicted yeast complexes, measured between whole residues and between alpha carbons in known structures.",
       { focus: [2841, 11, 1122, 870] }),
     figure(model + "complexes", "paper", "4c–e", "Yeast protein complex architecture",
       "Interaction maps appear alongside AlphaFold-Multimer models of yeast complexes 555 and 345. The blots show the corresponding interaction experiments.",
       // The clip leaves out a label from the neighbouring panel f. Full figure shows it.
-      { focus: [1497, 14, 1910, 918], clip: "polygon(0 0, 100% 0, 100% 100%, 8% 100%, 8% 94%, 0 94%)" })
+      { focus: [1497, 14, 1910, 918], clip: "polygon(0 0, 100% 0, 100% 100%, 8% 100%, 8% 94%, 0 94%)" }),
+    figure(model + "assemblies", "ess", "", "Multiprotein assemblies",
+      "Two views of bacterial cell division machinery from the Essentialome project. The colour keys identify individual protein subunits.", { inspect: true }),
+    figure([model + "ftsz", model + "ftsk"], "ess", "", "Interacting subunits and interfaces",
+      "Surface models show YihA alongside FtsZ and FtsK. The enlarged ribbon views locate individual residues at each interface."),
+    figure(model + "ftsi", "ess", "", "The YihA–FtsI interface",
+      "The surface model and ribbon detail show the position of residue G153 at the predicted protein interface.")
   ],
   drug: [
     concept("Screening and analogue discovery",

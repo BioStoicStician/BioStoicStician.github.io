@@ -4,15 +4,15 @@ The portfolio template and the scientific materials have separate reuse terms. E
 
 ## Portal illustrations
 
-The Essentialome and yeast portal illustrations are credited to © 2026 Babu Lab, University of Regina. These are the researcher's project materials. No additional licence for reuse is granted here.
+The portal illustrations are credited to © 2026 Babu Lab, University of Regina. These are the researcher's project materials. No additional licence for reuse is granted here.
 
 - [Essentialome portal](https://babulab-uofr.shinyapps.io/ecoliessportal/) — `computational-biology/chromosome.svg` contains the Project tab’s chromosome ideogram in biological process mode, with its legend and styles embedded for offline display. The genetic interaction profile network in `correlations.webp` comes from the Project Overview.
 - The same overview supplies the two assemblies displayed side by side and the three paired subunit and interface details in `structural-bioinformatics/`.
-- [Yeast mitochondrial connectivity portal](https://babulab-uofr.shinyapps.io/yeastportaldb/) — the Project overview supplies the affinity purification workflow and four interaction heatmaps in `computational-biology/`.
+- `computational-biology/essentialome-overview.webp`, `yeast-overview.webp` and `sars-cov-2-overview.webp` are the complete project overview images from the Essentialome, [yeast mitochondrial connectivity](https://babulab-uofr.shinyapps.io/yeastportaldb/) and [SARS-CoV-2 human interactome](https://babulab-uofr.shinyapps.io/scov2db/) portals.
 
 ## Publication figures
 
-- Matthew Jessulat et al. (2026). [Global mitochondrial connectivity map reveals the landscape of yeast functional assemblies and conserved protein communities](https://doi.org/10.1038/s41467-026-72525-2). *Nature Communications* 17, 6061. © The Author(s). [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). The complete Figures 4 and 5 were rendered from the [published PDF](https://pmc.ncbi.nlm.nih.gov/articles/PMC13350749/) as `structural-bioinformatics/complexes.webp` and `mitochondrial-biology/localization.webp`. The complete Figure 6 (`mitochondrial-biology/conservation.webp`) comes from the same PDF. The complete Supplementary Figures 6 and 7 (`mitochondrial-biology/orphans.webp`, `structural-bioinformatics/complex-properties.webp`) come from the supplementary information. The viewer opens at 4c–e, 5a, 6i, 6j, 6k, S6e or S7d and offers a full-figure view.
+- Matthew Jessulat et al. (2026). [Global mitochondrial connectivity map reveals the landscape of yeast functional assemblies and conserved protein communities](https://doi.org/10.1038/s41467-026-72525-2). *Nature Communications* 17, 6061. © The Author(s). [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). The complete Figure 4 was rendered from the [published PDF](https://pmc.ncbi.nlm.nih.gov/articles/PMC13350749/) as `structural-bioinformatics/complexes.webp`. The complete Figure 6 (`mitochondrial-biology/conservation.webp`) comes from the same PDF. The complete Supplementary Figures 6 and 7 (`mitochondrial-biology/orphans.webp`, `structural-bioinformatics/complex-properties.webp`) come from the supplementary information. The viewer opens at 4c–e, 6i, 6j, 6k, S6e or S7d and offers a full-figure view.
 - K. A. Shahriar et al. (2026). [Generalize Beyond the Lens: Deep Magnification Adaptation in Breast Cancer Histopathology](https://doi.org/10.1007/s44196-026-01273-4). *International Journal of Computational Intelligence Systems* 19, 206. © The Author(s). [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). `medical-imaging/histopathology.webp` is the complete Figure 9.
 
 The full figures above retain their original contents and arrangement. Technical changes are limited to image format and display size. The site distributes no separate crops of these figures.
@@ -30,7 +30,7 @@ Amlan Audri, Sakib Abrar Hossain, Md. Shaheenur Islam Sumon, Maqsud Hossain, Sus
 
 ## Conceptual animations and earlier assets
 
-The network, neuronal transport and screening animations are conceptual illustrations by Sakib Abrar Hossain. `drug-discovery/screening.webp` is a still from the screening animation. The earlier template assets below retain their original credits.
+The screening animation is a conceptual illustration by Sakib Abrar Hossain. `drug-discovery/screening.webp` is a still from the screening animation. The earlier template assets below retain their original credits.
 
 - `1brs-ad.pdb`: chains A (barnase) and D (barstar) of PDB entry [1BRS](https://www.rcsb.org/structure/1BRS), Buckle, Schreiber & Fersht, *Biochemistry* 1994. PDB data are CC0.
 - `1brs-poster.webp`: static render of the same structure, made with 3Dmol.js.
