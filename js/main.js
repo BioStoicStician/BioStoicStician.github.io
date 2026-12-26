@@ -51,7 +51,8 @@
     const contactLinksEl = document.getElementById("contact-links");
     if (contactLinksEl) {
       const connectIcons = new Set(["linkedin", "lab"]);
-      contactLinksEl.innerHTML = data.links
+      // The CV download is already in the page markup, below these links.
+      const profileLinks = data.links
         .filter((item) => connectIcons.has(item.icon))
         .map(
           (item) => `
@@ -64,6 +65,7 @@
           </a>`
         )
         .join("");
+      contactLinksEl.insertAdjacentHTML("afterbegin", profileLinks);
     }
   }
 
