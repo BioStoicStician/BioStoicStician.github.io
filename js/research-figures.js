@@ -46,7 +46,7 @@ const med = "medical-imaging/";
 const bg = "agentic-ai/";
 const concept = (title, description) => figure(null, "concept", "", title, description);
 
-// The systems and mitochondrial galleries show the same nine figures.
+// The systems and mitochondrial galleries share nine figures. The latter opens with 6j in place of 6i.
 const networkFigures = [
   figure(mito + "conservation", "paper", "6i", "Conserved protein correlations",
     "Each curve shows the distribution of protein pair correlations in one mouse brain region. The dashed line marks a correlation of 0.5.",
@@ -73,10 +73,11 @@ const networkFigures = [
   figure(comp + "chromosome.svg", "ess", "", "Essential genes by biological process",
     "Each tick marks an essential gene along the E. coli K-12 chromosome. Colour identifies the biological process.")
 ];
+const [fig6i, atlas, yeast, scov2, fig6k, fig6j, ...others] = networkFigures;
 
 export const galleries = {
   systems: networkFigures,
-  mito: networkFigures,
+  mito: [fig6j, atlas, yeast, scov2, fig6k, fig6i, ...others],
   structure: [
     figure(model + "complex-properties", "paper", "S7d", "Distances within complexes",
       "The curves show how close paired subunits sit in predicted yeast complexes, measured between whole residues and between alpha carbons in known structures.",
