@@ -1671,9 +1671,22 @@ li:first-child > .intro-icon::after {
   background: var(--accent-soft);
 }
 
+.ri-tools button {
+  flex-shrink: 0;
+}
+
+/* Dots narrow together so that longer galleries still fit small cards. */
+.ri-dots {
+  min-width: 0;
+  max-width: calc(100% - 144px);
+}
+
 .ri-tools .ri-dot {
+  flex: 0 1 24px;
   width: 24px;
+  min-width: 0;
   height: 26px;
+  padding: 0;
 }
 
 .ri-dot::before {

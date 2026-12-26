@@ -1,4 +1,4 @@
-import { galleries, sizes } from "./research-figures.js?v=20261225r";
+import { galleries, sizes } from "./research-figures.js?v=20261226a";
 
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const dialog = document.querySelector(".ri-dialog");
@@ -72,8 +72,8 @@ function render(slide, canvasHost, expanded = false) {
       frame.style.aspectRatio = w + "/" + h;
       if (slide.clip) frame.style.clipPath = slide.clip;
       frame.style.width = "min(100cqw, " + (100 * w / h) + "cqh)";
-      // Both original Nature Communications plates are 3437 × 2632 pixels.
-      img.style.width = 3437 * scale + "%";
+      // Focus is in pixels of the full-size plate, whose width is listed in sizes.
+      img.style.width = sizes[slide.file.split("/").pop()][1] * scale + "%";
       img.style.left = -x * scale + "%";
       img.style.top = -100 * y / h + "%";
       frame.append(img);

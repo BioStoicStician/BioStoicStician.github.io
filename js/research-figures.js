@@ -14,6 +14,8 @@ const sources = {
     credit: "Shahriar et al. (2026)", licence: nd },
   mri: { name: "Sensors", url: "https://doi.org/10.3390/s23218890",
     credit: "Hossain et al. (2023)", licence: by },
+  cephalo: { name: "Self-CephaloNet preprint", url: "https://arxiv.org/abs/2501.10984",
+    credit: "Sumon et al. (2025)" },
   ct: { name: "Diagnostics", url: "https://doi.org/10.3390/diagnostics13152537",
     credit: "Khan et al. (2023)", licence: by },
   eeg: { name: "Bioengineering", url: "https://doi.org/10.3390/bioengineering10010099",
@@ -23,10 +25,11 @@ const sources = {
 
 // Use smaller local copies on the cards. Small portal panels stay at native resolution.
 export const sizes = {
-  proteomics: [570, 1380], "protein-profiles": [760, 1833], compartments: [760, 2000],
-  contacts: [760, 2000], localization: [1800, 3437], complexes: [1850, 3437],
+  proteomics: [570, 1380], "protein-profiles": [760, 1833], conservation: [2400, 4419],
+  orphans: [2400, 4356], "complex-properties": [2000, 3960], localization: [1800, 3437], complexes: [1850, 3437],
   histopathology: [784, 1499], "liver-mri": [760, 2373], "brain-ct": [760, 2462],
-  "eeg-music": [760, 1321], architecture: [810, 2517], request: [810, 1504],
+  "liver-cascade": [760, 2500], "liver-networks": [760, 2500], "liver-anatomy": [760, 2500],
+  "self-cephalonet": [760, 1416], "eeg-music": [760, 1321], architecture: [810, 2517], request: [810, 1504],
   execution: [810, 1820], "data-flow": [810, 2526], benchmark: [810, 2526]
 };
 
@@ -43,6 +46,24 @@ const bg = "agentic-ai/";
 const localization = mito + "localization";
 const concept = (title, description) => figure(null, "concept", "", title, description);
 
+// These four yeast panels appear in both the systems and mitochondrial galleries.
+const yeastPanels = [
+  figure(mito + "orphans", "paper", "S6e", "Gene expression in mutants",
+    "Each column is a yeast strain lacking one uncharacterized gene. Red and blue mark higher and lower mRNA levels of coenzyme Q and respiratory chain genes.",
+    // The clip leaves out a label from the neighbouring panel i.
+    { focus: [1212, 1706, 956, 1657], clip: "polygon(0 0, 100% 0, 100% 74%, 97% 74%, 97% 81%, 100% 81%, 100% 100%, 0 100%)" }),
+  figure(mito + "conservation", "paper", "6j", "Mitochondrial processes in brain",
+    "Biological processes enriched among conserved mitochondrial assemblies in the mouse striatum (ST), frontal cortex (FC) and thalamus (TH). Darker red marks stronger enrichment.",
+    { focus: [2092, 2467, 798, 917] }),
+  figure(mito + "conservation", "paper", "6k", "Protein pairs by brain region",
+    "Each row is a conserved yeast protein pair. Colour shows how closely the two proteins’ profiles correlate in each of ten mouse brain regions.",
+    { focus: [2900, 2467, 857, 917] }),
+  figure(mito + "conservation", "paper", "6i", "Conserved protein correlations",
+    "Each curve shows the distribution of protein pair correlations in one mouse brain region. The dashed line marks a correlation of 0.5.",
+    // The clip leaves out text from the neighbouring panel e.
+    { focus: [1245, 2726, 822, 658], clip: "polygon(0 0, 100% 0, 100% 100%, 9% 100%, 9% 70%, 0 70%)" })
+];
+
 export const galleries = {
   systems: [
     figure(comp + "chromosome.svg", "ess", "", "Essential genes by biological process",
@@ -53,22 +74,17 @@ export const galleries = {
       "The yeast study used affinity purification and mass spectrometry to identify interacting proteins and score the connections between them."),
     figure(comp + "protein-profiles", "yeast", "", "Clusters of interacting proteins",
       "Four heatmaps compare protein interaction profiles across the outer membrane, intermembrane space, matrix and inner membrane."),
+    ...yeastPanels,
     concept("Molecular networks and cell states",
       "An illustration of how researchers represent interactions, molecular communities and single-cell expression patterns.")
   ],
   mito: [
-    figure(mito + "contacts", "yeast", "", "Mitochondrial contact sites",
-      "The yeast cell diagram locates contacts with the vacuole, peroxisome and endoplasmic reticulum. The insets show proteins at each contact."),
-    concept("Mitochondria in an axon",
-      "A conceptual view of mitochondrial transport along a neuron and the folds of the inner mitochondrial membrane."),
-    figure(localization, "paper", "5d", "Mitochondrial localization",
-      "Confocal images compare the mitochondrial stain with tagged Rcf3 in yeast. The bottom row overlays the two channels. Scale bar, 5 μm.",
-      { focus: [777, 943, 500, 694] }),
-    figure(mito + "compartments", "yeast", "", "Interactions across compartments",
-      "Ribbons connect proteins in the same or different mitochondrial compartments. Non-mitochondrial proteins and those with unknown locations appear at right."),
     figure(localization, "paper", "5a", "Respiratory protein assemblies",
       "The network places Rcf3 among respiratory chain complexes and the mitochondrial contact site and cristae organizing system (MICOS).",
-      { focus: [106, 13, 964, 655] })
+      { focus: [106, 13, 964, 655] }),
+    concept("Mitochondria in an axon",
+      "A conceptual view of mitochondrial transport along a neuron and the folds of the inner mitochondrial membrane."),
+    ...yeastPanels
   ],
   structure: [
     figure(model + "assemblies", "ess", "", "Multiprotein assemblies",
@@ -77,9 +93,9 @@ export const galleries = {
       "Surface models show YihA alongside FtsZ and FtsK. The enlarged ribbon views locate individual residues at each interface."),
     figure(model + "ftsi", "ess", "", "The YihA–FtsI interface",
       "The surface model and ribbon detail show the position of residue G153 at the predicted protein interface."),
-    figure(localization, "paper", "5g", "Residue-level molecular contacts",
-      "The AlphaFold-Multimer model shows Rcf3 with MICOS subunits. The insets mark contacts with Mic60 and Mic27.",
-      { focus: [1131, 19, 1040, 723] }),
+    figure(model + "complex-properties", "paper", "S7d", "Distances within complexes",
+      "The curves show how close paired subunits sit in predicted yeast complexes, measured between whole residues and between alpha carbons in known structures.",
+      { focus: [2841, 11, 1122, 870] }),
     figure(model + "complexes", "paper", "4c–e", "Yeast protein complex architecture",
       "Interaction maps appear alongside AlphaFold-Multimer models of yeast complexes 555 and 345. The blots show the corresponding interaction experiments.",
       // The clip leaves out a label from the neighbouring panel f. Full figure shows it.
@@ -88,14 +104,18 @@ export const galleries = {
   drug: [
     figure(drug + "binding-site", "ess", "", "Molecular recognition at a GTP site",
       "The Essentialome overview maps the GTP-binding site on YihA. The coloured segments locate regions around the site.", { inspect: true }),
-    figure(drug + "binding-pocket", "ess", "", "Inside the GTP-binding pocket",
-      "A close-up from the Essentialome study places labelled amino acids around the binding pocket.", { inspect: true }),
-    figure(drug + "predicted-pose", "ess", "", "A predicted binding pose",
-      "The portal illustrates a proposed protein–ligand configuration. The pose is a structural prediction.", { inspect: true }),
     concept("Screening and analogue discovery",
       "A screening plate, molecular graph and related structures illustrate a design cycle using familiar salicylates.")
   ],
   medical: [
+    figure(med + "liver-cascade", "mri", "7", "Two-stage liver segmentation",
+      "ModSeg2D first applies a generalized network to each MRI slice. When the predicted mask is small, a specialized network segments the slice again."),
+    figure(med + "liver-networks", "mri", "6", "Segmentation architectures",
+      "Each MRI slice passes through UNet++, UNet and FPN decoders paired with pretrained encoders to predict a liver mask."),
+    figure(med + "liver-anatomy", "mri", "2", "Anatomy behind liver segmentation",
+      "The liver spans several abdominal regions next to the spleen and kidneys, which makes its boundaries ambiguous on some slices."),
+    figure(med + "self-cephalonet", "cephalo", "2", "Self-CephaloNet architecture",
+      "The network locates landmarks on cephalometric X-rays. A self-operational bottleneck block, shown in red and expanded below, feeds a multi-resolution backbone."),
     figure(med + "histopathology", "histology", "9", "Explaining tissue classification",
       "Original histopathology patches appear above their corresponding Grad-CAM maps. Warmer colours indicate higher activation."),
     figure(med + "liver-mri", "mri", "10", "Liver segmentation on MRI",
