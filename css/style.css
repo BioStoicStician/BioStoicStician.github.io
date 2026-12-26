@@ -1705,6 +1705,11 @@ li:first-child > .intro-icon::after {
   opacity: 1;
 }
 
+.ri-gallery.is-single :is(.ri-previous, .ri-dots, .ri-next),
+.ri-dialog.is-single :is(.ri-back, .ri-forward) {
+  visibility: hidden;
+}
+
 .ri-tools .ri-pause {
   position: absolute;
   right: 6px;

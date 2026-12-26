@@ -40,7 +40,6 @@ function figure(file, source, panel, title, description, options = {}) {
 const comp = "computational-biology/";
 const mito = "mitochondrial-biology/";
 const model = "structural-bioinformatics/";
-const drug = "drug-discovery/";
 const med = "medical-imaging/";
 const bg = "agentic-ai/";
 const localization = mito + "localization";
@@ -102,8 +101,6 @@ export const galleries = {
       { focus: [1497, 14, 1910, 918], clip: "polygon(0 0, 100% 0, 100% 100%, 8% 100%, 8% 94%, 0 94%)" })
   ],
   drug: [
-    figure(drug + "binding-site", "ess", "", "Molecular recognition at a GTP site",
-      "The Essentialome overview maps the GTP-binding site on YihA. The coloured segments locate regions around the site.", { inspect: true }),
     concept("Screening and analogue discovery",
       "A screening plate, molecular graph and related structures illustrate a design cycle using familiar salicylates.")
   ],

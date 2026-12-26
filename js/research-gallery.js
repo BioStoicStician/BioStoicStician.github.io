@@ -1,4 +1,4 @@
-import { galleries, sizes } from "./research-figures.js?v=20261226b";
+import { galleries, sizes } from "./research-figures.js?v=20261226c";
 
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const dialog = document.querySelector(".ri-dialog");
@@ -165,12 +165,19 @@ function setup(card, order) {
     sync();
   });
 
+  // Browsers can skip lazy images that a zoomed view positions far outside its frame,
+  // so a card on screen requests its images directly.
+  function fetchNow() {
+    area.querySelectorAll("img").forEach(img => { img.loading = "eager"; });
+  }
+
   function load(i) {
     if (!frames[i]) {
       const frame = render(slides[i], host);
       frame.setAttribute("aria-hidden", "true");
       area.prepend(frame);
       frames[i] = frame;
+      if (visible) fetchNow();
     }
     return frames[i];
   }
@@ -189,7 +196,7 @@ function setup(card, order) {
       clearTimeout(timer);
       timer = null;
     }
-    if (!running || timer) return;
+    if (!running || timer || slides.length < 2) return;
     // Preserve each card's stagger when the tab or a dialog suspends playback.
     deadline = performance.now() + remaining;
     timer = setTimeout(() => {
@@ -233,6 +240,7 @@ function setup(card, order) {
   card.setAttribute("aria-label", card.parentElement.querySelector("h3").textContent);
   card.replaceChildren(area, bar, caption, readout);
   card.classList.add("is-ready");
+  card.classList.toggle("is-single", slides.length < 2);
   swipe(area, step);
   arrowKeys(card, step);
   card.addEventListener("pointerenter", e => {
@@ -248,6 +256,7 @@ function setup(card, order) {
     sync,
     observe(onScreen) {
       visible = onScreen;
+      if (visible) fetchNow();
       if (visible && !motion.matches) load((index + 1) % slides.length);
       sync();
     }
@@ -274,6 +283,7 @@ function showDetail() {
   const slide = slides[index];
   scroll.classList.remove("is-zoomed");
   zoom.textContent = "Zoom in";
+  dialog.classList.toggle("is-single", slides.length < 2);
   context.hidden = !slide.focus;
   context.textContent = fullPlate ? "Panel view" : "Full figure";
   detail.replaceChildren(render(slide, host, true));

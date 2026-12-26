@@ -7,7 +7,7 @@ The portfolio template and the scientific materials have separate reuse terms. E
 The Essentialome and yeast portal illustrations are credited to © 2026 Babu Lab, University of Regina. These are the researcher's project materials. No additional licence for reuse is granted here.
 
 - [Essentialome portal](https://babulab-uofr.shinyapps.io/ecoliessportal/) — `computational-biology/chromosome.svg` contains the Project tab’s chromosome ideogram in biological process mode, with its legend and styles embedded for offline display. The genetic interaction profile network in `correlations.webp` comes from the Project Overview.
-- The same overview supplies the two assemblies displayed side by side and the three paired subunit and interface details in `structural-bioinformatics/`. The separately extracted GTP site in `drug-discovery/` illustrates methods from this public portal. It makes no claim about current screening or therapeutic research.
+- The same overview supplies the two assemblies displayed side by side and the three paired subunit and interface details in `structural-bioinformatics/`.
 - [Yeast mitochondrial connectivity portal](https://babulab-uofr.shinyapps.io/yeastportaldb/) — the Project overview supplies the affinity purification workflow and four interaction heatmaps in `computational-biology/`.
 
 ## Publication figures
@@ -30,7 +30,7 @@ Amlan Audri, Sakib Abrar Hossain, Md. Shaheenur Islam Sumon, Maqsud Hossain, Sus
 
 ## Conceptual animations and earlier assets
 
-The network, neuronal transport and screening animations are conceptual illustrations by Sakib Abrar Hossain. The earlier template assets below retain their original credits.
+The network, neuronal transport and screening animations are conceptual illustrations by Sakib Abrar Hossain. `drug-discovery/screening.webp` is a still from the screening animation. The earlier template assets below retain their original credits.
 
 - `1brs-ad.pdb`: chains A (barnase) and D (barstar) of PDB entry [1BRS](https://www.rcsb.org/structure/1BRS), Buckle, Schreiber & Fersht, *Biochemistry* 1994. PDB data are CC0.
 - `1brs-poster.webp`: static render of the same structure, made with 3Dmol.js.
