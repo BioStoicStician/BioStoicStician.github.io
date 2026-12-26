@@ -1,4 +1,4 @@
-import { galleries, sizes } from "./research-figures.js?v=20261226a";
+import { galleries, sizes } from "./research-figures.js?v=20261226b";
 
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const dialog = document.querySelector(".ri-dialog");

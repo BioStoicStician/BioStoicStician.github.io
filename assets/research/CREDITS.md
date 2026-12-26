@@ -22,12 +22,11 @@ The following medical figures are © the respective authors under [CC BY 4.0](ht
 - Md. Sakib Abrar Hossain et al. (2023). [Deep Learning Framework for Liver Segmentation from T1-Weighted MRI Images](https://doi.org/10.3390/s23218890). *Sensors* 23, 8890. Figures 2, 6, 7 and 10, complete. `liver-anatomy.webp`, `liver-networks.webp`, `liver-cascade.webp` and `liver-mri.webp`.
 - Muntakim Mahmud Khan et al. (2023). [A Deep Learning-Based Automatic Segmentation and 3D Visualization Technique for Intracranial Hemorrhage Detection Using Computed Tomography Images](https://doi.org/10.3390/diagnostics13152537). *Diagnostics* 13, 2537. Figure 10, complete. `brain-ct.webp`.
 - Sakib Abrar Hossain et al. (2023). [Emotional State Classification from MUSIC-Based Features of Multichannel EEG Signals](https://doi.org/10.3390/bioengineering10010099). *Bioengineering* 10, 99. Panel c extracted from Figure 8 with axes and colour scale. `eeg-music.webp`.
+- Md. Shaheenur Islam Sumon et al. (2025). [Self-CephaloNet: a two-stage novel framework using operational neural network for cephalometric analysis](https://doi.org/10.1007/s00521-025-11097-6). *Neural Computing and Applications* 37, 9777–9805. Figure 2, complete. The image file comes from the [preprint](https://arxiv.org/abs/2501.10984). `self-cephalonet.webp`.
 
-## Author preprints
+## Author preprint
 
 Amlan Audri, Sakib Abrar Hossain, Md. Shaheenur Islam Sumon, Maqsud Hossain, Susu M. Zughaier and Muhammad E. H. Chowdhury (2026). [BG-AGT](https://arxiv.org/abs/2612.38052), arXiv preprint. The five author figures in `agentic-ai/` are the architecture, request lifecycle, tool execution, data flow and model benchmark from [Figure 1, Figures 2a–c and Figure 3b](https://arxiv.org/pdf/2612.38052). Rendered directly from the figure artwork on pages 16–18. The [arXiv distribution agreement](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) does not grant a general reuse licence.
-
-Md. Shaheenur Islam Sumon et al., including Md. Sakib Abrar Hossain (2025). [Self-CephaloNet](https://arxiv.org/abs/2501.10984), arXiv preprint. `medical-imaging/self-cephalonet.webp` is the complete Figure 2, extracted from the preprint PDF. The paper was later published in [*Neural Computing and Applications* 37, 9777–9805](https://doi.org/10.1007/s00521-025-11097-6) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Conceptual animations and earlier assets
 

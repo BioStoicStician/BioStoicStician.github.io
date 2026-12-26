@@ -2073,30 +2073,29 @@ html:has(.ri-dialog[open]) {
   padding: 28px;
   box-shadow: var(--shadow-md);
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: 168px minmax(0, 1fr);
   align-items: center;
   gap: 22px;
 }
 
 .github-stats {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 8px;
 }
 
 .gh-stat {
   background: var(--surface-subtle);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 14px 16px;
+  padding: 9px 13px;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 1px;
 }
 
 .gh-stat-value {
   font-family: var(--font-mono);
-  font-size: 1.45rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: var(--accent);
   line-height: 1.2;
@@ -2108,13 +2107,15 @@ html:has(.ri-dialog[open]) {
 }
 
 .gh-heatmap-shell {
-  --pitch: clamp(23px, 2.7vw, 32px);
+  /* The dots grow to fill the shell. 46px covers the weekday labels and gap. */
+  --pitch: min(46px, calc((100cqw - 46px) / var(--weeks, 14)));
   --dot: calc(var(--pitch) * 0.7);
   position: relative;
   display: grid;
   grid-template-columns: auto auto;
+  container-type: inline-size;
   align-items: center;
-  justify-self: center;
+  justify-content: center;
   gap: 6px 10px;
   font: 0.76rem var(--font-mono);
   color: var(--text-muted);
@@ -2271,21 +2272,16 @@ html[data-theme="light"] .gh-l4 {
 
 @media (max-width: 760px) {
   .github-card.spotlight-card {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 146px minmax(0, 1fr);
     padding: 16px;
     gap: 16px;
   }
 
-  .github-stats {
-    gap: 8px;
-  }
-
   .gh-stat {
-    padding: 10px;
+    padding: 7px 10px;
   }
 
   .gh-heatmap-shell {
-    --pitch: clamp(12px, 3.5vw, 23px);
     font-size: 0.68rem;
     column-gap: 6px;
   }
@@ -2293,12 +2289,14 @@ html[data-theme="light"] .gh-l4 {
 
 @media (max-width: 570px) {
   .github-card.spotlight-card {
-    padding: 14px 10px;
-    column-gap: 6px;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px 12px;
   }
 
+  /* On phones the numbers form one row, leaving the full width to the graph. */
   .github-card .github-stats {
-    grid-template-columns: 1fr;
+    display: flex;
+    justify-content: space-between;
   }
 
   .gh-stat {
@@ -2313,11 +2311,13 @@ html[data-theme="light"] .gh-l4 {
   }
 
   .gh-stat-label {
+    width: min-content;
     font-size: 0.68rem;
+    line-height: 1.25;
   }
 
   .gh-heatmap-shell {
-    --pitch: clamp(12px, 10vw - 19.5px, 26px);
+    --pitch: min(32px, calc((100cqw - 28px) / var(--weeks, 14)));
     font-size: 0.62rem;
     column-gap: 4px;
   }

@@ -1006,11 +1006,11 @@
 
     let latestDate = "";
     function renderHeatmap(contributions, sourceLabel, live = false) {
-      // GitHub dates are ISO days. Keep weeks continuous across the month boundary.
+      // GitHub dates are ISO days. Keep weeks continuous across month boundaries.
       const now = new Date();
       const year = now.getUTCFullYear();
       const month = now.getUTCMonth();
-      const start = new Date(Date.UTC(year, month - 1, 1));
+      const start = new Date(Date.UTC(year, month - 2, 1)); // Two previous months and this one.
       const byDate = new Map(contributions.map((day) => [day.date, day]));
       const days = Array(start.getUTCDay()).fill(null);
       const labels = [];
